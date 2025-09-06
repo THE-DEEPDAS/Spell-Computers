@@ -54,6 +54,7 @@ const Header = () => {
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex space-x-8">
+              <Link to="/" className="hover:text-blue-400 transition-colors font-medium">Home</Link>
               <Link to="/laptops" className="hover:text-blue-400 transition-colors font-medium">Laptops</Link>
               <Link to="/printers" className="hover:text-blue-400 transition-colors font-medium">Printers</Link>
               <Link to="/accessories" className="hover:text-blue-400 transition-colors font-medium">Accessories</Link>

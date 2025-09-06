@@ -1,6 +1,15 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin, Clock, Facebook, Instagram, Twitter, Youtube } from 'lucide-react';
+import React from "react";
+import { Link } from "react-router-dom";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  Facebook,
+  Instagram,
+  Twitter,
+  Youtube,
+} from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -21,20 +30,33 @@ const Footer = () => {
               </div>
             </div>
             <p className="text-gray-300 mb-6 max-w-md">
-              Your trusted computer partner in Bilimora since 2010. We provide premium laptops, 
-              printers, accessories, and expert technical support to over 5000+ satisfied customers.
+              Your trusted computer partner in Bilimora since 2010. We provide
+              premium laptops, printers, accessories, and expert technical
+              support to over 5000+ satisfied customers.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors duration-300">
+              <a
+                href="#"
+                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors duration-300"
+              >
                 <Facebook className="w-5 h-5" />
               </a>
-              <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors duration-300">
+              <a
+                href="#"
+                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors duration-300"
+              >
                 <Instagram className="w-5 h-5" />
               </a>
-              <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors duration-300">
+              <a
+                href="#"
+                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors duration-300"
+              >
                 <Twitter className="w-5 h-5" />
               </a>
-              <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors duration-300">
+              <a
+                href="#"
+                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors duration-300"
+              >
                 <Youtube className="w-5 h-5" />
               </a>
             </div>
@@ -44,11 +66,46 @@ const Footer = () => {
           <div>
             <h4 className="text-lg font-semibold mb-6">Quick Links</h4>
             <ul className="space-y-3">
-              <li><Link to="/" className="text-gray-300 hover:text-blue-400 transition-colors duration-300">Home</Link></li>
-              <li><Link to="/laptops" className="text-gray-300 hover:text-blue-400 transition-colors duration-300">Laptops</Link></li>
-              <li><Link to="/printers" className="text-gray-300 hover:text-blue-400 transition-colors duration-300">Printers</Link></li>
-              <li><Link to="/accessories" className="text-gray-300 hover:text-blue-400 transition-colors duration-300">Accessories</Link></li>
-              <li><Link to="/desktops" className="text-gray-300 hover:text-blue-400 transition-colors duration-300">Desktops</Link></li>
+              <li>
+                <Link
+                  to="/"
+                  className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
+                >
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/laptops"
+                  className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
+                >
+                  Laptops
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/printers"
+                  className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
+                >
+                  Printers
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/accessories"
+                  className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
+                >
+                  Accessories
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/desktops"
+                  className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
+                >
+                  Desktops
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -58,26 +115,43 @@ const Footer = () => {
             <div className="space-y-4">
               <div className="flex items-start space-x-3">
                 <MapPin className="w-5 h-5 text-blue-400 mt-1 flex-shrink-0" />
-                <div>
-                  <p className="text-gray-300">Shop No. 15, Main Market</p>
-                  <p className="text-gray-300">Bilimora, Gujarat 396321</p>
+                <div
+                  href="https://share.google/UTdJRf3PvUIoLGC6y"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
+                >
+                  <a
+                    href="https://share.google/UTdJRf3PvUIoLGC6y"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <p>Below Snehal Hospital</p>
+                    <p>Bilimora, Gujarat 396321</p>
+                  </a>
                 </div>
               </div>
-              
+
               <div className="flex items-center space-x-3">
                 <Phone className="w-5 h-5 text-blue-400" />
-                <a href="tel:+919825759660" className="text-gray-300 hover:text-blue-400 transition-colors duration-300">
+                <a
+                  href="tel:+919825759660"
+                  className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
+                >
                   +91 98257 59660
                 </a>
               </div>
-              
+
               <div className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-blue-400" />
-                <a href="mailto:sphitesh@gmail.com" className="text-gray-300 hover:text-blue-400 transition-colors duration-300">
+                <a
+                  href="mailto:sphitesh@gmail.com"
+                  className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
+                >
                   sphitesh@gmail.com
                 </a>
               </div>
-              
+
               <div className="flex items-center space-x-3">
                 <Clock className="w-5 h-5 text-blue-400" />
                 <div>
@@ -96,13 +170,22 @@ const Footer = () => {
               © {currentYear} Spell Computers Bilimora. All rights reserved.
             </p>
             <div className="flex space-x-6 mt-4 md:mt-0">
-              <Link to="/privacy" className="text-gray-400 hover:text-blue-400 text-sm transition-colors duration-300">
+              <Link
+                to="/privacy"
+                className="text-gray-400 hover:text-blue-400 text-sm transition-colors duration-300"
+              >
                 Privacy Policy
               </Link>
-              <Link to="/terms" className="text-gray-400 hover:text-blue-400 text-sm transition-colors duration-300">
+              <Link
+                to="/terms"
+                className="text-gray-400 hover:text-blue-400 text-sm transition-colors duration-300"
+              >
                 Terms of Service
               </Link>
-              <Link to="/warranty" className="text-gray-400 hover:text-blue-400 text-sm transition-colors duration-300">
+              <Link
+                to="/warranty"
+                className="text-gray-400 hover:text-blue-400 text-sm transition-colors duration-300"
+              >
                 Warranty
               </Link>
             </div>
@@ -114,4 +197,3 @@ const Footer = () => {
 };
 
 export default Footer;
-

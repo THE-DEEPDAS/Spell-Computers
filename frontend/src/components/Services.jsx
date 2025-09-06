@@ -7,37 +7,91 @@ const Services = () => {
       icon: Wrench,
       title: 'Technical Support',
       description: 'Expert technical assistance for all your computer needs',
-      features: ['Hardware Repair', 'Software Installation', 'Virus Removal', 'System Optimization']
+      features: ['Hardware Repair', 'Software Installation', 'Virus & Malware Removal', 'System Optimization']
     },
     {
       icon: Shield,
-      title: 'Warranty Service',
-      description: 'Comprehensive warranty coverage on all products',
-      features: ['Extended Warranty', 'Quick Replacement', 'Authorized Service', 'Genuine Parts']
+      title: 'Warranty & Returns',
+      description: 'Comprehensive warranty handling and return support',
+      features: ['Warranty Registration', 'Claims Support', 'Quick Replacements', 'Genuine Parts']
     },
     {
       icon: Truck,
-      title: 'Affordable Installation',
-      description: 'Professional installation and setup services',
-      features: ['Home Installation', 'Office Setup', 'Network Configuration', 'Training Support']
+      title: 'On-site Repair',
+      description: 'Technician visit to diagnose and repair hardware issues at your location',
+      features: ['Home Visit', 'Office Visit', 'Diagnostics', 'Minor Repairs']
     },
     {
       icon: Headphones,
-      title: '24/7 Support',
-      description: 'Round-the-clock customer support',
+      title: '24/7 Customer Support',
+      description: 'Round-the-clock help via phone, chat and email',
       features: ['Phone Support', 'WhatsApp Support', 'Email Support', 'Live Chat']
     },
     {
       icon: Clock,
       title: 'Same Day Service',
-      description: 'Quick turnaround for urgent repairs',
-      features: ['Express Service', 'Priority Support', 'Emergency Repairs', 'Quick Diagnostics']
+      description: 'Quick turnaround for urgent repairs and diagnostics',
+      features: ['Express Diagnostics', 'Priority Repairs', 'Fast Parts Sourcing']
     },
     {
       icon: Award,
       title: 'Quality Assurance',
       description: 'Premium products and guaranteed satisfaction',
-      features: ['Genuine Products', 'Quality Testing', 'Customer Satisfaction', 'Best Prices']
+      features: ['Genuine Parts', 'Quality Testing', 'Customer Satisfaction']
+    },
+    {
+      icon: Wrench,
+      title: 'Printer Cartridge Refill',
+      description: 'Fast and reliable cartridge refilling for most printer models',
+      features: ['Color & Black Refills', 'Genuine/Compatible Options', 'Drop-off & Pickup']
+    },
+    {
+      icon: Wrench,
+      title: 'Ink Refill & Head Cleaning',
+      description: 'Ink tank refills and printhead maintenance to restore print quality',
+      features: ['Ink Tank Refill', 'Head Cleaning', 'Nozzle Check', 'Color Calibration']
+    },
+    {
+      icon: Truck,
+      title: 'Printer Servicing',
+      description: 'Full printer servicing including rollers, firmware updates, and parts replacement',
+      features: ['Roller Replacement', 'Firmware Update', 'Alignment', 'Preventive Maintenance']
+    },
+    {
+      icon: Shield,
+      title: 'Laptop Battery Replacement',
+      description: 'Genuine and high-quality replacement batteries with warranty',
+      features: ['Battery Health Diagnostics', 'Fast Replacement', 'Warranty Included']
+    },
+    {
+      icon: Wrench,
+      title: 'Data Recovery',
+      description: 'Recover lost data from HDDs, SSDs, USB drives and memory cards',
+      features: ['Logical Recovery', 'Physical Recovery Assessment', 'Secure Handling']
+    },
+    {
+      icon: Headphones,
+      title: 'Network Setup & Security',
+      description: 'Home and office network installations with security best practices',
+      features: ['Wi-Fi Setup', 'Router Configuration', 'VPN & Firewall Setup']
+    },
+    {
+      icon: Truck,
+      title: 'Software & OS Installation',
+      description: 'Windows, Linux and macOS installations, upgrades and license setup',
+      features: ['Fresh Install', 'Upgrade', 'Driver Installation', 'System Tuning']
+    },
+    {
+      icon: Shield,
+      title: 'Hardware Upgrades',
+      description: 'Memory, storage and GPU upgrades to boost performance',
+      features: ['RAM Upgrades', 'SSD/HDD Installation', 'GPU Upgrades', 'Thermal Paste Service']
+    },
+    {
+      icon: Wrench,
+      title: 'Custom PC Builds',
+      description: 'Tailored PC builds for gaming, content creation and professional use',
+      features: ['Component Selection', 'Assembly & Testing', 'Cable Management', 'Benchmarking']
     }
   ];
 

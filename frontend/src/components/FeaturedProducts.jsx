@@ -13,7 +13,8 @@ const FeaturedProducts = () => {
       image: 'https://images.pexels.com/photos/18105/pexels-photo.jpg',
       rating: 4.8,
       reviews: 234,
-      isFeatured: true
+      isFeatured: true,
+      inStock: true
     },
     {
       id: 'laptop-2',
@@ -25,7 +26,8 @@ const FeaturedProducts = () => {
       image: 'https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg',
       rating: 4.6,
       reviews: 156,
-      isFeatured: true
+      isFeatured: true,
+      inStock: true
     },
     {
       id: 'printer-1',
@@ -37,7 +39,8 @@ const FeaturedProducts = () => {
       image: 'https://images.pexels.com/photos/4484078/pexels-photo-4484078.jpeg',
       rating: 4.7,
       reviews: 89,
-      isFeatured: true
+      isFeatured: true,
+      inStock: true
     },
     {
       id: 'accessory-1',
@@ -49,7 +52,8 @@ const FeaturedProducts = () => {
       image: 'https://images.pexels.com/photos/3945683/pexels-photo-3945683.jpeg',
       rating: 4.9,
       reviews: 312,
-      isFeatured: true
+      isFeatured: true,
+      inStock: true
     }
   ];
 

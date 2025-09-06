@@ -36,11 +36,6 @@ const Hero = () => {
                 <span>Explore Collections</span>
                 <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </button>
-              
-              <button className="group border-2 border-gray-600 hover:border-white px-8 py-4 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center space-x-2">
-                <Play className="h-5 w-5" />
-                <span>Visit Store</span>
-              </button>
             </div>
             
             {/* Stats */}
