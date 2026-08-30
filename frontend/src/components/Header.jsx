@@ -94,9 +94,6 @@ const Header = () => {
               >
                 <Search className="h-6 w-6" />
               </button>
-              <Link to="/admin" className="hover:text-blue-400 transition-colors font-medium text-sm">
-                Admin
-              </Link>
               <button className="hover:text-blue-400 transition-colors">
                 <User className="h-6 w-6" />
               </button>

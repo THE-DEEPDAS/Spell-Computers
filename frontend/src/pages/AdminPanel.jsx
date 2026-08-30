@@ -14,6 +14,7 @@ const emptyForm = {
   features: '',
   inStock: true,
   isFeatured: false,
+  isApproved: true,
   isListed: true,
 };
 
@@ -40,6 +41,7 @@ const sanitizeDraft = (product = {}) => ({
   features: Array.isArray(product.features) ? product.features.join(', ') : (product.features || ''),
   inStock: product.inStock !== undefined ? product.inStock : true,
   isFeatured: Boolean(product.isFeatured),
+  isApproved: product.isApproved !== undefined ? product.isApproved : true,
   isListed: product.isListed !== undefined ? product.isListed : true,
 });
 
@@ -158,6 +160,7 @@ const AdminPanel = () => {
         .filter(Boolean),
       inStock: Boolean(draft.inStock),
       isFeatured: Boolean(draft.isFeatured),
+      isApproved: Boolean(draft.isApproved),
       isListed: Boolean(draft.isListed),
       rating: selectedProduct?.rating || 4.5,
       reviews: selectedProduct?.reviews || 0,

@@ -1,18 +1,39 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { Filter, Grid, List, SortAsc } from 'lucide-react';
+import { Filter, Grid, List } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
-import { getProductsByCategory } from '../data/products';
+import { productAPI } from '../services/api';
 
 const ProductList = () => {
   const { category } = useParams();
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [viewMode, setViewMode] = useState('grid');
   const [sortBy, setSortBy] = useState('name');
   const [filterBrand, setFilterBrand] = useState('');
   const [priceRange, setPriceRange] = useState([0, 200000]);
   const [showFilters, setShowFilters] = useState(false);
 
-  const products = getProductsByCategory(category);
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        setLoading(true);
+        const response = category
+          ? await productAPI.getByCategory(category)
+          : await productAPI.getAll();
+
+        const fetchedProducts = Array.isArray(response?.data) ? response.data : [];
+        setProducts(fetchedProducts);
+      } catch (error) {
+        console.error('Failed to load products from API:', error);
+        setProducts([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProducts();
+  }, [category]);
   
   const brands = useMemo(() => {
     const brandSet = new Set(products.map(product => product.brand));
@@ -43,7 +64,7 @@ const ProductList = () => {
     return filtered;
   }, [products, filterBrand, priceRange, sortBy]);
 
-  const categoryTitle = category.charAt(0).toUpperCase() + category.slice(1);
+  const categoryTitle = category ? category.charAt(0).toUpperCase() + category.slice(1) : 'Products';
 
   return (
     <div className="min-h-screen bg-gray-900 py-8">
@@ -54,7 +75,7 @@ const ProductList = () => {
             {categoryTitle}
           </h1>
           <p className="text-gray-300">
-            Discover our collection of premium {category} at affordable prices
+            Discover our collection of premium {category || 'products'} at affordable prices
           </p>
         </div>
 
@@ -167,7 +188,9 @@ const ProductList = () => {
 
           {/* Products Grid */}
           <div className="flex-1">
-            {filteredAndSortedProducts.length > 0 ? (
+            {loading ? (
+              <div className="text-center py-16 text-gray-300">Loading products...</div>
+            ) : filteredAndSortedProducts.length > 0 ? (
               <div className={`grid gap-8 ${viewMode === 'grid' ? 'md:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1'}`}>
                 {filteredAndSortedProducts.map(product => (
                   <ProductCard key={product.id} product={product} />

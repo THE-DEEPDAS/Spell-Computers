@@ -1,61 +1,23 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import ProductCard from './ProductCard';
+import { productAPI } from '../services/api';
 
 const FeaturedProducts = () => {
-  const featuredProducts = [
-    {
-      id: 'laptop-1',
-      name: 'MacBook Air M2',
-      brand: 'Apple',
-      price: 114900,
-      originalPrice: 119900,
-      category: 'laptops',
-      image: 'https://images.pexels.com/photos/18105/pexels-photo.jpg',
-      rating: 4.8,
-      reviews: 234,
-      isFeatured: true,
-      inStock: true
-    },
-    {
-      id: 'laptop-2',
-      name: 'Dell XPS 13 Plus',
-      brand: 'Dell',
-      price: 159900,
-      originalPrice: 179900,
-      category: 'laptops',
-      image: 'https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg',
-      rating: 4.6,
-      reviews: 156,
-      isFeatured: true,
-      inStock: true
-    },
-    {
-      id: 'printer-1',
-      name: 'HP LaserJet Pro M404n',
-      brand: 'HP',
-      price: 15990,
-      originalPrice: 18990,
-      category: 'printers',
-      image: 'https://images.pexels.com/photos/4484078/pexels-photo-4484078.jpeg',
-      rating: 4.7,
-      reviews: 89,
-      isFeatured: true,
-      inStock: true
-    },
-    {
-      id: 'accessory-1',
-      name: 'Logitech MX Master 3',
-      brand: 'Logitech',
-      price: 8990,
-      originalPrice: 9990,
-      category: 'accessories',
-      image: 'https://images.pexels.com/photos/3945683/pexels-photo-3945683.jpeg',
-      rating: 4.9,
-      reviews: 312,
-      isFeatured: true,
-      inStock: true
-    }
-  ];
+  const [featuredProducts, setFeaturedProducts] = useState([]);
+
+  useEffect(() => {
+    const fetchFeaturedProducts = async () => {
+      try {
+        const response = await productAPI.getFeatured();
+        setFeaturedProducts(Array.isArray(response?.data) ? response.data : []);
+      } catch (error) {
+        console.error('Failed to fetch featured products:', error);
+        setFeaturedProducts([]);
+      }
+    };
+
+    fetchFeaturedProducts();
+  }, []);
 
   return (
     <section className="py-20 bg-gray-900">
