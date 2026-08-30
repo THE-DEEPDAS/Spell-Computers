@@ -11,19 +11,8 @@ const starterProducts = [
     originalPrice: 119900,
     category: 'laptops',
     image: 'https://images.pexels.com/photos/18105/pexels-photo.jpg',
-    images: [
-      'https://images.pexels.com/photos/18105/pexels-photo.jpg',
-      'https://images.pexels.com/photos/7974/pexels-photo.jpg'
-    ],
-    specs: {
-      processor: 'Apple M2 Chip',
-      ram: '8GB Unified Memory',
-      storage: '256GB SSD',
-      display: '13.6-inch Liquid Retina',
-      graphics: '8-core GPU',
-      battery: 'Up to 18 hours',
-      weight: '1.24 kg'
-    },
+    images: ['https://images.pexels.com/photos/18105/pexels-photo.jpg', 'https://images.pexels.com/photos/7974/pexels-photo.jpg'],
+    specs: { processor: 'Apple M2 Chip', ram: '8GB Unified Memory', storage: '256GB SSD', display: '13.6-inch Liquid Retina', graphics: '8-core GPU', battery: 'Up to 18 hours', weight: '1.24 kg' },
     features: ['Touch ID', 'Backlit Keyboard', 'Force Touch Trackpad', 'Two Thunderbolt Ports'],
     inStock: true,
     rating: 4.8,
@@ -40,24 +29,31 @@ const starterProducts = [
     originalPrice: 179900,
     category: 'laptops',
     image: 'https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg',
-    images: [
-      'https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg',
-      'https://images.pexels.com/photos/18105/pexels-photo.jpg'
-    ],
-    specs: {
-      processor: 'Intel Core i7-12th Gen',
-      ram: '16GB LPDDR5',
-      storage: '512GB SSD',
-      display: '13.4-inch OLED Touch',
-      graphics: 'Intel Iris Xe',
-      battery: 'Up to 12 hours',
-      weight: '1.26 kg'
-    },
+    images: ['https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg', 'https://images.pexels.com/photos/18105/pexels-photo.jpg'],
+    specs: { processor: 'Intel Core i7-12th Gen', ram: '16GB LPDDR5', storage: '512GB SSD', display: '13.4-inch OLED Touch', graphics: 'Intel Iris Xe', battery: 'Up to 12 hours', weight: '1.26 kg' },
     features: ['OLED Display', 'Thunderbolt 4', 'Wi-Fi 6E', 'Windows Hello'],
     inStock: true,
     rating: 4.6,
     reviews: 156,
     isFeatured: true,
+    isApproved: true,
+    isListed: true
+  },
+  {
+    id: 'laptop-3',
+    name: 'HP Pavilion 15',
+    brand: 'HP',
+    price: 67990,
+    originalPrice: 74990,
+    category: 'laptops',
+    image: 'https://images.pexels.com/photos/7974/pexels-photo.jpg',
+    images: ['https://images.pexels.com/photos/7974/pexels-photo.jpg', 'https://images.pexels.com/photos/18105/pexels-photo.jpg'],
+    specs: { processor: 'AMD Ryzen 5 5600H', ram: '8GB DDR4', storage: '512GB SSD', display: '15.6-inch FHD IPS', graphics: 'NVIDIA GTX 1650', battery: 'Up to 8 hours' },
+    features: ['Gaming Keyboard', 'Fast Charging', 'Dual Speakers', 'Multiple Ports'],
+    inStock: true,
+    rating: 4.4,
+    reviews: 89,
+    isFeatured: false,
     isApproved: true,
     isListed: true
   },
@@ -69,22 +65,30 @@ const starterProducts = [
     originalPrice: 279900,
     category: 'desktops',
     image: 'https://images.pexels.com/photos/159204/computer-desk-white-cafe-159204.jpeg',
-    images: [
-      'https://images.pexels.com/photos/159204/computer-desk-white-cafe-159204.jpeg',
-      'https://images.pexels.com/photos/1714208/pexels-photo-1714208.jpeg'
-    ],
-    specs: {
-      processor: 'Intel Core i7-13700K',
-      ram: '32GB DDR5',
-      storage: '1TB NVMe SSD',
-      graphics: 'NVIDIA RTX 4070',
-      chassis: 'ATX Tower',
-      cooling: 'Liquid Cooling'
-    },
+    images: ['https://images.pexels.com/photos/159204/computer-desk-white-cafe-159204.jpeg', 'https://images.pexels.com/photos/1714208/pexels-photo-1714208.jpeg'],
+    specs: { processor: 'Intel Core i7-13700K', ram: '32GB DDR5', storage: '1TB NVMe SSD', graphics: 'NVIDIA RTX 4070', chassis: 'ATX Tower', cooling: 'Liquid Cooling' },
     features: ['RGB Lighting', 'High FPS Gaming', 'Wi-Fi 6', 'Upgrade Ready'],
     inStock: true,
     rating: 4.9,
     reviews: 128,
+    isFeatured: true,
+    isApproved: true,
+    isListed: true
+  },
+  {
+    id: 'desktop-2',
+    name: 'Lenovo Legion Tower 5',
+    brand: 'Lenovo',
+    price: 199900,
+    originalPrice: 229900,
+    category: 'desktops',
+    image: 'https://images.pexels.com/photos/1714208/pexels-photo-1714208.jpeg',
+    images: ['https://images.pexels.com/photos/1714208/pexels-photo-1714208.jpeg', 'https://images.pexels.com/photos/159204/computer-desk-white-cafe-159204.jpeg'],
+    specs: { processor: 'AMD Ryzen 7 7700', ram: '16GB DDR5', storage: '1TB SSD', graphics: 'RTX 4060', cooling: 'Air Cooling' },
+    features: ['Balanced Performance', 'Expandable Storage', 'Quiet Cooling', 'Modern Design'],
+    inStock: true,
+    rating: 4.8,
+    reviews: 112,
     isFeatured: true,
     isApproved: true,
     isListed: true
@@ -97,21 +101,30 @@ const starterProducts = [
     originalPrice: 22990,
     category: 'printers',
     image: 'https://images.pexels.com/photos/4226269/pexels-photo-4226269.jpeg',
-    images: [
-      'https://images.pexels.com/photos/4226269/pexels-photo-4226269.jpeg',
-      'https://images.pexels.com/photos/4226140/pexels-photo-4226140.jpeg'
-    ],
-    specs: {
-      type: 'Laser Printer',
-      printSpeed: '38 ppm',
-      printResolution: '1200 x 1200 dpi',
-      paperSize: 'A4, Legal, Letter',
-      connectivity: 'USB, Ethernet'
-    },
+    images: ['https://images.pexels.com/photos/4226269/pexels-photo-4226269.jpeg', 'https://images.pexels.com/photos/4226140/pexels-photo-4226140.jpeg'],
+    specs: { type: 'Laser Printer', printSpeed: '38 ppm', printResolution: '1200 x 1200 dpi', paperSize: 'A4, Legal, Letter', connectivity: 'USB, Ethernet' },
     features: ['Auto Duplex', 'Business Ready', 'Fast Output', 'Energy Efficient'],
     inStock: true,
     rating: 4.6,
     reviews: 145,
+    isFeatured: false,
+    isApproved: true,
+    isListed: true
+  },
+  {
+    id: 'printer-2',
+    name: 'Canon PIXMA G3020',
+    brand: 'Canon',
+    price: 14990,
+    originalPrice: 17990,
+    category: 'printers',
+    image: 'https://images.pexels.com/photos/4226140/pexels-photo-4226140.jpeg',
+    images: ['https://images.pexels.com/photos/4226140/pexels-photo-4226140.jpeg', 'https://images.pexels.com/photos/4226269/pexels-photo-4226269.jpeg'],
+    specs: { type: 'Inkjet All-in-One', printSpeed: '9.1 ipm (Color)', printResolution: '4800 x 1200 dpi', paperSize: 'A4, Letter, Legal', connectivity: 'USB, Wi-Fi' },
+    features: ['Refillable Ink Tanks', 'Wireless Printing', 'Scan & Copy', 'Borderless Printing'],
+    inStock: true,
+    rating: 4.4,
+    reviews: 203,
     isFeatured: false,
     isApproved: true,
     isListed: true
@@ -124,21 +137,31 @@ const starterProducts = [
     originalPrice: 10990,
     category: 'accessories',
     image: 'https://images.pexels.com/photos/2115256/pexels-photo-2115256.jpeg',
-    images: [
-      'https://images.pexels.com/photos/2115256/pexels-photo-2115256.jpeg',
-      'https://images.pexels.com/photos/2115257/pexels-photo-2115257.jpeg'
-    ],
-    specs: {
-      type: 'Wireless Mouse',
-      connectivity: 'Bluetooth / USB receiver',
-      sensors: '8000 DPI',
-      battery: 'Up to 70 days'
-    },
+    images: ['https://images.pexels.com/photos/2115256/pexels-photo-2115256.jpeg', 'https://images.pexels.com/photos/2115257/pexels-photo-2115257.jpeg'],
+    specs: { type: 'Wireless Mouse', connectivity: 'Bluetooth / USB receiver', sensors: '8000 DPI', battery: 'Up to 70 days' },
     features: ['Silent Clicks', 'Multi-device Control', 'Ergonomic Shape', 'Quick Scroll'],
     inStock: true,
     rating: 4.7,
     reviews: 301,
     isFeatured: true,
+    isApproved: true,
+    isListed: true
+  },
+  {
+    id: 'accessory-2',
+    name: 'Mechanical Keyboard Pro',
+    brand: 'Redragon',
+    price: 5590,
+    originalPrice: 6990,
+    category: 'accessories',
+    image: 'https://images.pexels.com/photos/2115257/pexels-photo-2115257.jpeg',
+    images: ['https://images.pexels.com/photos/2115257/pexels-photo-2115257.jpeg', 'https://images.pexels.com/photos/2115256/pexels-photo-2115256.jpeg'],
+    specs: { type: 'Mechanical Keyboard', layout: 'Full Size', switch: 'Blue Switch', backlight: 'RGB' },
+    features: ['Hot-Swap Keys', 'Gaming Layout', 'Durable Build', 'Programmable Macros'],
+    inStock: true,
+    rating: 4.5,
+    reviews: 219,
+    isFeatured: false,
     isApproved: true,
     isListed: true
   },
@@ -150,22 +173,31 @@ const starterProducts = [
     originalPrice: 99990,
     category: 'gaming',
     image: 'https://images.pexels.com/photos/7974/pexels-photo.jpg',
-    images: [
-      'https://images.pexels.com/photos/7974/pexels-photo.jpg',
-      'https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg'
-    ],
-    specs: {
-      processor: 'AMD Ryzen 7 5800H',
-      ram: '16GB DDR4',
-      storage: '1TB SSD',
-      display: '15.6-inch FHD 144Hz',
-      graphics: 'NVIDIA RTX 3060'
-    },
+    images: ['https://images.pexels.com/photos/7974/pexels-photo.jpg', 'https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg'],
+    specs: { processor: 'AMD Ryzen 7 5800H', ram: '16GB DDR4', storage: '1TB SSD', display: '15.6-inch FHD 144Hz', graphics: 'NVIDIA RTX 3060' },
     features: ['RGB Keyboard', '144Hz Display', 'Advanced Cooling', 'Gaming Optimized'],
     inStock: true,
     rating: 4.7,
     reviews: 167,
     isFeatured: true,
+    isApproved: true,
+    isListed: true
+  },
+  {
+    id: 'gaming-2',
+    name: 'MSI GF63 Thin',
+    brand: 'MSI',
+    price: 74990,
+    originalPrice: 82990,
+    category: 'gaming',
+    image: 'https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg',
+    images: ['https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg', 'https://images.pexels.com/photos/7974/pexels-photo.jpg'],
+    specs: { processor: 'Intel Core i5-12450H', ram: '16GB DDR4', storage: '512GB SSD', display: '15.6-inch FHD 144Hz', graphics: 'NVIDIA GTX 1650' },
+    features: ['Thin Profile', 'High Refresh Display', 'Cooling Boost', 'Fast Boot'],
+    inStock: true,
+    rating: 4.5,
+    reviews: 142,
+    isFeatured: false,
     isApproved: true,
     isListed: true
   },
@@ -177,21 +209,31 @@ const starterProducts = [
     originalPrice: 14990,
     category: 'networking',
     image: 'https://images.pexels.com/photos/2582937/pexels-photo-2582937.jpeg',
-    images: [
-      'https://images.pexels.com/photos/2582937/pexels-photo-2582937.jpeg',
-      'https://images.pexels.com/photos/356056/pexels-photo-356056.jpeg'
-    ],
-    specs: {
-      standard: 'Wi-Fi 6',
-      speed: '5400 Mbps',
-      ports: '1 x 10G WAN, 4 x Gigabit LAN',
-      coverage: 'Up to 3000 sq ft'
-    },
+    images: ['https://images.pexels.com/photos/2582937/pexels-photo-2582937.jpeg', 'https://images.pexels.com/photos/356056/pexels-photo-356056.jpeg'],
+    specs: { standard: 'Wi-Fi 6', speed: '5400 Mbps', ports: '1 x 10G WAN, 4 x Gigabit LAN', coverage: 'Up to 3000 sq ft' },
     features: ['Dual-Band', 'Mesh Ready', 'Secure Router', 'Smart Home Friendly'],
     inStock: true,
     rating: 4.5,
     reviews: 194,
     isFeatured: false,
+    isApproved: true,
+    isListed: true
+  },
+  {
+    id: 'networking-2',
+    name: 'NETGEAR Nighthawk RAX70',
+    brand: 'NETGEAR',
+    price: 15990,
+    originalPrice: 18990,
+    category: 'networking',
+    image: 'https://images.pexels.com/photos/356056/pexels-photo-356056.jpeg',
+    images: ['https://images.pexels.com/photos/356056/pexels-photo-356056.jpeg', 'https://images.pexels.com/photos/2582937/pexels-photo-2582937.jpeg'],
+    specs: { standard: 'Wi-Fi 6', speed: '7200 Mbps', ports: '1 x 10G WAN, 4 x Gigabit LAN', coverage: 'Up to 3500 sq ft' },
+    features: ['Beamforming', 'Parental Controls', 'USB Port', 'Easy Setup'],
+    inStock: true,
+    rating: 4.6,
+    reviews: 177,
+    isFeatured: true,
     isApproved: true,
     isListed: true
   }
@@ -279,23 +321,27 @@ const applyFilters = (products, req) => {
 
 const seedProductsIfEmpty = async () => {
   try {
-    const count = await Product.countDocuments();
-    if (count > 0) {
-      return await Product.find().sort({ createdAt: -1 }).lean();
-    }
+    const existingProducts = await Product.find().sort({ createdAt: -1 }).lean();
+    const existingIds = new Set(existingProducts.map(product => product.id));
+    const missingProducts = starterProducts.filter(product => !existingIds.has(product.id));
 
-    const createdProducts = await Product.insertMany(
-      starterProducts.map(product => ({
+    if (existingProducts.length < starterProducts.length || missingProducts.length > 0) {
+      const productsToInsert = missingProducts.map(product => ({
         ...product,
         isApproved: product.isApproved !== false,
         isListed: product.isListed !== false,
         images: Array.isArray(product.images) && product.images.length ? product.images : [product.image],
         specs: product.specs || {},
         features: Array.isArray(product.features) ? product.features : []
-      }))
-    );
+      }));
 
-    return createdProducts.map(product => product.toObject ? product.toObject() : product);
+      if (productsToInsert.length > 0) {
+        const createdProducts = await Product.insertMany(productsToInsert);
+        return [...existingProducts, ...createdProducts.map(product => product.toObject ? product.toObject() : product)];
+      }
+    }
+
+    return existingProducts;
   } catch (error) {
     console.error('Failed to seed default products:', error.message);
     return [];
@@ -304,9 +350,8 @@ const seedProductsIfEmpty = async () => {
 
 router.get('/', async (req, res) => {
   try {
-    const products = await Product.find().sort({ createdAt: -1 }).lean();
-    const baseProducts = products.length ? products : await seedProductsIfEmpty();
-    const filteredProducts = applyFilters(baseProducts, req);
+    const products = await seedProductsIfEmpty();
+    const filteredProducts = applyFilters(products, req);
     res.json({ success: true, count: filteredProducts.length, data: filteredProducts });
   } catch (error) {
     res.status(500).json({ success: false, message: 'Error fetching products', error: error.message });
@@ -315,8 +360,7 @@ router.get('/', async (req, res) => {
 
 router.get('/featured', async (req, res) => {
   try {
-    const products = await Product.find({ isFeatured: true, isApproved: { $ne: false }, isListed: { $ne: false } }).sort({ createdAt: -1 }).lean();
-    const baseProducts = products.length ? products : await seedProductsIfEmpty();
+    const baseProducts = await seedProductsIfEmpty();
     const featuredProducts = baseProducts.filter(product => product.isFeatured && product.isApproved !== false && product.isListed !== false).slice(0, 8);
     res.json({ success: true, count: featuredProducts.length, data: featuredProducts });
   } catch (error) {
@@ -328,8 +372,7 @@ router.get('/category/:category', async (req, res) => {
   try {
     const { category } = req.params;
     const temp = { ...req, query: { ...req.query, category } };
-    const products = await Product.find({ category: String(category).trim().toLowerCase(), isApproved: { $ne: false } }).sort({ createdAt: -1 }).lean();
-    const baseProducts = products.length ? products : await seedProductsIfEmpty();
+    const baseProducts = await seedProductsIfEmpty();
     const result = applyFilters(baseProducts, temp);
     res.json({ success: true, count: result.length, data: result });
   } catch (error) {
