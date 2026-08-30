@@ -3,12 +3,36 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ShoppingCart, User, Search, Menu, X, Phone, Mail } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
+const ADMIN_UNLOCK_CLICKS = 5;
+const ADMIN_CLICK_RESET_MS = 1200;
+
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [logoClickCount, setLogoClickCount] = useState(0);
+  const [lastLogoClick, setLastLogoClick] = useState(0);
   const { getCartItemsCount } = useCart();
   const navigate = useNavigate();
+
+  const handleLogoClick = () => {
+    const now = Date.now();
+
+    if (now - lastLogoClick > ADMIN_CLICK_RESET_MS) {
+      setLogoClickCount(1);
+      setLastLogoClick(now);
+      return;
+    }
+
+    const nextCount = logoClickCount + 1;
+    setLogoClickCount(nextCount);
+    setLastLogoClick(now);
+
+    if (nextCount >= ADMIN_UNLOCK_CLICKS) {
+      navigate('/admin');
+      setLogoClickCount(0);
+    }
+  };
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -45,12 +69,12 @@ const Header = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-20">
             {/* Logo */}
-            <Link to="/" className="flex items-center">
+            <button type="button" onClick={handleLogoClick} className="flex items-center focus:outline-none">
               <div className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
                 Spell Computers
               </div>
               <div className="ml-2 text-xs text-gray-400 font-light">BILIMORA</div>
-            </Link>
+            </button>
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex space-x-8">
@@ -70,6 +94,9 @@ const Header = () => {
               >
                 <Search className="h-6 w-6" />
               </button>
+              <Link to="/admin" className="hover:text-blue-400 transition-colors font-medium text-sm">
+                Admin
+              </Link>
               <button className="hover:text-blue-400 transition-colors">
                 <User className="h-6 w-6" />
               </button>

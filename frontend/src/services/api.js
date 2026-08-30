@@ -42,6 +42,10 @@ export const productAPI = {
   getByCategory: (category, params) => api.get(`/products/category/${category}`, { params }),
   getFeatured: () => api.get('/products/featured'),
   search: (query) => api.get('/products', { params: { search: query } }),
+  create: (productData) => api.post('/products', productData),
+  update: (id, productData) => api.put(`/products/${id}`, productData),
+  remove: (id) => api.delete(`/products/${id}`),
+  toggleListing: (id, isListed) => api.patch(`/products/${id}/listing`, { isListed }),
 };
 
 export const orderAPI = {

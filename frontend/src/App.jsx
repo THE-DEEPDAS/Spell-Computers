@@ -11,6 +11,7 @@ import Checkout from './pages/Checkout';
 import OrderSuccess from './pages/OrderSuccess';
 import About from './pages/About';
 import ServicesPage from './pages/Services';
+import AdminPanel from './pages/AdminPanel';
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
             <Route path="/order-success" element={<OrderSuccess />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/about" element={<About />} />
+            <Route path="/admin" element={<AdminPanel />} />
           </Routes>
           <Footer />
         </div>
