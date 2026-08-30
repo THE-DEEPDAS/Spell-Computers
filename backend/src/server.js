@@ -1,6 +1,11 @@
 const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
+const dns = require('dns');
+const connectDB = require('./config/database');
+const productRoutes = require('./routes/products');
+
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 // Load environment variables
 dotenv.config();
@@ -21,7 +26,7 @@ app.get('/api/health', (req, res) => {
 });
 
 // Add products route
-app.use('/api/products', require('./routes/products'));
+app.use('/api/products', productRoutes);
 
 // Add other routes
 app.use('/api/orders', require('./routes/orders'));
@@ -38,8 +43,16 @@ app.get('/', (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`🚀 Spell Computers Backend running on port ${PORT}`);
-  console.log(`📍 Environment: ${process.env.NODE_ENV || 'development'}`);
-  console.log(`🌐 Health check: http://localhost:${PORT}/api/health`);
-});
+connectDB()
+  .then(async () => {
+    await productRoutes.seedProductsIfEmpty();
+    app.listen(PORT, () => {
+      console.log(`🚀 Spell Computers Backend running on port ${PORT}`);
+      console.log(`📍 Environment: ${process.env.NODE_ENV || 'development'}`);
+      console.log(`🌐 Health check: http://localhost:${PORT}/api/health`);
+    });
+  })
+  .catch((error) => {
+    console.error('Failed to start server because MongoDB connection failed:', error.message);
+    process.exit(1);
+  });

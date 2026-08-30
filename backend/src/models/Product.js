@@ -1,6 +1,13 @@
 const mongoose = require('mongoose');
 
 const productSchema = new mongoose.Schema({
+  id: {
+    type: String,
+    required: true,
+    unique: true,
+    trim: true,
+    index: true
+  },
   name: {
     type: String,
     required: true,
@@ -69,6 +76,14 @@ const productSchema = new mongoose.Schema({
   isFeatured: {
     type: Boolean,
     default: false
+  },
+  isApproved: {
+    type: Boolean,
+    default: true
+  },
+  isListed: {
+    type: Boolean,
+    default: true
   }
 }, {
   timestamps: true
