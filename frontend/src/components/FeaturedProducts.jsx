@@ -42,9 +42,12 @@ const FeaturedProducts = () => {
 
         <div className="text-center mt-16">
           <div className="bg-gradient-to-r from-blue-600 to-purple-600 inline-block p-1 rounded-2xl">
-            <button className="bg-gray-900 text-white px-8 py-4 rounded-xl font-semibold hover:bg-gray-800 transition-colors duration-300">
+            <a
+              href="/products"
+              className="block bg-gray-900 text-white px-8 py-4 rounded-xl font-semibold hover:bg-gray-800 transition-colors duration-300"
+            >
               View All Products
-            </button>
+            </a>
           </div>
         </div>
       </div>

@@ -1,17 +1,27 @@
 import React, { useState } from 'react';
 import { Mail, Send, Gift, Shield, Truck } from 'lucide-react';
+import { contactAPI } from '../services/api';
 
 const Newsletter = () => {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (email) {
+    if (!email.trim()) return;
+    setError('');
+    setSubmitting(true);
+    try {
+      await contactAPI.subscribeNewsletter(email.trim());
       setSubscribed(true);
       setEmail('');
-      // In production, you would send this to your backend
-      setTimeout(() => setSubscribed(false), 3000);
+      setTimeout(() => setSubscribed(false), 4000);
+    } catch (err) {
+      setError(err.response?.data?.message || 'Unable to subscribe right now. Please try again.');
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -86,12 +96,19 @@ const Newsletter = () => {
                   />
                 </div>
                 
+                {error && (
+                  <div className="rounded-lg bg-red-500/20 border border-red-400/40 px-4 py-2 text-sm text-red-100">
+                    {error}
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold py-4 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2"
+                  disabled={submitting}
+                  className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 disabled:opacity-50 text-white font-semibold py-4 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2"
                 >
                   <Send className="w-5 h-5" />
-                  <span>Subscribe to Newsletter</span>
+                  <span>{submitting ? 'Subscribing...' : 'Subscribe to Newsletter'}</span>
                 </button>
                 
                 <p className="text-xs text-blue-200 text-center">

@@ -1,29 +1,39 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { Filter, Grid, List } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import { productAPI } from '../services/api';
 
 const ProductList = () => {
   const { category } = useParams();
+  const [searchParams] = useSearchParams();
+  const searchQuery = searchParams.get('q') || '';
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [viewMode, setViewMode] = useState('grid');
   const [sortBy, setSortBy] = useState('name');
   const [filterBrand, setFilterBrand] = useState('');
-  const [priceRange, setPriceRange] = useState([0, 200000]);
+  const [maxPriceLimit, setMaxPriceLimit] = useState(300000);
+  const [priceRange, setPriceRange] = useState([0, 300000]);
   const [showFilters, setShowFilters] = useState(false);
 
   useEffect(() => {
     const fetchProducts = async () => {
       try {
         setLoading(true);
-        const response = category
+        const response = searchQuery
+          ? await productAPI.search(searchQuery)
+          : category
           ? await productAPI.getByCategory(category)
-          : await productAPI.getAll();
+          : await productAPI.getAll({ limit: 200 });
 
         const fetchedProducts = Array.isArray(response?.data) ? response.data : [];
         setProducts(fetchedProducts);
+        const highest = fetchedProducts.reduce((max, p) => Math.max(max, Number(p.price) || 0), 0);
+        const computedMax = Math.max(300000, Math.ceil(highest / 10000) * 10000);
+        setMaxPriceLimit(computedMax);
+        setPriceRange([0, computedMax]);
+        setFilterBrand('');
       } catch (error) {
         console.error('Failed to load products from API:', error);
         setProducts([]);
@@ -33,7 +43,7 @@ const ProductList = () => {
     };
 
     fetchProducts();
-  }, [category]);
+  }, [category, searchQuery]);
   
   const brands = useMemo(() => {
     const brandSet = new Set(products.map(product => product.brand));
@@ -64,7 +74,11 @@ const ProductList = () => {
     return filtered;
   }, [products, filterBrand, priceRange, sortBy]);
 
-  const categoryTitle = category ? category.charAt(0).toUpperCase() + category.slice(1) : 'Products';
+  const categoryTitle = searchQuery
+    ? `Search: "${searchQuery}"`
+    : category
+    ? category.charAt(0).toUpperCase() + category.slice(1)
+    : 'All Products';
 
   return (
     <div className="min-h-screen bg-gray-900 py-8">
@@ -159,10 +173,10 @@ const ProductList = () => {
                     <input
                       type="range"
                       min="0"
-                      max="200000"
+                      max={maxPriceLimit}
                       step="1000"
                       value={priceRange[1]}
-                      onChange={(e) => setPriceRange([0, parseInt(e.target.value)])}
+                      onChange={(e) => setPriceRange([0, parseInt(e.target.value, 10)])}
                       className="w-full"
                     />
                     <div className="flex justify-between text-sm text-gray-400">
@@ -176,7 +190,7 @@ const ProductList = () => {
                 <button
                   onClick={() => {
                     setFilterBrand('');
-                    setPriceRange([0, 200000]);
+                    setPriceRange([0, maxPriceLimit]);
                   }}
                   className="w-full bg-gray-700 hover:bg-gray-600 text-white py-2 rounded transition-colors"
                 >

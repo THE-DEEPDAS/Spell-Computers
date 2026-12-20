@@ -115,12 +115,7 @@ const Footer = () => {
             <div className="space-y-4">
               <div className="flex items-start space-x-3">
                 <MapPin className="w-5 h-5 text-blue-400 mt-1 flex-shrink-0" />
-                <div
-                  href="https://share.google/UTdJRf3PvUIoLGC6y"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
-                >
+                <div className="text-gray-300 hover:text-blue-400 transition-colors duration-300">
                   <a
                     href="https://share.google/UTdJRf3PvUIoLGC6y"
                     target="_blank"
@@ -171,22 +166,22 @@ const Footer = () => {
             </p>
             <div className="flex space-x-6 mt-4 md:mt-0">
               <Link
-                to="/privacy"
+                to="/about"
                 className="text-gray-400 hover:text-blue-400 text-sm transition-colors duration-300"
               >
-                Privacy Policy
+                About Us
               </Link>
               <Link
-                to="/terms"
+                to="/services"
                 className="text-gray-400 hover:text-blue-400 text-sm transition-colors duration-300"
               >
-                Terms of Service
+                Services
               </Link>
               <Link
-                to="/warranty"
-                className="text-gray-400 hover:text-blue-400 text-sm transition-colors duration-300"
+                to="/admin"
+                className="text-gray-500 hover:text-blue-400 text-sm transition-colors duration-300"
               >
-                Warranty
+                Admin
               </Link>
             </div>
           </div>

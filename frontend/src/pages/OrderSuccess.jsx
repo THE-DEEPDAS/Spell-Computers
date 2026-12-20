@@ -147,9 +147,13 @@ const OrderSuccess = () => {
 
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <button className="flex items-center justify-center space-x-2 bg-gray-800 hover:bg-gray-700 text-white px-8 py-4 rounded-lg font-semibold transition-colors">
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="flex items-center justify-center space-x-2 bg-gray-800 hover:bg-gray-700 text-white px-8 py-4 rounded-lg font-semibold transition-colors"
+          >
             <Download className="h-5 w-5" />
-            <span>Download Invoice</span>
+            <span>Print / Save Invoice</span>
           </button>
           
           <Link
@@ -168,8 +172,8 @@ const OrderSuccess = () => {
             If you have any questions about your order, feel free to contact our support team.
           </p>
           <div className="flex justify-center space-x-6 text-sm">
-            <div className="text-blue-400">📞 +91 98765 43210</div>
-            <div className="text-blue-400">✉️ support@techhub.com</div>
+            <a href="tel:+919825759660" className="text-blue-400 hover:underline">📞 +91 98257 59660</a>
+            <a href="mailto:sphitesh@gmail.com" className="text-blue-400 hover:underline">✉️ sphitesh@gmail.com</a>
           </div>
         </div>
       </div>

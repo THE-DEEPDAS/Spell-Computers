@@ -58,6 +58,18 @@ const ProductDetail = () => {
     }
   };
 
+  const handleShare = () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(window.location.href).catch(() => {});
+    }
+  };
+
+  const galleryImages = Array.isArray(product.images) && product.images.length > 0
+    ? product.images
+    : [product.image || 'https://images.pexels.com/photos/18105/pexels-photo.jpg'];
+  const features = Array.isArray(product.features) ? product.features : [];
+  const specEntries = product.specs && typeof product.specs === 'object' ? Object.entries(product.specs) : [];
+
   return (
     <div className="min-h-screen bg-gray-900 py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -86,19 +98,19 @@ const ProductDetail = () => {
           <div className="space-y-4">
             <div className="aspect-square bg-gray-800 rounded-2xl overflow-hidden">
               <img
-                src={product.images[selectedImage]}
+                src={galleryImages[selectedImage] || galleryImages[0]}
                 alt={product.name}
                 className="w-full h-full object-cover"
               />
             </div>
             
-            {product.images.length > 1 && (
-              <div className="flex space-x-4">
-                {product.images.map((image, index) => (
+            {galleryImages.length > 1 && (
+              <div className="flex space-x-4 overflow-x-auto pb-1">
+                {galleryImages.map((image, index) => (
                   <button
                     key={index}
                     onClick={() => setSelectedImage(index)}
-                    className={`w-20 h-20 rounded-lg overflow-hidden border-2 ${
+                    className={`w-20 h-20 rounded-lg overflow-hidden border-2 flex-shrink-0 ${
                       selectedImage === index ? 'border-blue-500' : 'border-gray-700'
                     }`}
                   >
@@ -154,6 +166,11 @@ const ProductDetail = () => {
               )}
             </div>
 
+            {/* Description */}
+            {product.description && (
+              <p className="text-gray-300 leading-relaxed">{product.description}</p>
+            )}
+
             {/* Stock Status */}
             <div className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold ${
               product.inStock ? 'bg-green-600/20 text-green-400' : 'bg-red-600/20 text-red-400'
@@ -198,24 +215,31 @@ const ProductDetail = () => {
                   <Heart className="h-5 w-5" />
                 </button>
                 
-                <button className="bg-gray-800 hover:bg-gray-700 text-white p-4 rounded-lg transition-colors">
+                <button
+                  type="button"
+                  onClick={handleShare}
+                  title="Copy product link"
+                  className="bg-gray-800 hover:bg-gray-700 text-white p-4 rounded-lg transition-colors"
+                >
                   <Share2 className="h-5 w-5" />
                 </button>
               </div>
             </div>
 
             {/* Features */}
-            <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-white">Key Features</h3>
-              <div className="grid grid-cols-2 gap-2">
-                {product.features.map((feature, index) => (
-                  <div key={index} className="flex items-center text-gray-300 text-sm">
-                    <div className="w-2 h-2 bg-blue-400 rounded-full mr-3"></div>
-                    {feature}
-                  </div>
-                ))}
+            {features.length > 0 && (
+              <div className="space-y-4">
+                <h3 className="text-lg font-semibold text-white">Key Features</h3>
+                <div className="grid grid-cols-2 gap-2">
+                  {features.map((feature, index) => (
+                    <div key={index} className="flex items-center text-gray-300 text-sm">
+                      <div className="w-2 h-2 bg-blue-400 rounded-full mr-3"></div>
+                      {feature}
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Benefits */}
             <div className="grid grid-cols-3 gap-4 py-6 border-t border-gray-800">
@@ -230,7 +254,7 @@ const ProductDetail = () => {
                 <Shield className="h-6 w-6 text-green-400" />
                 <div>
                   <div className="text-white font-semibold text-sm">Warranty</div>
-                  <div className="text-gray-400 text-xs">Manufacturer warranty</div>
+                  <div className="text-gray-400 text-xs">{product.warranty || 'Manufacturer warranty'}</div>
                 </div>
               </div>
               <div className="flex items-center space-x-3">
@@ -245,21 +269,23 @@ const ProductDetail = () => {
         </div>
 
         {/* Specifications */}
-        <div className="mt-16">
-          <h2 className="text-2xl font-bold text-white mb-8">Specifications</h2>
-          <div className="bg-gray-800 rounded-2xl p-8">
-            <div className="grid md:grid-cols-2 gap-6">
-              {Object.entries(product.specs).map(([key, value]) => (
-                <div key={key} className="flex justify-between items-center py-3 border-b border-gray-700 last:border-b-0">
-                  <span className="text-gray-300 font-medium capitalize">
-                    {key.replace(/([A-Z])/g, ' $1')}
-                  </span>
-                  <span className="text-white font-semibold">{value}</span>
-                </div>
-              ))}
+        {specEntries.length > 0 && (
+          <div className="mt-16">
+            <h2 className="text-2xl font-bold text-white mb-8">Specifications</h2>
+            <div className="bg-gray-800 rounded-2xl p-8">
+              <div className="grid md:grid-cols-2 gap-6">
+                {specEntries.map(([key, value]) => (
+                  <div key={key} className="flex justify-between items-center py-3 border-b border-gray-700 last:border-b-0">
+                    <span className="text-gray-300 font-medium capitalize">
+                      {key.replace(/([A-Z])/g, ' $1')}
+                    </span>
+                    <span className="text-white font-semibold">{String(value)}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
