@@ -5,7 +5,6 @@ import {
   EyeOff,
   Lock,
   LogOut,
-  Mail,
   MessageSquare,
   Package,
   Pencil,
@@ -63,9 +62,7 @@ const rowsToSpecsObject = (rows = []) => {
   const result = {};
   for (const row of rows) {
     const k = String(row.key || '').trim();
-    if (k) {
-      result[k] = String(row.value ?? '').trim();
-    }
+    if (k) result[k] = String(row.value ?? '').trim();
   }
   return result;
 };
@@ -98,6 +95,9 @@ const sanitizeDraft = (product = {}) => {
   };
 };
 
+const inputCls =
+  'w-full rounded border border-[#a6a6a6] bg-white px-3 py-2 text-sm text-[#0f1111] focus:border-[#007185] focus:ring-1 focus:ring-[#007185] outline-none';
+
 const AdminLoginGate = () => {
   const { adminLogin, user, isAuthenticated, logout } = useAuth();
   const [email, setEmail] = useState('');
@@ -121,7 +121,7 @@ const AdminLoginGate = () => {
 
   if (showForgot) {
     return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center px-4 py-16">
+      <div className="min-h-[75vh] bg-[#eaeded] flex items-center justify-center px-4 py-12">
         <ForgotPassword isAdminContext onDone={() => setShowForgot(false)} />
       </div>
     );
@@ -141,84 +141,80 @@ const AdminLoginGate = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 flex items-center justify-center px-4 py-16">
-      <div className="w-full max-w-md bg-gray-800 border border-gray-700 rounded-2xl p-8 shadow-2xl">
-        <div className="text-center mb-8">
-          <div className="mx-auto mb-3 w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center">
-            <Shield className="h-7 w-7 text-white" />
+    <div className="min-h-[75vh] bg-[#eaeded] flex items-center justify-center px-4 py-12">
+      <div className="w-full max-w-[400px] bg-white border border-[#d5d9d9] rounded-lg p-6 shadow-sm">
+        <div className="flex items-center gap-3 mb-5 pb-4 border-b border-gray-200">
+          <div className="w-10 h-10 rounded-md bg-[#232f3e] text-[#febd69] flex items-center justify-center flex-shrink-0">
+            <Shield className="h-5 w-5" />
           </div>
-          <h1 className="text-2xl font-bold text-white">Admin Portal</h1>
-          <p className="text-gray-400 text-sm mt-1">Sign in with the Spell Computers admin account</p>
+          <div>
+            <h1 className="text-xl font-bold text-[#0f1111]">Store Admin Sign In</h1>
+            <p className="text-xs text-[#565959]">Spell Computers Bilimora Management</p>
+          </div>
         </div>
 
         {!adminConfigured && (
-          <div className="mb-5 rounded-lg border border-yellow-500/40 bg-yellow-500/10 p-4 text-xs text-yellow-200 space-y-2">
-            <p className="font-semibold">Admin account is not set up yet.</p>
-            <p>Run this command inside the <code className="bg-black/40 px-1 rounded">backend</code> folder:</p>
-            <code className="block bg-black/50 p-2 rounded text-[11px] break-all">
+          <div className="mb-4 rounded-md border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900 space-y-1.5">
+            <p className="font-bold">Admin account is not set up yet.</p>
+            <p>Run this in the <code className="bg-amber-100 px-1 rounded">backend</code> folder:</p>
+            <code className="block bg-white border border-amber-200 p-2 rounded text-[11px] break-all">
               node setup-admin.js admin@example.com YourStrongPassword
             </code>
           </div>
         )}
 
         {isAuthenticated && user?.role !== 'admin' && (
-          <div className="mb-5 rounded-lg border border-orange-500/40 bg-orange-500/10 px-4 py-3 text-sm text-orange-200 flex items-center justify-between gap-2">
+          <div className="mb-4 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900 flex items-center justify-between gap-2">
             <span>Signed in as customer ({user.email}).</span>
-            <button type="button" onClick={logout} className="underline text-xs font-medium">
+            <button type="button" onClick={logout} className="underline font-semibold">
               Sign out
             </button>
           </div>
         )}
 
         {error && (
-          <div className="mb-5 rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+          <div className="mb-4 rounded-md border border-red-300 bg-red-50 px-3 py-2 text-xs text-[#cc0c39]">
             {error}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Admin Email</label>
-            <div className="relative">
-              <Mail className="absolute left-3 top-3.5 h-5 w-5 text-gray-400" />
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                placeholder="admin@spellcomputers.com"
-                className="w-full rounded-lg bg-gray-900 border border-gray-700 pl-10 pr-4 py-3 text-white focus:border-blue-500 outline-none"
-              />
-            </div>
+            <label className="block text-xs font-bold text-[#0f1111] mb-1">Admin Email</label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className={inputCls}
+            />
           </div>
 
           <div>
-            <div className="flex items-center justify-between mb-2">
-              <label className="block text-sm font-medium text-gray-300">Password</label>
+            <div className="flex items-center justify-between mb-1">
+              <label className="text-xs font-bold text-[#0f1111]">Password</label>
               <button
                 type="button"
                 onClick={() => setShowForgot(true)}
-                className="text-sm text-blue-400 hover:text-blue-300"
+                className="retail-link text-xs"
               >
                 Forgot password?
               </button>
             </div>
             <div className="relative">
-              <Lock className="absolute left-3 top-3.5 h-5 w-5 text-gray-400" />
               <input
                 type={showPassword ? 'text' : 'password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                placeholder="Enter admin password"
-                className="w-full rounded-lg bg-gray-900 border border-gray-700 pl-10 pr-11 py-3 text-white focus:border-blue-500 outline-none"
+                className={`${inputCls} pr-9`}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-3.5 text-gray-400 hover:text-gray-200"
+                className="absolute right-2.5 top-2.5 text-gray-500"
               >
-                {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
           </div>
@@ -226,9 +222,9 @@ const AdminLoginGate = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 disabled:opacity-50 py-3 font-semibold text-white transition"
+            className="btn-buy w-full py-2.5 text-sm font-semibold"
           >
-            {submitting ? 'Signing in...' : 'Sign In to Admin Panel'}
+            {submitting ? 'Signing in...' : 'Sign In to Admin Portal'}
           </button>
         </form>
       </div>
@@ -242,7 +238,6 @@ const AdminPanel = () => {
   const [activeTab, setActiveTab] = useState('products');
   const [notice, setNotice] = useState({ type: '', text: '' });
 
-  // Products state
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedId, setSelectedId] = useState('');
@@ -256,18 +251,14 @@ const AdminPanel = () => {
   const [inventoryCategory, setInventoryCategory] = useState('all');
   const [inventoryVisibility, setInventoryVisibility] = useState('all');
 
-  // Orders & Inquiries state
   const [orders, setOrders] = useState([]);
   const [messages, setMessages] = useState([]);
   const [subscribers, setSubscribers] = useState([]);
 
-  // Admin account state
   const [accountProfile, setAccountProfile] = useState({ name: '', phone: '' });
   const [passwords, setPasswords] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' });
 
-  const showNotice = (type, text) => {
-    setNotice({ type, text });
-  };
+  const showNotice = (type, text) => setNotice({ type, text });
 
   const applyProductToEditor = (product) => {
     setSelectedId(product.id);
@@ -282,11 +273,8 @@ const AdminPanel = () => {
       const response = await productAPI.getAll({ includeUnlisted: true, limit: 500 });
       const productList = Array.isArray(response?.data) ? response.data : [];
       setProducts(productList);
-      if (!selectedId && productList.length > 0) {
-        applyProductToEditor(productList[0]);
-      }
+      if (!selectedId && productList.length > 0) applyProductToEditor(productList[0]);
     } catch (error) {
-      console.error('Failed to fetch products:', error);
       showNotice('error', error.response?.data?.message || 'Failed to load products.');
     } finally {
       setLoading(false);
@@ -351,15 +339,13 @@ const AdminPanel = () => {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-gray-900 text-gray-300 flex items-center justify-center">
+      <div className="min-h-[60vh] bg-[#eaeded] text-[#565959] flex items-center justify-center text-sm">
         Checking admin session...
       </div>
     );
   }
 
-  if (!isAdmin) {
-    return <AdminLoginGate />;
-  }
+  if (!isAdmin) return <AdminLoginGate />;
 
   const handleCreateNew = () => {
     setSelectedId('');
@@ -397,14 +383,13 @@ const AdminPanel = () => {
   const handleImageUpload = async (event) => {
     const file = event.target.files?.[0];
     if (!file) return;
-
     try {
       setUploadingImage(true);
       setNotice({ type: '', text: '' });
       const res = await productAPI.uploadImage(file);
       if (res?.data?.url) {
         setDraft((prev) => ({ ...prev, image: res.data.url }));
-        showNotice('success', 'Image uploaded successfully! Click Save to apply.');
+        showNotice('success', 'Image uploaded successfully. Click Save Changes to apply.');
       }
     } catch (error) {
       showNotice('error', error.response?.data?.message || 'Unable to upload image.');
@@ -416,15 +401,11 @@ const AdminPanel = () => {
 
   const handleChange = (event) => {
     const { name, value, type, checked } = event.target;
-    setDraft((prev) => ({
-      ...prev,
-      [name]: type === 'checkbox' ? checked : value,
-    }));
+    setDraft((prev) => ({ ...prev, [name]: type === 'checkbox' ? checked : value }));
   };
 
   const handleSave = async () => {
     setNotice({ type: '', text: '' });
-
     if (!draft.name.trim() || !draft.brand.trim()) {
       showNotice('error', 'Product Name and Brand are required.');
       return;
@@ -432,12 +413,8 @@ const AdminPanel = () => {
 
     const priceValue = Number(draft.price);
     const originalPriceValue = draft.originalPrice === '' ? priceValue : Number(draft.originalPrice);
-    if (Number.isNaN(priceValue) || priceValue < 0) {
-      showNotice('error', 'Please enter a valid non-negative price.');
-      return;
-    }
-    if (Number.isNaN(originalPriceValue) || originalPriceValue < 0) {
-      showNotice('error', 'Please enter a valid non-negative original price.');
+    if (Number.isNaN(priceValue) || priceValue < 0 || Number.isNaN(originalPriceValue) || originalPriceValue < 0) {
+      showNotice('error', 'Please enter valid non-negative prices.');
       return;
     }
 
@@ -451,7 +428,7 @@ const AdminPanel = () => {
         }
         specsObj = parsed;
       } catch {
-        showNotice('error', 'Invalid Specs JSON syntax. Please fix it before saving.');
+        showNotice('error', 'Invalid Specs JSON syntax.');
         return;
       }
     } else {
@@ -459,10 +436,7 @@ const AdminPanel = () => {
     }
 
     const primaryImage = draft.image.trim() || 'https://images.pexels.com/photos/18105/pexels-photo.jpg';
-    const extraImages = draft.imagesText
-      .split(/\r?\n/)
-      .map((u) => u.trim())
-      .filter(Boolean);
+    const extraImages = draft.imagesText.split(/\r?\n/).map((u) => u.trim()).filter(Boolean);
 
     const payload = {
       id: draft.id || undefined,
@@ -474,10 +448,7 @@ const AdminPanel = () => {
       image: primaryImage,
       images: Array.from(new Set([primaryImage, ...extraImages])),
       specs: specsObj,
-      features: draft.features
-        .split(',')
-        .map((item) => item.trim())
-        .filter(Boolean),
+      features: draft.features.split(',').map((item) => item.trim()).filter(Boolean),
       description: draft.description.trim(),
       warranty: draft.warranty.trim() || '1 Year',
       stockQuantity: Math.max(0, parseInt(draft.stockQuantity, 10) || 0),
@@ -496,13 +467,13 @@ const AdminPanel = () => {
         const updatedProduct = response?.data || payload;
         setProducts((prev) => prev.map((p) => (p.id === selectedId ? updatedProduct : p)));
         applyProductToEditor(updatedProduct);
-        showNotice('success', `"${updatedProduct.name}" updated successfully!`);
+        showNotice('success', `"${updatedProduct.name}" updated successfully.`);
       } else {
         const response = await productAPI.create(payload);
         const createdProduct = response?.data || payload;
         setProducts((prev) => [createdProduct, ...prev]);
         applyProductToEditor(createdProduct);
-        showNotice('success', `"${createdProduct.name}" created successfully!`);
+        showNotice('success', `"${createdProduct.name}" created successfully.`);
       }
     } catch (error) {
       showNotice('error', error.response?.data?.message || 'Unable to save product.');
@@ -517,10 +488,8 @@ const AdminPanel = () => {
       const nextProduct = updated?.data;
       if (nextProduct) {
         setProducts((prev) => prev.map((p) => (p.id === productId ? nextProduct : p)));
-        if (selectedId === productId) {
-          setDraft((prev) => ({ ...prev, isListed: nextProduct.isListed }));
-        }
-        showNotice('success', nextProduct.isListed ? 'Product is now listed on the storefront.' : 'Product delisted from the storefront.');
+        if (selectedId === productId) setDraft((prev) => ({ ...prev, isListed: nextProduct.isListed }));
+        showNotice('success', nextProduct.isListed ? 'Product listed on storefront.' : 'Product delisted.');
       }
     } catch (error) {
       showNotice('error', error.response?.data?.message || 'Failed to update listing state.');
@@ -529,17 +498,13 @@ const AdminPanel = () => {
 
   const handleDelete = async (productId, name) => {
     if (!window.confirm(`Permanently delete "${name}" from inventory?`)) return;
-
     try {
       await productAPI.remove(productId);
       const remaining = products.filter((p) => p.id !== productId);
       setProducts(remaining);
       if (selectedId === productId) {
-        if (remaining[0]) {
-          applyProductToEditor(remaining[0]);
-        } else {
-          handleCreateNew();
-        }
+        if (remaining[0]) applyProductToEditor(remaining[0]);
+        else handleCreateNew();
       }
       showNotice('success', `"${name}" deleted.`);
     } catch (error) {
@@ -605,40 +570,40 @@ const AdminPanel = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white py-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <div className="min-h-screen bg-[#eaeded] py-6 px-3 sm:px-5">
+      <div className="max-w-[1440px] mx-auto">
+        {/* Top Bar */}
+        <div className="bg-white border border-[#e3e6e6] rounded-md px-5 py-4 mb-5 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-blue-400">Spell Computers Admin</p>
-            <h1 className="text-3xl md:text-4xl font-bold mt-1">Management Dashboard</h1>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#007185]">Seller Central • Spell Computers</p>
+            <h1 className="text-2xl font-bold text-[#0f1111]">Store Management Dashboard</h1>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             {activeTab === 'products' && (
               <button
                 type="button"
                 onClick={handleCreateNew}
-                className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 rounded-lg px-4 py-2.5 text-sm font-medium"
+                className="btn-buy inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold"
               >
                 <Plus className="h-4 w-4" />
-                New Product
+                Add Product
               </button>
             )}
             <button
               type="button"
               onClick={logout}
-              className="inline-flex items-center gap-2 bg-gray-800 border border-gray-700 hover:bg-gray-700 rounded-lg px-4 py-2.5 text-sm font-medium text-gray-200"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#d5d9d9] bg-white hover:bg-[#f7f8f8] px-4 py-2 text-xs font-medium text-[#0f1111]"
             >
               <LogOut className="h-4 w-4" />
-              Sign Out
+              Sign out
             </button>
           </div>
         </div>
 
-        {/* Navigation Tabs */}
-        <div className="flex flex-wrap gap-2 border-b border-gray-700 mb-6">
+        {/* Tabs */}
+        <div className="flex flex-wrap gap-1 border-b border-gray-300 mb-5">
           {[
-            { id: 'products', label: 'Products', icon: Package },
+            { id: 'products', label: 'Manage Inventory', icon: Package },
             { id: 'orders', label: 'Orders', icon: ShoppingBag },
             { id: 'inquiries', label: 'Inquiries & Newsletter', icon: MessageSquare },
             { id: 'account', label: 'Admin Account', icon: Shield },
@@ -650,8 +615,10 @@ const AdminPanel = () => {
                 setActiveTab(id);
                 setNotice({ type: '', text: '' });
               }}
-              className={`inline-flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition ${
-                activeTab === id ? 'border-blue-500 text-blue-400' : 'border-transparent text-gray-400 hover:text-white'
+              className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 transition ${
+                activeTab === id
+                  ? 'border-[#e47911] bg-white text-[#0f1111] rounded-t'
+                  : 'border-transparent text-[#565959] hover:text-[#0f1111]'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -660,13 +627,13 @@ const AdminPanel = () => {
           ))}
         </div>
 
-        {/* Notice Banner */}
+        {/* Notice */}
         {notice.text && (
           <div
-            className={`mb-6 flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm border ${
+            className={`mb-5 flex items-center justify-between gap-3 rounded-md px-4 py-3 text-sm border ${
               notice.type === 'success'
-                ? 'bg-green-500/10 border-green-500/40 text-green-200'
-                : 'bg-red-500/10 border-red-500/40 text-red-200'
+                ? 'bg-green-50 border-green-300 text-[#007600]'
+                : 'bg-red-50 border-red-300 text-[#cc0c39]'
             }`}
           >
             <div className="flex items-center gap-2">
@@ -682,49 +649,47 @@ const AdminPanel = () => {
         {/* PRODUCTS TAB */}
         {activeTab === 'products' && (
           <>
-            <div className="grid gap-4 md:grid-cols-4 mb-8">
-              <div className="bg-gray-800 border border-gray-700 rounded-2xl p-5">
-                <div className="text-sm text-gray-400">Total Products</div>
-                <div className="text-3xl font-bold mt-2">{dashboardStats.totalProducts}</div>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-5">
+              <div className="bg-white border border-[#e3e6e6] rounded-md p-4">
+                <div className="text-xs text-[#565959]">Total Products</div>
+                <div className="text-2xl font-bold text-[#0f1111] mt-1">{dashboardStats.totalProducts}</div>
               </div>
-              <div className="bg-gray-800 border border-gray-700 rounded-2xl p-5">
-                <div className="text-sm text-gray-400">Listed</div>
-                <div className="text-3xl font-bold mt-2 text-green-400">{dashboardStats.listedProducts}</div>
+              <div className="bg-white border border-[#e3e6e6] rounded-md p-4">
+                <div className="text-xs text-[#565959]">Active / Listed</div>
+                <div className="text-2xl font-bold text-[#007600] mt-1">{dashboardStats.listedProducts}</div>
               </div>
-              <div className="bg-gray-800 border border-gray-700 rounded-2xl p-5">
-                <div className="text-sm text-gray-400">Delisted</div>
-                <div className="text-3xl font-bold mt-2 text-red-400">{dashboardStats.delistedProducts}</div>
+              <div className="bg-white border border-[#e3e6e6] rounded-md p-4">
+                <div className="text-xs text-[#565959]">Delisted</div>
+                <div className="text-2xl font-bold text-[#cc0c39] mt-1">{dashboardStats.delistedProducts}</div>
               </div>
-              <div className="bg-gray-800 border border-gray-700 rounded-2xl p-5">
-                <div className="text-sm text-gray-400">Featured</div>
-                <div className="text-3xl font-bold mt-2 text-blue-400">{dashboardStats.featuredProducts}</div>
+              <div className="bg-white border border-[#e3e6e6] rounded-md p-4">
+                <div className="text-xs text-[#565959]">Featured</div>
+                <div className="text-2xl font-bold text-[#007185] mt-1">{dashboardStats.featuredProducts}</div>
               </div>
             </div>
 
             {loading ? (
-              <div className="text-gray-300">Loading products...</div>
+              <div className="text-sm text-[#565959]">Loading inventory...</div>
             ) : (
-              <div className="grid gap-8 xl:grid-cols-[400px_minmax(0,1fr)]">
-                {/* Inventory List */}
-                <aside className="bg-gray-800 rounded-2xl border border-gray-700 overflow-hidden flex flex-col">
-                  <div className="p-4 border-b border-gray-700 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <h2 className="text-lg font-semibold">Inventory ({filteredProducts.length})</h2>
-                    </div>
+              <div className="grid gap-5 xl:grid-cols-[380px_minmax(0,1fr)] items-start">
+                {/* Inventory Sidebar */}
+                <aside className="bg-white border border-[#e3e6e6] rounded-md overflow-hidden">
+                  <div className="p-4 border-b border-gray-200 space-y-2.5 bg-[#f7f8f8]">
+                    <h2 className="text-sm font-bold text-[#0f1111]">Inventory ({filteredProducts.length})</h2>
                     <div className="relative">
-                      <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+                      <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-400" />
                       <input
                         value={inventorySearch}
                         onChange={(e) => setInventorySearch(e.target.value)}
                         placeholder="Search products..."
-                        className="w-full rounded-lg bg-gray-900 border border-gray-700 pl-9 pr-3 py-2 text-sm text-white focus:border-blue-500 outline-none"
+                        className="w-full rounded border border-[#a6a6a6] bg-white pl-8 pr-3 py-1.5 text-xs text-[#0f1111] outline-none focus:border-[#007185]"
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       <select
                         value={inventoryCategory}
                         onChange={(e) => setInventoryCategory(e.target.value)}
-                        className="rounded-lg bg-gray-900 border border-gray-700 px-2.5 py-2 text-xs text-white outline-none"
+                        className="rounded border border-[#d5d9d9] bg-white px-2 py-1.5 text-xs text-[#0f1111] outline-none"
                       >
                         <option value="all">All Categories</option>
                         {CATEGORIES.map((c) => (
@@ -734,7 +699,7 @@ const AdminPanel = () => {
                       <select
                         value={inventoryVisibility}
                         onChange={(e) => setInventoryVisibility(e.target.value)}
-                        className="rounded-lg bg-gray-900 border border-gray-700 px-2.5 py-2 text-xs text-white outline-none"
+                        className="rounded border border-[#d5d9d9] bg-white px-2 py-1.5 text-xs text-[#0f1111] outline-none"
                       >
                         <option value="all">All Status</option>
                         <option value="listed">Listed</option>
@@ -743,72 +708,70 @@ const AdminPanel = () => {
                     </div>
                   </div>
 
-                  <div className="max-h-[820px] overflow-y-auto">
+                  <div className="max-h-[780px] overflow-y-auto divide-y divide-gray-200">
                     {filteredProducts.length === 0 ? (
-                      <div className="p-6 text-center text-sm text-gray-400">No matching products.</div>
+                      <div className="p-6 text-center text-xs text-[#565959]">No matching products.</div>
                     ) : (
                       filteredProducts.map((product) => (
                         <div
                           key={product.id}
-                          className={`border-b border-gray-700 p-4 transition ${
-                            selectedId === product.id ? 'bg-gray-700/80' : 'bg-gray-800 hover:bg-gray-700/50'
+                          className={`p-3.5 transition ${
+                            selectedId === product.id ? 'bg-[#e7f4f5] border-l-4 border-l-[#007185]' : 'hover:bg-[#fafafa]'
                           }`}
                         >
                           <div className="flex items-start gap-3">
                             <img
                               src={product.image || 'https://images.pexels.com/photos/18105/pexels-photo.jpg'}
                               alt={product.name}
-                              className="w-16 h-16 object-cover rounded-lg flex-shrink-0"
+                              className="w-14 h-14 object-cover rounded border border-gray-200 flex-shrink-0"
                             />
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center justify-between gap-2">
                                 <button
                                   type="button"
                                   onClick={() => applyProductToEditor(product)}
-                                  className="text-left font-semibold text-white truncate hover:text-blue-300"
+                                  className="text-left text-sm font-semibold text-[#0f1111] truncate hover:text-[#c7511f]"
                                 >
                                   {product.name}
                                 </button>
                                 <span
-                                  className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold flex-shrink-0 ${
+                                  className={`rounded-full px-2 py-0.5 text-[10px] font-bold flex-shrink-0 ${
                                     product.isListed === false
-                                      ? 'bg-red-500/20 text-red-300'
-                                      : 'bg-green-500/20 text-green-300'
+                                      ? 'bg-red-100 text-[#cc0c39]'
+                                      : 'bg-green-100 text-[#007600]'
                                   }`}
                                 >
                                   {product.isListed === false ? 'Delisted' : 'Listed'}
                                 </span>
                               </div>
-                              <p className="text-xs text-gray-400 mt-1 capitalize">
+                              <p className="text-[11px] text-[#565959] capitalize mt-0.5">
                                 {product.brand} • {product.category}
                               </p>
-                              <p className="text-base font-bold text-blue-300 mt-1">
-                                ₹{Number(product.price || 0).toLocaleString()}
+                              <p className="text-sm font-bold text-[#0f1111] mt-1 tabular-nums">
+                                ₹{Number(product.price || 0).toLocaleString('en-IN')}
                               </p>
-                              <div className="flex items-center gap-2 mt-2.5">
+                              <div className="flex items-center gap-1.5 mt-2">
                                 <button
                                   type="button"
                                   onClick={() => handleToggleListing(product.id, product.isListed !== false)}
-                                  className="inline-flex items-center gap-1 rounded-md bg-gray-700 px-2 py-1 text-xs text-gray-200 hover:bg-gray-600"
+                                  className="inline-flex items-center gap-1 rounded border border-[#d5d9d9] bg-white px-2 py-0.5 text-[11px] text-[#0f1111] hover:bg-gray-50"
                                 >
-                                  {product.isListed === false ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+                                  {product.isListed === false ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
                                   {product.isListed === false ? 'List' : 'Delist'}
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => applyProductToEditor(product)}
-                                  className="inline-flex items-center gap-1 rounded-md bg-gray-700 px-2 py-1 text-xs text-gray-200 hover:bg-gray-600"
+                                  className="inline-flex items-center gap-1 rounded border border-[#d5d9d9] bg-white px-2 py-0.5 text-[11px] text-[#0f1111] hover:bg-gray-50"
                                 >
-                                  <Pencil className="h-3.5 w-3.5" />
-                                  Edit
+                                  <Pencil className="h-3 w-3" /> Edit
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => handleDelete(product.id, product.name)}
-                                  className="inline-flex items-center gap-1 rounded-md bg-red-500/20 px-2 py-1 text-xs text-red-200 hover:bg-red-500/30"
+                                  className="inline-flex items-center gap-1 rounded border border-red-200 bg-red-50 px-2 py-0.5 text-[11px] text-[#cc0c39] hover:bg-red-100"
                                 >
-                                  <Trash2 className="h-3.5 w-3.5" />
-                                  Delete
+                                  <Trash2 className="h-3 w-3" /> Delete
                                 </button>
                               </div>
                             </div>
@@ -819,152 +782,79 @@ const AdminPanel = () => {
                   </div>
                 </aside>
 
-                {/* Product Editor */}
-                <section className="bg-gray-800 rounded-2xl border border-gray-700 p-6">
-                  <div className="flex items-center justify-between mb-6">
+                {/* Editor */}
+                <section className="bg-white border border-[#e3e6e6] rounded-md p-6">
+                  <div className="flex items-center justify-between border-b border-gray-200 pb-4 mb-5">
                     <div>
-                      <h2 className="text-2xl font-semibold">{selectedId ? 'Edit Product' : 'Add New Product'}</h2>
-                      {selectedId && <p className="text-xs text-gray-400 mt-1">ID: {selectedId}</p>}
+                      <h2 className="text-xl font-bold text-[#0f1111]">{selectedId ? 'Edit Listing' : 'Add New Product'}</h2>
+                      {selectedId && <p className="text-xs text-[#565959]">Product ID: {selectedId}</p>}
                     </div>
                     {selectedId && (
-                      <button
-                        type="button"
-                        onClick={handleCreateNew}
-                        className="inline-flex items-center gap-1.5 text-sm text-gray-300 hover:text-white"
-                      >
-                        <X className="h-4 w-4" />
-                        New Product
+                      <button type="button" onClick={handleCreateNew} className="retail-link text-xs font-medium inline-flex items-center gap-1">
+                        <Plus className="h-3.5 w-3.5" /> New Product
                       </button>
                     )}
                   </div>
 
-                  <div className="grid gap-5 md:grid-cols-2">
-                    <label className="space-y-1.5">
-                      <span className="text-sm text-gray-300">Product Name *</span>
-                      <input
-                        name="name"
-                        value={draft.name}
-                        onChange={handleChange}
-                        className="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2.5 text-white focus:border-blue-500 outline-none"
-                      />
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <label className="space-y-1">
+                      <span className="text-xs font-bold text-[#0f1111]">Product Name *</span>
+                      <input name="name" value={draft.name} onChange={handleChange} className={inputCls} />
                     </label>
 
-                    <label className="space-y-1.5">
-                      <span className="text-sm text-gray-300">Brand *</span>
-                      <input
-                        name="brand"
-                        value={draft.brand}
-                        onChange={handleChange}
-                        className="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2.5 text-white focus:border-blue-500 outline-none"
-                      />
+                    <label className="space-y-1">
+                      <span className="text-xs font-bold text-[#0f1111]">Brand *</span>
+                      <input name="brand" value={draft.brand} onChange={handleChange} className={inputCls} />
                     </label>
 
-                    <label className="space-y-1.5">
-                      <span className="text-sm text-gray-300">Category</span>
-                      <select
-                        name="category"
-                        value={draft.category}
-                        onChange={handleChange}
-                        className="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2.5 text-white focus:border-blue-500 outline-none"
-                      >
+                    <label className="space-y-1">
+                      <span className="text-xs font-bold text-[#0f1111]">Category</span>
+                      <select name="category" value={draft.category} onChange={handleChange} className={inputCls}>
                         {CATEGORIES.map((c) => (
                           <option key={c.value} value={c.value}>{c.label}</option>
                         ))}
                       </select>
                     </label>
 
-                    <label className="space-y-1.5">
-                      <span className="text-sm text-gray-300">Warranty</span>
-                      <input
-                        name="warranty"
-                        value={draft.warranty}
-                        onChange={handleChange}
-                        placeholder="e.g. 1 Year Brand Warranty"
-                        className="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2.5 text-white focus:border-blue-500 outline-none"
-                      />
+                    <label className="space-y-1">
+                      <span className="text-xs font-bold text-[#0f1111]">Warranty</span>
+                      <input name="warranty" value={draft.warranty} onChange={handleChange} className={inputCls} />
                     </label>
 
-                    <label className="space-y-1.5">
-                      <span className="text-sm text-gray-300">Selling Price (₹) *</span>
-                      <input
-                        name="price"
-                        type="number"
-                        min="0"
-                        value={draft.price}
-                        onChange={handleChange}
-                        className="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2.5 text-white focus:border-blue-500 outline-none"
-                      />
+                    <label className="space-y-1">
+                      <span className="text-xs font-bold text-[#0f1111]">Selling Price (₹) *</span>
+                      <input name="price" type="number" min="0" value={draft.price} onChange={handleChange} className={inputCls} />
                     </label>
 
-                    <label className="space-y-1.5">
-                      <span className="text-sm text-gray-300">Original / MRP Price (₹)</span>
-                      <input
-                        name="originalPrice"
-                        type="number"
-                        min="0"
-                        value={draft.originalPrice}
-                        onChange={handleChange}
-                        className="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2.5 text-white focus:border-blue-500 outline-none"
-                      />
+                    <label className="space-y-1">
+                      <span className="text-xs font-bold text-[#0f1111]">Original / M.R.P. (₹)</span>
+                      <input name="originalPrice" type="number" min="0" value={draft.originalPrice} onChange={handleChange} className={inputCls} />
                     </label>
 
                     <div className="grid grid-cols-3 gap-3 md:col-span-2">
-                      <label className="space-y-1.5">
-                        <span className="text-sm text-gray-300">Stock Qty</span>
-                        <input
-                          name="stockQuantity"
-                          type="number"
-                          min="0"
-                          value={draft.stockQuantity}
-                          onChange={handleChange}
-                          className="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2.5 text-white focus:border-blue-500 outline-none"
-                        />
+                      <label className="space-y-1">
+                        <span className="text-xs font-bold text-[#0f1111]">Stock Qty</span>
+                        <input name="stockQuantity" type="number" min="0" value={draft.stockQuantity} onChange={handleChange} className={inputCls} />
                       </label>
-                      <label className="space-y-1.5">
-                        <span className="text-sm text-gray-300">Rating (0–5)</span>
-                        <input
-                          name="rating"
-                          type="number"
-                          min="0"
-                          max="5"
-                          step="0.1"
-                          value={draft.rating}
-                          onChange={handleChange}
-                          className="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2.5 text-white focus:border-blue-500 outline-none"
-                        />
+                      <label className="space-y-1">
+                        <span className="text-xs font-bold text-[#0f1111]">Rating (0–5)</span>
+                        <input name="rating" type="number" min="0" max="5" step="0.1" value={draft.rating} onChange={handleChange} className={inputCls} />
                       </label>
-                      <label className="space-y-1.5">
-                        <span className="text-sm text-gray-300">Reviews Count</span>
-                        <input
-                          name="reviews"
-                          type="number"
-                          min="0"
-                          value={draft.reviews}
-                          onChange={handleChange}
-                          className="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2.5 text-white focus:border-blue-500 outline-none"
-                        />
+                      <label className="space-y-1">
+                        <span className="text-xs font-bold text-[#0f1111]">Reviews Count</span>
+                        <input name="reviews" type="number" min="0" value={draft.reviews} onChange={handleChange} className={inputCls} />
                       </label>
                     </div>
 
-                    <div className="space-y-2 md:col-span-2">
-                      <span className="text-sm text-gray-300">Primary Image URL / Upload</span>
+                    <div className="space-y-1 md:col-span-2">
+                      <span className="text-xs font-bold text-[#0f1111]">Primary Image URL / Upload</span>
                       <div className="flex flex-col sm:flex-row gap-3 items-start">
                         {draft.image && (
-                          <img
-                            src={draft.image}
-                            alt="Preview"
-                            className="w-16 h-16 rounded-lg object-cover border border-gray-700 flex-shrink-0"
-                          />
+                          <img src={draft.image} alt="Preview" className="w-16 h-16 rounded object-cover border border-gray-300 flex-shrink-0" />
                         )}
                         <div className="flex-1 flex gap-2 w-full">
-                          <input
-                            name="image"
-                            value={draft.image}
-                            onChange={handleChange}
-                            placeholder="https://..."
-                            className="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2.5 text-white focus:border-blue-500 outline-none"
-                          />
-                          <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-gray-700 hover:bg-gray-600 px-4 py-2.5 text-sm font-medium text-white whitespace-nowrap">
+                          <input name="image" value={draft.image} onChange={handleChange} placeholder="https://..." className={inputCls} />
+                          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#d5d9d9] bg-[#f0f2f2] hover:bg-[#e3e6e6] px-4 py-2 text-xs font-semibold text-[#0f1111] whitespace-nowrap">
                             <UploadCloud className="h-4 w-4" />
                             {uploadingImage ? 'Uploading...' : 'Upload'}
                             <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
@@ -973,128 +863,90 @@ const AdminPanel = () => {
                       </div>
                     </div>
 
-                    <label className="space-y-1.5 md:col-span-2">
-                      <span className="text-sm text-gray-300">Additional Gallery Image URLs (one per line)</span>
-                      <textarea
-                        name="imagesText"
-                        value={draft.imagesText}
-                        onChange={handleChange}
-                        rows={2}
-                        placeholder="https://..."
-                        className="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2 text-sm text-white focus:border-blue-500 outline-none"
-                      />
+                    <label className="space-y-1 md:col-span-2">
+                      <span className="text-xs font-bold text-[#0f1111]">Additional Gallery Image URLs (one per line)</span>
+                      <textarea name="imagesText" value={draft.imagesText} onChange={handleChange} rows={2} className={inputCls} />
                     </label>
 
-                    <label className="space-y-1.5 md:col-span-2">
-                      <span className="text-sm text-gray-300">Description</span>
-                      <textarea
-                        name="description"
-                        value={draft.description}
-                        onChange={handleChange}
-                        rows={2}
-                        placeholder="Short overview shown on product detail page"
-                        className="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2 text-sm text-white focus:border-blue-500 outline-none"
-                      />
+                    <label className="space-y-1 md:col-span-2">
+                      <span className="text-xs font-bold text-[#0f1111]">Description</span>
+                      <textarea name="description" value={draft.description} onChange={handleChange} rows={2} className={inputCls} />
                     </label>
 
-                    <label className="space-y-1.5 md:col-span-2">
-                      <span className="text-sm text-gray-300">Key Features (comma separated)</span>
-                      <input
-                        name="features"
-                        value={draft.features}
-                        onChange={handleChange}
-                        placeholder="Touch ID, Backlit Keyboard, Fast Charging"
-                        className="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2.5 text-white focus:border-blue-500 outline-none"
-                      />
+                    <label className="space-y-1 md:col-span-2">
+                      <span className="text-xs font-bold text-[#0f1111]">Key Features (comma separated)</span>
+                      <input name="features" value={draft.features} onChange={handleChange} className={inputCls} />
                     </label>
 
-                    {/* Structured Specs Editor */}
-                    <div className="space-y-2 md:col-span-2">
+                    {/* Specs Editor */}
+                    <div className="space-y-1.5 md:col-span-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-sm text-gray-300">Specifications</span>
-                        <button
-                          type="button"
-                          onClick={handleToggleSpecsMode}
-                          className="text-xs text-blue-400 hover:text-blue-300"
-                        >
+                        <span className="text-xs font-bold text-[#0f1111]">Specifications</span>
+                        <button type="button" onClick={handleToggleSpecsMode} className="retail-link text-xs">
                           {rawSpecsMode ? 'Switch to Key-Value Editor' : 'Switch to Raw JSON'}
                         </button>
                       </div>
 
                       {rawSpecsMode ? (
-                        <textarea
-                          value={rawSpecsText}
-                          onChange={(e) => setRawSpecsText(e.target.value)}
-                          rows={7}
-                          className="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2.5 text-white font-mono text-sm focus:border-blue-500 outline-none"
-                        />
+                        <textarea value={rawSpecsText} onChange={(e) => setRawSpecsText(e.target.value)} rows={6} className={`${inputCls} font-mono text-xs`} />
                       ) : (
-                        <div className="space-y-2 bg-gray-900/60 border border-gray-700 rounded-xl p-3">
+                        <div className="space-y-2 bg-[#f7f8f8] border border-gray-200 rounded-md p-3">
                           {specRows.map((row, idx) => (
                             <div key={idx} className="flex gap-2">
                               <input
                                 value={row.key}
-                                onChange={(e) =>
-                                  setSpecRows((prev) =>
-                                    prev.map((r, i) => (i === idx ? { ...r, key: e.target.value } : r))
-                                  )
-                                }
+                                onChange={(e) => setSpecRows((prev) => prev.map((r, i) => (i === idx ? { ...r, key: e.target.value } : r)))}
                                 placeholder="e.g. processor"
-                                className="w-1/3 rounded-lg bg-gray-900 border border-gray-700 px-3 py-2 text-sm text-white outline-none focus:border-blue-500"
+                                className="w-1/3 rounded border border-[#a6a6a6] bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#007185]"
                               />
                               <input
                                 value={row.value}
-                                onChange={(e) =>
-                                  setSpecRows((prev) =>
-                                    prev.map((r, i) => (i === idx ? { ...r, value: e.target.value } : r))
-                                  )
-                                }
+                                onChange={(e) => setSpecRows((prev) => prev.map((r, i) => (i === idx ? { ...r, value: e.target.value } : r)))}
                                 placeholder="e.g. Intel Core i7"
-                                className="flex-1 rounded-lg bg-gray-900 border border-gray-700 px-3 py-2 text-sm text-white outline-none focus:border-blue-500"
+                                className="flex-1 rounded border border-[#a6a6a6] bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#007185]"
                               />
                               <button
                                 type="button"
                                 onClick={() => setSpecRows((prev) => prev.filter((_, i) => i !== idx))}
-                                className="px-2.5 rounded-lg bg-gray-800 hover:bg-red-500/20 text-gray-400 hover:text-red-300"
+                                className="px-2 rounded border border-red-200 bg-white text-[#cc0c39] hover:bg-red-50"
                               >
-                                <Trash2 className="h-4 w-4" />
+                                <Trash2 className="h-3.5 w-3.5" />
                               </button>
                             </div>
                           ))}
                           <button
                             type="button"
                             onClick={() => setSpecRows((prev) => [...prev, { key: '', value: '' }])}
-                            className="inline-flex items-center gap-1.5 text-xs text-blue-400 hover:text-blue-300 pt-1"
+                            className="inline-flex items-center gap-1 retail-link text-xs font-medium pt-1"
                           >
-                            <Plus className="h-3.5 w-3.5" />
-                            Add Spec Row
+                            <Plus className="h-3.5 w-3.5" /> Add Spec Row
                           </button>
                         </div>
                       )}
                     </div>
 
-                    <div className="md:col-span-2 flex flex-wrap gap-6 pt-2">
-                      <label className="inline-flex items-center gap-2 text-sm text-gray-300 cursor-pointer">
-                        <input type="checkbox" name="inStock" checked={draft.inStock} onChange={handleChange} className="h-4 w-4 accent-blue-500" />
+                    <div className="md:col-span-2 flex flex-wrap gap-6 pt-2 text-xs font-medium text-[#0f1111]">
+                      <label className="inline-flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" name="inStock" checked={draft.inStock} onChange={handleChange} className="accent-[#007185]" />
                         In Stock
                       </label>
-                      <label className="inline-flex items-center gap-2 text-sm text-gray-300 cursor-pointer">
-                        <input type="checkbox" name="isFeatured" checked={draft.isFeatured} onChange={handleChange} className="h-4 w-4 accent-blue-500" />
+                      <label className="inline-flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" name="isFeatured" checked={draft.isFeatured} onChange={handleChange} className="accent-[#007185]" />
                         Featured on Home
                       </label>
-                      <label className="inline-flex items-center gap-2 text-sm text-gray-300 cursor-pointer">
-                        <input type="checkbox" name="isListed" checked={draft.isListed} onChange={handleChange} className="h-4 w-4 accent-blue-500" />
+                      <label className="inline-flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" name="isListed" checked={draft.isListed} onChange={handleChange} className="accent-[#007185]" />
                         Visible in Storefront
                       </label>
                     </div>
                   </div>
 
-                  <div className="mt-6 flex justify-end">
+                  <div className="mt-6 flex justify-end border-t border-gray-200 pt-4">
                     <button
                       type="button"
                       onClick={handleSave}
                       disabled={saving || !draft.name.trim() || !draft.brand.trim()}
-                      className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl px-6 py-3 font-semibold"
+                      className="btn-cart inline-flex items-center gap-2 px-6 py-2.5 text-sm font-semibold"
                     >
                       <Save className="h-4 w-4" />
                       {saving ? 'Saving...' : selectedId ? 'Save Changes' : 'Create Product'}
@@ -1110,27 +962,24 @@ const AdminPanel = () => {
         {activeTab === 'orders' && (
           <div className="space-y-4">
             {orders.length === 0 ? (
-              <div className="bg-gray-800 border border-gray-700 rounded-2xl p-10 text-center text-gray-400">
+              <div className="bg-white border border-[#e3e6e6] rounded-md p-10 text-center text-sm text-[#565959]">
                 No orders yet.
               </div>
             ) : (
               orders.map((order) => (
-                <div key={order.orderId} className="bg-gray-800 border border-gray-700 rounded-2xl p-6 space-y-4">
-                  <div className="flex flex-wrap items-start justify-between gap-4">
+                <div key={order.orderId} className="bg-white border border-[#e3e6e6] rounded-md overflow-hidden">
+                  <div className="bg-[#f0f2f2] border-b border-[#e3e6e6] px-5 py-3 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <div className="text-lg font-bold text-white">{order.orderId}</div>
-                      <div className="text-sm text-gray-300">
+                      <div className="font-bold text-sm text-[#0f1111]">{order.orderId}</div>
+                      <div className="text-xs text-[#565959]">
                         {order.customerInfo?.firstName} {order.customerInfo?.lastName} • {order.customerInfo?.phone} • {order.customerInfo?.email}
-                      </div>
-                      <div className="text-xs text-gray-400 mt-1">
-                        {order.customerInfo?.address}, {order.customerInfo?.city}, {order.customerInfo?.state} - {order.customerInfo?.pincode}
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                       <select
                         value={order.status}
                         onChange={(e) => handleUpdateOrder(order.orderId, { status: e.target.value })}
-                        className="rounded-lg bg-gray-900 border border-gray-700 px-3 py-1.5 text-xs text-white"
+                        className="rounded border border-[#d5d9d9] bg-white px-2.5 py-1 text-xs"
                       >
                         <option value="pending">Pending</option>
                         <option value="confirmed">Confirmed</option>
@@ -1142,22 +991,22 @@ const AdminPanel = () => {
                       <select
                         value={order.paymentStatus}
                         onChange={(e) => handleUpdateOrder(order.orderId, { paymentStatus: e.target.value })}
-                        className="rounded-lg bg-gray-900 border border-gray-700 px-3 py-1.5 text-xs text-white"
+                        className="rounded border border-[#d5d9d9] bg-white px-2.5 py-1 text-xs"
                       >
                         <option value="pending">Payment Pending</option>
                         <option value="paid">Paid</option>
                         <option value="failed">Failed</option>
                       </select>
-                      <span className="text-base font-bold text-blue-300 ml-2">
-                        ₹{Number(order.total || 0).toLocaleString()}
+                      <span className="font-bold text-sm text-[#b12704] ml-2">
+                        ₹{Number(order.total || 0).toLocaleString('en-IN')}
                       </span>
                     </div>
                   </div>
-                  <div className="border-t border-gray-700 pt-3 space-y-1">
+                  <div className="p-5 space-y-1.5 text-sm">
                     {order.items?.map((item, idx) => (
-                      <div key={idx} className="flex justify-between text-sm text-gray-300">
+                      <div key={idx} className="flex justify-between text-[#333]">
                         <span>{item.name} × {item.quantity}</span>
-                        <span>₹{(item.price * item.quantity).toLocaleString()}</span>
+                        <span className="font-medium tabular-nums">₹{(item.price * item.quantity).toLocaleString('en-IN')}</span>
                       </div>
                     ))}
                   </div>
@@ -1167,53 +1016,53 @@ const AdminPanel = () => {
           </div>
         )}
 
-        {/* INQUIRIES & NEWSLETTER TAB */}
+        {/* INQUIRIES TAB */}
         {activeTab === 'inquiries' && (
-          <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
-            <div className="space-y-4">
-              <h2 className="text-xl font-semibold">Contact Inquiries ({messages.length})</h2>
+          <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
+            <div className="space-y-3">
+              <h2 className="text-lg font-bold text-[#0f1111]">Contact Inquiries ({messages.length})</h2>
               {messages.length === 0 ? (
-                <div className="bg-gray-800 border border-gray-700 rounded-2xl p-8 text-center text-gray-400">
+                <div className="bg-white border border-[#e3e6e6] rounded-md p-8 text-center text-sm text-[#565959]">
                   No contact messages yet.
                 </div>
               ) : (
                 messages.map((msg) => (
-                  <div key={msg._id} className="bg-gray-800 border border-gray-700 rounded-2xl p-5 space-y-2">
+                  <div key={msg._id} className="bg-white border border-[#e3e6e6] rounded-md p-5 space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <div className="font-semibold text-white">{msg.name}</div>
-                        <div className="text-xs text-gray-400">{msg.email} {msg.phone ? `• ${msg.phone}` : ''}</div>
+                        <div className="font-bold text-sm text-[#0f1111]">{msg.name}</div>
+                        <div className="text-xs text-[#565959]">{msg.email} {msg.phone ? `• ${msg.phone}` : ''}</div>
                       </div>
                       <select
                         value={msg.status}
                         onChange={(e) => handleUpdateMessageStatus(msg._id, e.target.value)}
-                        className="rounded-lg bg-gray-900 border border-gray-700 px-2.5 py-1 text-xs text-white"
+                        className="rounded border border-[#d5d9d9] bg-white px-2.5 py-1 text-xs"
                       >
                         <option value="new">New</option>
                         <option value="read">Read</option>
                         <option value="resolved">Resolved</option>
                       </select>
                     </div>
-                    <p className="text-sm text-gray-300 pt-1">{msg.message}</p>
-                    <div className="text-[11px] text-gray-500">{new Date(msg.createdAt).toLocaleString()}</div>
+                    <p className="text-sm text-[#333]">{msg.message}</p>
+                    <div className="text-[11px] text-[#565959]">{new Date(msg.createdAt).toLocaleString('en-IN')}</div>
                   </div>
                 ))
               )}
             </div>
 
-            <div className="space-y-4">
-              <h2 className="text-xl font-semibold flex items-center gap-2">
-                <Users className="h-5 w-5 text-blue-400" />
+            <div className="space-y-3">
+              <h2 className="text-lg font-bold text-[#0f1111] flex items-center gap-2">
+                <Users className="h-4 w-4 text-[#007185]" />
                 Newsletter ({subscribers.length})
               </h2>
-              <div className="bg-gray-800 border border-gray-700 rounded-2xl p-5 max-h-[520px] overflow-y-auto space-y-2">
+              <div className="bg-white border border-[#e3e6e6] rounded-md p-4 max-h-[520px] overflow-y-auto divide-y divide-gray-200">
                 {subscribers.length === 0 ? (
-                  <div className="text-sm text-gray-400 text-center py-4">No subscribers yet.</div>
+                  <div className="text-xs text-[#565959] text-center py-4">No subscribers yet.</div>
                 ) : (
                   subscribers.map((sub) => (
-                    <div key={sub._id} className="text-sm text-gray-300 border-b border-gray-700 pb-2 last:border-b-0">
-                      <div>{sub.email}</div>
-                      <div className="text-[11px] text-gray-500">{new Date(sub.createdAt).toLocaleDateString()}</div>
+                    <div key={sub._id} className="py-2 text-xs">
+                      <div className="font-medium text-[#0f1111]">{sub.email}</div>
+                      <div className="text-[#565959]">{new Date(sub.createdAt).toLocaleDateString('en-IN')}</div>
                     </div>
                   ))
                 )}
@@ -1224,70 +1073,39 @@ const AdminPanel = () => {
 
         {/* ADMIN ACCOUNT TAB */}
         {activeTab === 'account' && (
-          <div className="grid gap-8 md:grid-cols-2">
-            <form onSubmit={handleSaveAdminProfile} className="bg-gray-800 border border-gray-700 rounded-2xl p-6 space-y-4">
-              <h2 className="text-xl font-semibold">Admin Profile</h2>
-              <p className="text-xs text-gray-400">Single admin email: {user?.email}</p>
-              <label className="block space-y-1.5">
-                <span className="text-sm text-gray-300">Display Name</span>
-                <input
-                  value={accountProfile.name}
-                  onChange={(e) => setAccountProfile({ ...accountProfile, name: e.target.value })}
-                  required
-                  className="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2.5 text-white outline-none focus:border-blue-500"
-                />
+          <div className="grid gap-5 md:grid-cols-2">
+            <form onSubmit={handleSaveAdminProfile} className="bg-white border border-[#e3e6e6] rounded-md p-6 space-y-4">
+              <h2 className="text-lg font-bold text-[#0f1111]">Admin Profile</h2>
+              <p className="text-xs text-[#565959]">Single admin login: {user?.email}</p>
+              <label className="block space-y-1">
+                <span className="text-xs font-bold text-[#0f1111]">Display Name</span>
+                <input value={accountProfile.name} onChange={(e) => setAccountProfile({ ...accountProfile, name: e.target.value })} required className={inputCls} />
               </label>
-              <label className="block space-y-1.5">
-                <span className="text-sm text-gray-300">Phone</span>
-                <input
-                  value={accountProfile.phone}
-                  onChange={(e) => setAccountProfile({ ...accountProfile, phone: e.target.value })}
-                  className="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2.5 text-white outline-none focus:border-blue-500"
-                />
+              <label className="block space-y-1">
+                <span className="text-xs font-bold text-[#0f1111]">Phone</span>
+                <input value={accountProfile.phone} onChange={(e) => setAccountProfile({ ...accountProfile, phone: e.target.value })} className={inputCls} />
               </label>
-              <button type="submit" className="inline-flex items-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-500 px-5 py-2.5 font-semibold">
-                <Save className="h-4 w-4" />
-                Save Profile
+              <button type="submit" className="btn-cart inline-flex items-center gap-2 px-5 py-2 text-sm">
+                <Save className="h-4 w-4" /> Save Profile
               </button>
             </form>
 
-            <form onSubmit={handleChangeAdminPassword} className="bg-gray-800 border border-gray-700 rounded-2xl p-6 space-y-4">
-              <h2 className="text-xl font-semibold">Change Admin Password</h2>
-              <label className="block space-y-1.5">
-                <span className="text-sm text-gray-300">Current Password</span>
-                <input
-                  type="password"
-                  value={passwords.currentPassword}
-                  onChange={(e) => setPasswords({ ...passwords, currentPassword: e.target.value })}
-                  required
-                  className="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2.5 text-white outline-none focus:border-blue-500"
-                />
+            <form onSubmit={handleChangeAdminPassword} className="bg-white border border-[#e3e6e6] rounded-md p-6 space-y-4">
+              <h2 className="text-lg font-bold text-[#0f1111]">Change Admin Password</h2>
+              <label className="block space-y-1">
+                <span className="text-xs font-bold text-[#0f1111]">Current Password</span>
+                <input type="password" value={passwords.currentPassword} onChange={(e) => setPasswords({ ...passwords, currentPassword: e.target.value })} required className={inputCls} />
               </label>
-              <label className="block space-y-1.5">
-                <span className="text-sm text-gray-300">New Password (min 8 chars)</span>
-                <input
-                  type="password"
-                  value={passwords.newPassword}
-                  onChange={(e) => setPasswords({ ...passwords, newPassword: e.target.value })}
-                  required
-                  minLength={8}
-                  className="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2.5 text-white outline-none focus:border-blue-500"
-                />
+              <label className="block space-y-1">
+                <span className="text-xs font-bold text-[#0f1111]">New Password (min 8 chars)</span>
+                <input type="password" value={passwords.newPassword} onChange={(e) => setPasswords({ ...passwords, newPassword: e.target.value })} required minLength={8} className={inputCls} />
               </label>
-              <label className="block space-y-1.5">
-                <span className="text-sm text-gray-300">Confirm New Password</span>
-                <input
-                  type="password"
-                  value={passwords.confirmPassword}
-                  onChange={(e) => setPasswords({ ...passwords, confirmPassword: e.target.value })}
-                  required
-                  minLength={8}
-                  className="w-full rounded-lg bg-gray-900 border border-gray-700 px-3 py-2.5 text-white outline-none focus:border-blue-500"
-                />
+              <label className="block space-y-1">
+                <span className="text-xs font-bold text-[#0f1111]">Confirm New Password</span>
+                <input type="password" value={passwords.confirmPassword} onChange={(e) => setPasswords({ ...passwords, confirmPassword: e.target.value })} required minLength={8} className={inputCls} />
               </label>
-              <button type="submit" className="inline-flex items-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-500 px-5 py-2.5 font-semibold">
-                <Lock className="h-4 w-4" />
-                Update Password
+              <button type="submit" className="btn-cart inline-flex items-center gap-2 px-5 py-2 text-sm">
+                <Lock className="h-4 w-4" /> Update Password
               </button>
             </form>
           </div>

@@ -1,174 +1,294 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ShoppingCart, User, Search, Menu, X, Phone, Mail, Shield } from 'lucide-react';
+import {
+  MapPin,
+  Menu,
+  Phone,
+  Search,
+  Shield,
+  ShoppingCart,
+  User,
+  X,
+} from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 
+const SEARCH_CATEGORIES = [
+  { value: 'all', label: 'All' },
+  { value: 'laptops', label: 'Laptops' },
+  { value: 'desktops', label: 'Desktops' },
+  { value: 'printers', label: 'Printers' },
+  { value: 'accessories', label: 'Accessories' },
+  { value: 'gaming', label: 'Gaming' },
+  { value: 'networking', label: 'Networking' },
+];
+
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchCategory, setSearchCategory] = useState('all');
   const { getCartItemsCount } = useCart();
   const { isAuthenticated, isAdmin, user } = useAuth();
   const navigate = useNavigate();
 
+  const firstName = user?.name ? user.name.trim().split(' ')[0] : '';
+  const cartCount = getCartItemsCount();
+
   const handleSearch = (e) => {
     e.preventDefault();
-    if (searchQuery.trim()) {
-      navigate(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
-      setIsSearchOpen(false);
-      setSearchQuery('');
+    const q = searchQuery.trim();
+    if (q) {
+      navigate(`/search?q=${encodeURIComponent(q)}${searchCategory !== 'all' ? `&category=${searchCategory}` : ''}`);
+    } else if (searchCategory !== 'all') {
+      navigate(`/${searchCategory}`);
+    } else {
+      navigate('/products');
     }
+    setIsMenuOpen(false);
   };
 
   return (
-    <>
-      {/* Top Bar */}
-      <div className="bg-gray-900 text-gray-300 py-2 px-4">
-        <div className="max-w-7xl mx-auto flex justify-between items-center text-sm">
-          <div className="flex items-center space-x-6">
-            <a href="tel:+919825759660" className="flex items-center space-x-2 hover:text-white">
-              <Phone className="h-4 w-4" />
-              <span>+91 98257 59660</span>
-            </a>
-            <a href="mailto:sphitesh@gmail.com" className="hidden sm:flex items-center space-x-2 hover:text-white">
-              <Mail className="h-4 w-4" />
-              <span>sphitesh@gmail.com</span>
-            </a>
+    <header className="sticky top-0 z-50 shadow-md">
+      {/* Primary Amazon-style Navy Bar */}
+      <div className="bg-[#131921] text-white">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-4 h-16 flex items-center gap-3 md:gap-4">
+          {/* Mobile menu button */}
+          <button
+            type="button"
+            aria-label="Open menu"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="lg:hidden p-1.5 rounded border border-transparent hover:border-white/70"
+          >
+            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+
+          {/* Brand Logo */}
+          <Link
+            to="/"
+            className="flex flex-col leading-none px-2 py-1 rounded border border-transparent hover:border-white/70 flex-shrink-0"
+          >
+            <div className="flex items-baseline gap-0.5">
+              <span className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">spell</span>
+              <span className="text-sm font-semibold text-[#febd69]">.computers</span>
+            </div>
+            <span className="text-[10px] tracking-widest text-gray-300 uppercase mt-0.5">Bilimora</span>
+          </Link>
+
+          {/* Delivery Location (desktop) */}
+          <div className="hidden xl:flex items-center gap-1.5 px-2 py-1 rounded border border-transparent hover:border-white/70 flex-shrink-0">
+            <MapPin className="h-4 w-4 text-white mt-2 flex-shrink-0" />
+            <div className="leading-tight">
+              <div className="text-[11px] text-gray-300">Deliver to</div>
+              <div className="text-sm font-bold text-white whitespace-nowrap">Bilimora 396321</div>
+            </div>
           </div>
-          <div className="hidden md:block">
-            Affordable installation & support | Same-day service available in Bilimora
+
+          {/* Wide Central Search Bar (desktop/tablet) */}
+          <form
+            onSubmit={handleSearch}
+            className="hidden md:flex flex-1 min-w-0 h-10 rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-[#f90]"
+          >
+            <select
+              aria-label="Search category"
+              value={searchCategory}
+              onChange={(e) => setSearchCategory(e.target.value)}
+              className="bg-[#e6e6e6] hover:bg-[#dadada] text-[#333] text-xs font-medium px-2.5 border-r border-gray-300 outline-none cursor-pointer"
+            >
+              {SEARCH_CATEGORIES.map((c) => (
+                <option key={c.value} value={c.value}>
+                  {c.label}
+                </option>
+              ))}
+            </select>
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search laptops, desktops, printers, keyboards, routers..."
+              className="flex-1 min-w-0 bg-white text-[#0f1111] placeholder-gray-500 px-3.5 text-sm outline-none"
+            />
+            <button
+              type="submit"
+              aria-label="Search"
+              className="bg-[#febd69] hover:bg-[#f3a847] text-[#131921] px-4 flex items-center justify-center transition-colors"
+            >
+              <Search className="h-5 w-5" />
+            </button>
+          </form>
+
+          {/* Right Actions */}
+          <div className="flex items-center gap-1 sm:gap-2 ml-auto flex-shrink-0">
+            {isAdmin && (
+              <Link
+                to="/admin"
+                className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-[#232f3e] border border-[#febd69]/60 text-[#febd69] hover:bg-[#37475a] text-xs font-semibold"
+              >
+                <Shield className="h-3.5 w-3.5" />
+                Admin
+              </Link>
+            )}
+
+            {/* Account & Lists */}
+            <Link
+              to={isAuthenticated ? '/account' : '/login'}
+              className="flex items-center gap-1 px-2 py-1 rounded border border-transparent hover:border-white/70 leading-tight"
+            >
+              <User className="h-5 w-5 sm:hidden" />
+              <div className="hidden sm:block">
+                <div className="text-[11px] text-gray-300">
+                  {isAuthenticated ? `Hello, ${firstName || 'User'}` : 'Hello, sign in'}
+                </div>
+                <div className="text-sm font-bold text-white whitespace-nowrap">
+                  Account &amp; Profile
+                </div>
+              </div>
+            </Link>
+
+            {/* Orders */}
+            <Link
+              to={isAuthenticated ? '/account' : '/login'}
+              className="hidden lg:block px-2 py-1 rounded border border-transparent hover:border-white/70 leading-tight"
+            >
+              <div className="text-[11px] text-gray-300">Returns</div>
+              <div className="text-sm font-bold text-white whitespace-nowrap">&amp; Orders</div>
+            </Link>
+
+            {/* Cart */}
+            <Link
+              to="/cart"
+              className="flex items-center gap-1.5 px-2 py-1 rounded border border-transparent hover:border-white/70"
+            >
+              <div className="relative flex items-center">
+                <ShoppingCart className="h-7 w-7 text-white" />
+                <span className="absolute -top-1.5 left-3.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#f08804] text-[#131921] text-[11px] font-extrabold flex items-center justify-center">
+                  {cartCount}
+                </span>
+              </div>
+              <span className="hidden sm:inline text-sm font-bold text-white pt-2">Cart</span>
+            </Link>
           </div>
+        </div>
+
+        {/* Mobile Search Bar */}
+        <div className="md:hidden px-3 pb-2.5">
+          <form
+            onSubmit={handleSearch}
+            className="flex h-10 rounded-md overflow-hidden focus-within:ring-2 focus-within:ring-[#f90]"
+          >
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search Spell Computers..."
+              className="flex-1 min-w-0 bg-white text-[#0f1111] placeholder-gray-500 px-3 text-sm outline-none"
+            />
+            <button
+              type="submit"
+              aria-label="Search"
+              className="bg-[#febd69] hover:bg-[#f3a847] text-[#131921] px-3.5 flex items-center justify-center"
+            >
+              <Search className="h-5 w-5" />
+            </button>
+          </form>
         </div>
       </div>
 
-      {/* Main Header */}
-      <header className="bg-black/95 backdrop-blur-sm text-white shadow-2xl sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-20">
-            {/* Logo — navigates cleanly to Home */}
-            <Link to="/" className="flex items-center focus:outline-none">
-              <div className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                Spell Computers
-              </div>
-              <div className="ml-2 text-xs text-gray-400 font-light hidden sm:block">BILIMORA</div>
+      {/* Secondary Sub-Nav Bar */}
+      <nav className="bg-[#232f3e] text-white text-sm">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-4 h-10 flex items-center gap-1 overflow-x-auto no-scrollbar">
+          <Link
+            to="/products"
+            className="inline-flex items-center gap-1.5 font-bold px-2.5 py-1 rounded border border-transparent hover:border-white/70 whitespace-nowrap"
+          >
+            <Menu className="h-4 w-4" />
+            All Products
+          </Link>
+          <Link to="/laptops" className="px-2.5 py-1 rounded border border-transparent hover:border-white/70 whitespace-nowrap">
+            Laptops
+          </Link>
+          <Link to="/desktops" className="px-2.5 py-1 rounded border border-transparent hover:border-white/70 whitespace-nowrap">
+            Desktops
+          </Link>
+          <Link to="/printers" className="px-2.5 py-1 rounded border border-transparent hover:border-white/70 whitespace-nowrap">
+            Printers
+          </Link>
+          <Link to="/accessories" className="px-2.5 py-1 rounded border border-transparent hover:border-white/70 whitespace-nowrap">
+            Accessories
+          </Link>
+          <Link to="/gaming" className="px-2.5 py-1 rounded border border-transparent hover:border-white/70 whitespace-nowrap">
+            Gaming
+          </Link>
+          <Link to="/networking" className="px-2.5 py-1 rounded border border-transparent hover:border-white/70 whitespace-nowrap">
+            Networking
+          </Link>
+          <Link to="/services" className="px-2.5 py-1 rounded border border-transparent hover:border-white/70 whitespace-nowrap text-[#febd69]">
+            Repair &amp; Services
+          </Link>
+          <Link to="/about" className="px-2.5 py-1 rounded border border-transparent hover:border-white/70 whitespace-nowrap">
+            About Store
+          </Link>
+
+          <a
+            href="tel:+919825759660"
+            className="hidden xl:inline-flex items-center gap-1.5 ml-auto px-2.5 py-1 text-xs text-gray-200 hover:text-white whitespace-nowrap"
+          >
+            <Phone className="h-3.5 w-3.5 text-[#febd69]" />
+            Same-day Bilimora support: +91 98257 59660
+          </a>
+        </div>
+      </nav>
+
+      {/* Mobile Drawer Menu */}
+      {isMenuOpen && (
+        <div className="lg:hidden bg-white text-[#0f1111] border-b border-gray-300 shadow-lg">
+          <div className="px-4 py-3 bg-[#232f3e] text-white flex items-center gap-2 font-bold">
+            <User className="h-5 w-5" />
+            <Link to={isAuthenticated ? '/account' : '/login'} onClick={() => setIsMenuOpen(false)}>
+              {isAuthenticated ? `Hello, ${firstName || 'User'}` : 'Hello, Sign in'}
             </Link>
-
-            {/* Desktop Navigation */}
-            <nav className="hidden lg:flex space-x-8">
-              <Link to="/" className="hover:text-blue-400 transition-colors font-medium">Home</Link>
-              <Link to="/laptops" className="hover:text-blue-400 transition-colors font-medium">Laptops</Link>
-              <Link to="/desktops" className="hover:text-blue-400 transition-colors font-medium">Desktops</Link>
-              <Link to="/printers" className="hover:text-blue-400 transition-colors font-medium">Printers</Link>
-              <Link to="/accessories" className="hover:text-blue-400 transition-colors font-medium">Accessories</Link>
-              <Link to="/services" className="hover:text-blue-400 transition-colors font-medium">Services</Link>
-              <Link to="/about" className="hover:text-blue-400 transition-colors font-medium">About</Link>
-            </nav>
-
-            {/* Right Icons */}
-            <div className="flex items-center space-x-4">
-              <button
-                type="button"
-                aria-label="Search products"
-                onClick={() => setIsSearchOpen(!isSearchOpen)}
-                className="hover:text-blue-400 transition-colors"
-              >
-                <Search className="h-6 w-6" />
-              </button>
-
-              {isAdmin && (
+          </div>
+          <div className="divide-y divide-gray-200 text-sm">
+            <div className="py-2">
+              <div className="px-4 py-1 text-xs font-bold uppercase text-gray-500">Shop by Category</div>
+              {[
+                { to: '/products', label: 'All Products' },
+                { to: '/laptops', label: 'Laptops' },
+                { to: '/desktops', label: 'Desktops' },
+                { to: '/printers', label: 'Printers' },
+                { to: '/accessories', label: 'Accessories' },
+                { to: '/gaming', label: 'Gaming' },
+                { to: '/networking', label: 'Networking' },
+              ].map((link) => (
                 <Link
-                  to="/admin"
-                  title="Admin Panel"
-                  className="hidden sm:inline-flex items-center gap-1 rounded-full bg-blue-600/20 border border-blue-500/40 px-2.5 py-1 text-xs font-medium text-blue-300 hover:bg-blue-600/30"
+                  key={link.to}
+                  to={link.to}
+                  onClick={() => setIsMenuOpen(false)}
+                  className="block px-4 py-2.5 hover:bg-gray-100"
                 >
-                  <Shield className="h-3.5 w-3.5" />
-                  Admin
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+            <div className="py-2">
+              <Link to="/services" onClick={() => setIsMenuOpen(false)} className="block px-4 py-2.5 hover:bg-gray-100">
+                Repair &amp; Services
+              </Link>
+              <Link to="/about" onClick={() => setIsMenuOpen(false)} className="block px-4 py-2.5 hover:bg-gray-100">
+                About Store
+              </Link>
+              <Link to={isAuthenticated ? '/account' : '/login'} onClick={() => setIsMenuOpen(false)} className="block px-4 py-2.5 hover:bg-gray-100 font-medium text-[#007185]">
+                {isAuthenticated ? 'My Account & Orders' : 'Sign In / Create Account'}
+              </Link>
+              {isAdmin && (
+                <Link to="/admin" onClick={() => setIsMenuOpen(false)} className="block px-4 py-2.5 hover:bg-gray-100 font-semibold text-[#c7511f]">
+                  Admin Panel
                 </Link>
               )}
-
-              <Link
-                to={isAuthenticated ? '/account' : '/login'}
-                title={isAuthenticated ? `Account (${user?.name || user?.email})` : 'Sign In'}
-                className="hover:text-blue-400 transition-colors relative"
-              >
-                <User className="h-6 w-6" />
-                {isAuthenticated && (
-                  <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-green-400 ring-2 ring-black" />
-                )}
-              </Link>
-
-              <Link to="/cart" className="hover:text-blue-400 transition-colors relative">
-                <ShoppingCart className="h-6 w-6" />
-                {getCartItemsCount() > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-blue-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
-                    {getCartItemsCount()}
-                  </span>
-                )}
-              </Link>
-
-              <button
-                type="button"
-                aria-label="Toggle menu"
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="lg:hidden hover:text-blue-400 transition-colors"
-              >
-                {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-              </button>
             </div>
           </div>
-
-          {/* Search Bar */}
-          {isSearchOpen && (
-            <div className="py-4 border-t border-gray-800">
-              <form onSubmit={handleSearch} className="relative">
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search for laptops, printers, accessories..."
-                  className="w-full bg-gray-900 text-white px-4 py-3 pr-10 rounded-lg border border-gray-700 focus:border-blue-500 focus:outline-none"
-                />
-                <button type="submit" className="absolute right-3 top-3">
-                  <Search className="h-6 w-6 text-gray-400" />
-                </button>
-              </form>
-            </div>
-          )}
-
-          {/* Mobile Menu */}
-          {isMenuOpen && (
-            <div className="lg:hidden py-4 border-t border-gray-800">
-              <nav className="space-y-3">
-                <Link to="/" onClick={() => setIsMenuOpen(false)} className="block hover:text-blue-400 font-medium">Home</Link>
-                <Link to="/laptops" onClick={() => setIsMenuOpen(false)} className="block hover:text-blue-400 font-medium">Laptops</Link>
-                <Link to="/desktops" onClick={() => setIsMenuOpen(false)} className="block hover:text-blue-400 font-medium">Desktops</Link>
-                <Link to="/printers" onClick={() => setIsMenuOpen(false)} className="block hover:text-blue-400 font-medium">Printers</Link>
-                <Link to="/accessories" onClick={() => setIsMenuOpen(false)} className="block hover:text-blue-400 font-medium">Accessories</Link>
-                <Link to="/gaming" onClick={() => setIsMenuOpen(false)} className="block hover:text-blue-400 font-medium">Gaming</Link>
-                <Link to="/networking" onClick={() => setIsMenuOpen(false)} className="block hover:text-blue-400 font-medium">Networking</Link>
-                <Link to="/services" onClick={() => setIsMenuOpen(false)} className="block hover:text-blue-400 font-medium">Services</Link>
-                <Link to="/about" onClick={() => setIsMenuOpen(false)} className="block hover:text-blue-400 font-medium">About</Link>
-                <div className="border-t border-gray-800 pt-3 flex items-center gap-4">
-                  <Link
-                    to={isAuthenticated ? '/account' : '/login'}
-                    onClick={() => setIsMenuOpen(false)}
-                    className="text-blue-400 font-medium"
-                  >
-                    {isAuthenticated ? 'My Account' : 'Sign In / Sign Up'}
-                  </Link>
-                  {isAdmin && (
-                    <Link to="/admin" onClick={() => setIsMenuOpen(false)} className="text-purple-400 font-medium">
-                      Admin Panel
-                    </Link>
-                  )}
-                </div>
-              </nav>
-            </div>
-          )}
         </div>
-      </header>
-    </>
+      )}
+    </header>
   );
 };
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Eye, EyeOff, KeyRound, Lock, Mail } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Eye, EyeOff } from 'lucide-react';
 import { userAPI } from '../services/api';
 
 const ForgotPassword = ({ isAdminContext = false, onDone }) => {
@@ -33,9 +33,7 @@ const ForgotPassword = ({ isAdminContext = false, onDone }) => {
       const res = await userAPI.forgotPassword(email.trim());
       setMessage(res.message || 'If an account exists, a reset code has been sent.');
       setResendTimer(res.data?.resendAfterSeconds || 30);
-      if (res.data?.devOtp) {
-        setDevOtp(res.data.devOtp);
-      }
+      if (res.data?.devOtp) setDevOtp(res.data.devOtp);
       setStep('reset');
     } catch (err) {
       setError(err.response?.data?.message || 'Unable to send password reset code.');
@@ -78,71 +76,54 @@ const ForgotPassword = ({ isAdminContext = false, onDone }) => {
     }
   };
 
-  const content = (
-    <div className="w-full max-w-md bg-gray-800 border border-gray-700 rounded-2xl p-8 shadow-2xl">
-      <div className="text-center mb-8">
-        <div className="mx-auto mb-3 w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400">
-          <KeyRound className="h-6 w-6" />
-        </div>
-        <h1 className="text-2xl font-bold text-white">
-          {isAdminContext ? 'Reset Admin Password' : 'Forgot Password'}
-        </h1>
-        <p className="text-gray-400 mt-2 text-sm">
-          {step === 'email' && 'Enter your registered email to receive a 6-digit OTP.'}
-          {step === 'reset' && `Enter the OTP sent to ${email} and choose a new password.`}
-          {step === 'success' && 'Your password has been updated.'}
-        </p>
-      </div>
+  const inputClass =
+    'w-full rounded border border-[#a6a6a6] bg-white px-3 py-2 text-sm text-[#0f1111] focus:border-[#007185] focus:ring-1 focus:ring-[#007185] outline-none';
+
+  const card = (
+    <div className="w-full max-w-[380px] bg-white border border-[#d5d9d9] rounded-lg p-6 shadow-sm">
+      <h1 className="text-2xl font-medium text-[#0f1111] mb-1">
+        {isAdminContext ? 'Reset Admin Password' : 'Password assistance'}
+      </h1>
+      <p className="text-xs text-[#565959] mb-4">
+        {step === 'email' && 'Enter the email address associated with your account to receive a 6-digit OTP.'}
+        {step === 'reset' && `Enter the OTP sent to ${email} and choose a new password.`}
+        {step === 'success' && 'Your password has been updated successfully.'}
+      </p>
 
       {error && (
-        <div className="mb-5 rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+        <div className="mb-4 rounded-md border border-red-300 bg-red-50 px-3 py-2 text-xs text-[#cc0c39]">
           {error}
         </div>
       )}
 
       {message && step !== 'success' && (
-        <div className="mb-5 rounded-lg border border-green-500/40 bg-green-500/10 px-4 py-3 text-sm text-green-200">
+        <div className="mb-4 rounded-md border border-green-300 bg-green-50 px-3 py-2 text-xs text-[#007600]">
           {message}
         </div>
       )}
 
       {devOtp && step === 'reset' && (
-        <div className="mb-5 rounded-lg border border-yellow-500/40 bg-yellow-500/10 px-4 py-3 text-sm text-yellow-200">
+        <div className="mb-4 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900">
           Dev mode (SMTP not configured) — Reset OTP: <strong className="tracking-widest">{devOtp}</strong>
         </div>
       )}
 
       {step === 'email' && (
-        <form onSubmit={handleRequestOtp} className="space-y-5">
+        <form onSubmit={handleRequestOtp} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
-            <div className="relative">
-              <Mail className="absolute left-3 top-3.5 h-5 w-5 text-gray-400" />
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                placeholder={isAdminContext ? 'admin@example.com' : 'you@example.com'}
-                className="w-full rounded-lg bg-gray-900 border border-gray-700 pl-10 pr-4 py-3 text-white placeholder-gray-500 focus:border-blue-500 outline-none"
-              />
-            </div>
+            <label className="block text-xs font-bold text-[#0f1111] mb-1">Email address</label>
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required className={inputClass} />
           </div>
-
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 disabled:opacity-50 py-3 font-semibold text-white transition"
-          >
-            {submitting ? 'Sending OTP...' : 'Send Reset OTP'}
+          <button type="submit" disabled={submitting} className="btn-cart w-full py-2 text-sm font-medium">
+            {submitting ? 'Sending OTP...' : 'Send reset OTP'}
           </button>
         </form>
       )}
 
       {step === 'reset' && (
-        <form onSubmit={handleResetPassword} className="space-y-4">
+        <form onSubmit={handleResetPassword} className="space-y-3.5">
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1.5">6-Digit OTP</label>
+            <label className="block text-xs font-bold text-[#0f1111] mb-1">6-digit OTP</label>
             <input
               type="text"
               inputMode="numeric"
@@ -151,14 +132,13 @@ const ForgotPassword = ({ isAdminContext = false, onDone }) => {
               onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
               required
               placeholder="000000"
-              className="w-full text-center text-xl tracking-[0.5em] font-bold rounded-lg bg-gray-900 border border-gray-700 px-4 py-2.5 text-white focus:border-blue-500 outline-none"
+              className="w-full text-center text-xl tracking-[0.5em] font-bold rounded border border-[#a6a6a6] bg-white px-3 py-2 text-[#0f1111] focus:border-[#007185] outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1.5">New Password</label>
+            <label className="block text-xs font-bold text-[#0f1111] mb-1">New password</label>
             <div className="relative">
-              <Lock className="absolute left-3 top-3.5 h-5 w-5 text-gray-400" />
               <input
                 type={showPassword ? 'text' : 'password'}
                 value={newPassword}
@@ -166,43 +146,35 @@ const ForgotPassword = ({ isAdminContext = false, onDone }) => {
                 required
                 minLength={8}
                 placeholder="At least 8 characters"
-                className="w-full rounded-lg bg-gray-900 border border-gray-700 pl-10 pr-11 py-3 text-white focus:border-blue-500 outline-none"
+                className={`${inputClass} pr-9`}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-3.5 text-gray-400 hover:text-gray-200"
+                className="absolute right-2.5 top-2.5 text-gray-500"
               >
-                {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-300 mb-1.5">Confirm New Password</label>
-            <div className="relative">
-              <Lock className="absolute left-3 top-3.5 h-5 w-5 text-gray-400" />
-              <input
-                type={showPassword ? 'text' : 'password'}
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                required
-                minLength={8}
-                placeholder="Re-enter new password"
-                className="w-full rounded-lg bg-gray-900 border border-gray-700 pl-10 pr-4 py-3 text-white focus:border-blue-500 outline-none"
-              />
-            </div>
+            <label className="block text-xs font-bold text-[#0f1111] mb-1">Confirm new password</label>
+            <input
+              type={showPassword ? 'text' : 'password'}
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              required
+              minLength={8}
+              className={inputClass}
+            />
           </div>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-lg bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 disabled:opacity-50 py-3 font-semibold text-white transition"
-          >
-            {submitting ? 'Resetting...' : 'Reset Password'}
+          <button type="submit" disabled={submitting} className="btn-cart w-full py-2 text-sm font-medium">
+            {submitting ? 'Resetting...' : 'Save new password'}
           </button>
 
-          <div className="flex items-center justify-between text-sm pt-1">
+          <div className="flex items-center justify-between text-xs pt-1">
             <button
               type="button"
               onClick={() => {
@@ -210,16 +182,15 @@ const ForgotPassword = ({ isAdminContext = false, onDone }) => {
                 setOtp('');
                 setError('');
               }}
-              className="inline-flex items-center gap-1 text-gray-400 hover:text-white"
+              className="inline-flex items-center gap-1 retail-link"
             >
-              <ArrowLeft className="h-4 w-4" />
-              Change email
+              <ArrowLeft className="h-3.5 w-3.5" /> Change email
             </button>
             <button
               type="button"
               disabled={resendTimer > 0 || submitting}
               onClick={() => handleRequestOtp()}
-              className="text-blue-400 hover:text-blue-300 disabled:text-gray-500"
+              className="retail-link disabled:text-gray-400"
             >
               {resendTimer > 0 ? `Resend in ${resendTimer}s` : 'Resend OTP'}
             </button>
@@ -228,24 +199,15 @@ const ForgotPassword = ({ isAdminContext = false, onDone }) => {
       )}
 
       {step === 'success' && (
-        <div className="text-center space-y-5">
-          <div className="mx-auto w-14 h-14 rounded-full bg-green-500/20 flex items-center justify-center text-green-400">
-            <CheckCircle2 className="h-8 w-8" />
-          </div>
-          <p className="text-gray-300 text-sm">{message}</p>
+        <div className="text-center space-y-4 py-2">
+          <CheckCircle2 className="h-12 w-12 text-[#007600] mx-auto" />
+          <p className="text-sm text-[#333]">{message}</p>
           {onDone ? (
-            <button
-              type="button"
-              onClick={onDone}
-              className="w-full rounded-lg bg-blue-600 hover:bg-blue-500 py-3 font-semibold text-white"
-            >
+            <button type="button" onClick={onDone} className="btn-cart w-full py-2 text-sm">
               Back to Admin Sign In
             </button>
           ) : (
-            <Link
-              to="/login"
-              className="block w-full rounded-lg bg-blue-600 hover:bg-blue-500 py-3 font-semibold text-white"
-            >
+            <Link to="/login" className="btn-cart block w-full py-2 text-sm">
               Back to Sign In
             </Link>
           )}
@@ -253,13 +215,13 @@ const ForgotPassword = ({ isAdminContext = false, onDone }) => {
       )}
 
       {step !== 'success' && (
-        <div className="mt-6 text-center text-sm">
+        <div className="border-t border-gray-200 mt-5 pt-3 text-center text-xs">
           {onDone ? (
-            <button type="button" onClick={onDone} className="text-blue-400 hover:text-blue-300">
+            <button type="button" onClick={onDone} className="retail-link font-medium">
               Back to Admin Sign In
             </button>
           ) : (
-            <Link to="/login" className="text-blue-400 hover:text-blue-300">
+            <Link to="/login" className="retail-link font-medium">
               Back to Sign In
             </Link>
           )}
@@ -268,11 +230,11 @@ const ForgotPassword = ({ isAdminContext = false, onDone }) => {
     </div>
   );
 
-  if (isAdminContext) return content;
+  if (isAdminContext) return card;
 
   return (
-    <div className="min-h-screen bg-gray-900 flex items-center justify-center px-4 py-16">
-      {content}
+    <div className="min-h-[75vh] bg-white flex items-center justify-center px-4 py-12">
+      {card}
     </div>
   );
 };

@@ -1,116 +1,85 @@
 import React from 'react';
-import { Star, Quote } from 'lucide-react';
+import { Star } from 'lucide-react';
 
 const Testimonials = () => {
   const testimonials = [
     {
       name: 'Rajesh Patel',
-      role: 'Business Owner',
-      company: 'Patel Enterprises',
-      content: 'Spell Computers has been our trusted partner for over 5 years. Their technical support is exceptional and they always deliver quality products.',
+      role: 'Patel Enterprises',
+      content:
+        'Spell Computers has been our trusted partner for over 5 years. Their technical support is fast and they always deliver genuine products.',
       rating: 5,
-      image: 'https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg'
     },
     {
       name: 'Priya Sharma',
       role: 'Software Developer',
-      company: 'Tech Solutions Ltd',
-      content: 'I bought my laptop from Spell Computers and the service was outstanding. They helped me choose the perfect configuration for my development work.',
+      content:
+        'Bought my laptop from Spell Computers and the setup was seamless. They helped me pick the right configuration for development work.',
       rating: 5,
-      image: 'https://images.pexels.com/photos/3777943/pexels-photo-3777943.jpeg'
     },
     {
       name: 'Amit Kumar',
-      role: 'Student',
-      company: 'Gujarat University',
-      content: 'Great prices and excellent after-sales support. They installed all the software I needed and provided training on how to use my new laptop.',
+      role: 'Student, Gujarat University',
+      content:
+        'Competitive pricing and reliable after-sales support. They installed everything I needed and explained warranty coverage clearly.',
       rating: 5,
-      image: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg'
     },
     {
       name: 'Meera Desai',
-      role: 'Teacher',
-      company: 'St. Mary\'s School',
-      content: 'We equipped our computer lab with products from Spell Computers. The installation was smooth and they provided excellent training for our staff.',
+      role: "St. Mary's School",
+      content:
+        'We equipped our computer lab through Spell Computers. Smooth delivery, clean installation, and helpful staff training.',
       rating: 5,
-      image: 'https://images.pexels.com/photos/3777946/pexels-photo-3777946.jpeg'
     },
     {
       name: 'Vikram Singh',
       role: 'Gaming Enthusiast',
-      company: 'Gaming Community',
-      content: 'Best gaming laptop I\'ve ever owned! Spell Computers helped me build the perfect gaming setup with great accessories and support.',
+      content:
+        'Best gaming laptop experience in Bilimora. Great recommendations on accessories, cooling, and upgrades.',
       rating: 5,
-      image: 'https://images.pexels.com/photos/2379005/pexels-photo-2379005.jpeg'
     },
     {
       name: 'Sunita Verma',
-      role: 'Home User',
-      company: 'Bilimora Resident',
-      content: 'I was worried about buying a computer online, but Spell Computers made it so easy. They delivered and set up everything perfectly.',
+      role: 'Bilimora Resident',
+      content:
+        'Very trustworthy local store. Delivered and set up our home PC and Wi-Fi printer the very same day.',
       rating: 5,
-      image: 'https://images.pexels.com/photos/3777944/pexels-photo-3777944.jpeg'
-    }
+    },
   ];
 
   return (
-    <section className="py-20 bg-gray-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-white mb-4">
-            What Our Customers Say
+    <section className="max-w-[1440px] mx-auto px-3 sm:px-5 mt-5">
+      <div className="bg-white border border-[#e3e6e6] rounded-md p-5 sm:p-6">
+        <div className="mb-5">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#0f1111]">
+            Customer Reviews
           </h2>
-          <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-            Don't just take our word for it. Here's what our valued customers 
-            have to say about their experience with Spell Computers
+          <p className="text-xs text-[#565959] mt-0.5">
+            Trusted by 5,000+ customers across Bilimora and South Gujarat since 2010
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {testimonials.map((testimonial, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {testimonials.map((t, index) => (
             <div
               key={index}
-              className="bg-gray-800 rounded-2xl p-8 hover:bg-gray-700 transition-all duration-300 transform hover:scale-105 border border-gray-700"
+              className="border border-[#e3e6e6] rounded-md p-4 bg-[#fafafa]"
             >
-              <div className="flex items-center mb-6">
-                <div className="flex-1">
-                  <div className="flex items-center mb-2">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
-                    ))}
-                  </div>
-                  <h4 className="text-xl font-bold text-white">
-                    {testimonial.name}
-                  </h4>
-                  <p className="text-gray-400 text-sm">
-                    {testimonial.role} at {testimonial.company}
-                  </p>
-                </div>
-                <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-blue-500">
-                  <img
-                    src={testimonial.image}
-                    alt={testimonial.name}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+              <div className="flex items-center gap-0.5 mb-2">
+                {[...Array(t.rating)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 text-[#ffa41c] fill-[#ffa41c]" />
+                ))}
+                <span className="ml-2 text-xs font-semibold text-[#c7511f]">Verified Buyer</span>
               </div>
-              
-              <div className="relative">
-                <Quote className="w-8 h-8 text-blue-400 mb-4" />
-                <p className="text-gray-300 leading-relaxed">
-                  "{testimonial.content}"
-                </p>
+              <p className="text-sm text-[#0f1111] leading-relaxed mb-3">
+                "{t.content}"
+              </p>
+              <div className="text-xs">
+                <span className="font-bold text-[#0f1111]">{t.name}</span>
+                <span className="text-[#565959]"> — {t.role}</span>
               </div>
             </div>
           ))}
-        </div>
-
-        <div className="text-center mt-16">
-          <div className="bg-gradient-to-r from-blue-600 to-purple-600 inline-block p-1 rounded-2xl">
-            <button className="bg-gray-900 text-white px-8 py-4 rounded-xl font-semibold hover:bg-gray-800 transition-colors duration-300">
-              Read More Reviews
-            </button>
-          </div>
         </div>
       </div>
     </section>

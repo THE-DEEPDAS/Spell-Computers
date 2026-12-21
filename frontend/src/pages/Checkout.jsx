@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Banknote, CheckCircle, CreditCard, Shield, Truck } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Banknote, CheckCircle2, CreditCard, Lock, ShieldCheck, Truck } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { orderAPI, paymentAPI } from '../services/api';
@@ -155,7 +155,7 @@ const Checkout = () => {
         email: formData.email,
         contact: formData.phone,
       },
-      theme: { color: '#3B82F6' },
+      theme: { color: '#232f3e' },
       modal: {
         ondismiss: function () {
           setIsProcessing(false);
@@ -210,16 +210,12 @@ const Checkout = () => {
 
   if (items.length === 0) {
     return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center text-white">
-        <div className="text-center space-y-4">
-          <h2 className="text-2xl font-bold">Your cart is empty</h2>
-          <button
-            type="button"
-            onClick={() => navigate('/products')}
-            className="bg-blue-600 hover:bg-blue-500 px-6 py-3 rounded-lg font-medium"
-          >
+      <div className="min-h-[60vh] bg-[#eaeded] flex items-center justify-center px-4">
+        <div className="bg-white border border-[#e3e6e6] rounded-md p-10 text-center space-y-4">
+          <h2 className="text-xl font-bold text-[#0f1111]">Your cart is empty</h2>
+          <Link to="/products" className="btn-cart px-6 py-2.5 text-sm inline-block">
             Browse Products
-          </button>
+          </Link>
         </div>
       </div>
     );
@@ -229,167 +225,103 @@ const Checkout = () => {
   const shipping = subtotal >= 25000 ? 0 : 500;
   const total = subtotal + shipping;
 
+  const inputClass =
+    'w-full rounded-md border border-[#888c8c] bg-white px-3 py-2 text-sm text-[#0f1111] focus:border-[#007185] focus:ring-1 focus:ring-[#007185] outline-none';
+
   return (
-    <div className="min-h-screen bg-gray-900 py-8">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-3xl font-bold text-white mb-8">Checkout</h1>
+    <div className="min-h-screen bg-[#eaeded] py-6 px-3 sm:px-5">
+      <div className="max-w-6xl mx-auto">
+        <div className="flex items-center justify-between mb-5">
+          <h1 className="text-2xl font-bold text-[#0f1111]">Checkout ({items.reduce((s, i) => s + i.quantity, 0)} items)</h1>
+          <span className="inline-flex items-center gap-1 text-xs text-[#565959]">
+            <Lock className="h-3.5 w-3.5" /> Secure checkout
+          </span>
+        </div>
 
         {error && (
-          <div className="mb-6 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+          <div className="mb-5 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-[#cc0c39]">
             {error}
           </div>
         )}
 
-        <div className="grid lg:grid-cols-2 gap-8">
-          {/* Checkout Form */}
-          <div className="space-y-8">
-            <div className="bg-gray-800 rounded-2xl p-6">
-              <h2 className="text-xl font-bold text-white mb-6 flex items-center">
-                <Truck className="h-6 w-6 mr-2" />
-                Shipping Information
+        <div className="grid lg:grid-cols-12 gap-5 items-start">
+          {/* Left: Shipping + Payment */}
+          <div className="lg:col-span-8 space-y-5">
+            <div className="bg-white border border-[#e3e6e6] rounded-md p-6">
+              <h2 className="text-lg font-bold text-[#0f1111] mb-4 flex items-center gap-2">
+                <Truck className="h-5 w-5 text-[#007185]" />
+                1. Delivery Address
               </h2>
 
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">First Name *</label>
-                    <input
-                      type="text"
-                      name="firstName"
-                      value={formData.firstName}
-                      onChange={handleInputChange}
-                      className="w-full bg-gray-700 text-white px-4 py-3 rounded-lg border border-gray-600 focus:border-blue-500 focus:outline-none"
-                      required
-                    />
+                    <label className="block text-xs font-bold text-[#0f1111] mb-1">First Name *</label>
+                    <input type="text" name="firstName" value={formData.firstName} onChange={handleInputChange} className={inputClass} required />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Last Name *</label>
-                    <input
-                      type="text"
-                      name="lastName"
-                      value={formData.lastName}
-                      onChange={handleInputChange}
-                      className="w-full bg-gray-700 text-white px-4 py-3 rounded-lg border border-gray-600 focus:border-blue-500 focus:outline-none"
-                      required
-                    />
+                    <label className="block text-xs font-bold text-[#0f1111] mb-1">Last Name *</label>
+                    <input type="text" name="lastName" value={formData.lastName} onChange={handleInputChange} className={inputClass} required />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-[#0f1111] mb-1">Email Address *</label>
+                    <input type="email" name="email" value={formData.email} onChange={handleInputChange} className={inputClass} required />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-[#0f1111] mb-1">Mobile Number *</label>
+                    <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} placeholder="10-digit mobile number" className={inputClass} required />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Email Address *</label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    className="w-full bg-gray-700 text-white px-4 py-3 rounded-lg border border-gray-600 focus:border-blue-500 focus:outline-none"
-                    required
-                  />
+                  <label className="block text-xs font-bold text-[#0f1111] mb-1">Street Address *</label>
+                  <textarea name="address" value={formData.address} onChange={handleInputChange} rows={2} className={inputClass} required />
                 </div>
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Phone Number *</label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleInputChange}
-                    placeholder="10-digit mobile number"
-                    className="w-full bg-gray-700 text-white px-4 py-3 rounded-lg border border-gray-600 focus:border-blue-500 focus:outline-none"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Address *</label>
-                  <textarea
-                    name="address"
-                    value={formData.address}
-                    onChange={handleInputChange}
-                    rows="3"
-                    className="w-full bg-gray-700 text-white px-4 py-3 rounded-lg border border-gray-600 focus:border-blue-500 focus:outline-none"
-                    required
-                  />
-                </div>
-
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">City *</label>
-                    <input
-                      type="text"
-                      name="city"
-                      value={formData.city}
-                      onChange={handleInputChange}
-                      className="w-full bg-gray-700 text-white px-4 py-3 rounded-lg border border-gray-600 focus:border-blue-500 focus:outline-none"
-                      required
-                    />
+                    <label className="block text-xs font-bold text-[#0f1111] mb-1">City *</label>
+                    <input type="text" name="city" value={formData.city} onChange={handleInputChange} className={inputClass} required />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">State *</label>
-                    <input
-                      type="text"
-                      name="state"
-                      value={formData.state}
-                      onChange={handleInputChange}
-                      className="w-full bg-gray-700 text-white px-4 py-3 rounded-lg border border-gray-600 focus:border-blue-500 focus:outline-none"
-                      required
-                    />
+                    <label className="block text-xs font-bold text-[#0f1111] mb-1">State *</label>
+                    <input type="text" name="state" value={formData.state} onChange={handleInputChange} className={inputClass} required />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Pincode *</label>
-                    <input
-                      type="text"
-                      name="pincode"
-                      value={formData.pincode}
-                      onChange={handleInputChange}
-                      placeholder="6-digit pincode"
-                      className="w-full bg-gray-700 text-white px-4 py-3 rounded-lg border border-gray-600 focus:border-blue-500 focus:outline-none"
-                      required
-                    />
+                    <label className="block text-xs font-bold text-[#0f1111] mb-1">Pincode *</label>
+                    <input type="text" name="pincode" value={formData.pincode} onChange={handleInputChange} placeholder="6-digit pincode" className={inputClass} required />
                   </div>
                 </div>
               </form>
             </div>
 
-            {/* Payment Method */}
-            <div className="bg-gray-800 rounded-2xl p-6">
-              <h2 className="text-xl font-bold text-white mb-6 flex items-center">
-                <CreditCard className="h-6 w-6 mr-2" />
-                Payment Method
+            <div className="bg-white border border-[#e3e6e6] rounded-md p-6">
+              <h2 className="text-lg font-bold text-[#0f1111] mb-4 flex items-center gap-2">
+                <CreditCard className="h-5 w-5 text-[#007185]" />
+                2. Payment Method
               </h2>
 
               <div className="space-y-3">
-                <label className={`flex items-center p-4 border rounded-lg cursor-pointer ${formData.paymentMethod === 'cod' ? 'border-blue-500 bg-blue-500/10' : 'border-gray-700'}`}>
-                  <input
-                    type="radio"
-                    name="paymentMethod"
-                    value="cod"
-                    checked={formData.paymentMethod === 'cod'}
-                    onChange={handleInputChange}
-                    className="mr-3"
-                  />
+                <label className={`flex items-center p-4 border rounded-md cursor-pointer ${formData.paymentMethod === 'cod' ? 'border-[#007185] bg-[#f0f8f9]' : 'border-gray-200'}`}>
+                  <input type="radio" name="paymentMethod" value="cod" checked={formData.paymentMethod === 'cod'} onChange={handleInputChange} className="mr-3 accent-[#007185]" />
                   <div className="flex-1">
-                    <div className="text-white font-semibold flex items-center gap-2">
-                      <Banknote className="h-4 w-4 text-green-400" />
+                    <div className="text-sm font-bold text-[#0f1111] flex items-center gap-2">
+                      <Banknote className="h-4 w-4 text-[#007600]" />
                       Cash / UPI on Delivery or Store Pickup
                     </div>
-                    <div className="text-gray-400 text-sm">Pay when you receive your order</div>
+                    <div className="text-xs text-[#565959]">Pay conveniently when you receive your order</div>
                   </div>
                 </label>
 
                 {razorpayEnabled && (
-                  <label className={`flex items-center p-4 border rounded-lg cursor-pointer ${formData.paymentMethod === 'razorpay' ? 'border-blue-500 bg-blue-500/10' : 'border-gray-700'}`}>
-                    <input
-                      type="radio"
-                      name="paymentMethod"
-                      value="razorpay"
-                      checked={formData.paymentMethod === 'razorpay'}
-                      onChange={handleInputChange}
-                      className="mr-3"
-                    />
+                  <label className={`flex items-center p-4 border rounded-md cursor-pointer ${formData.paymentMethod === 'razorpay' ? 'border-[#007185] bg-[#f0f8f9]' : 'border-gray-200'}`}>
+                    <input type="radio" name="paymentMethod" value="razorpay" checked={formData.paymentMethod === 'razorpay'} onChange={handleInputChange} className="mr-3 accent-[#007185]" />
                     <div className="flex-1">
-                      <div className="text-white font-semibold">Razorpay Online Payment</div>
-                      <div className="text-gray-400 text-sm">Credit/Debit Card, UPI, Net Banking</div>
+                      <div className="text-sm font-bold text-[#0f1111]">Razorpay Online Payment</div>
+                      <div className="text-xs text-[#565959]">Credit/Debit Card, UPI, Net Banking</div>
                     </div>
                   </label>
                 )}
@@ -397,79 +329,64 @@ const Checkout = () => {
             </div>
           </div>
 
-          {/* Order Summary */}
-          <div className="space-y-8">
-            <div className="bg-gray-800 rounded-2xl p-6">
-              <h2 className="text-xl font-bold text-white mb-6">Order Summary</h2>
+          {/* Right: Order Summary Box */}
+          <div className="lg:col-span-4 lg:sticky lg:top-[120px] space-y-4">
+            <div className="bg-white border border-[#e3e6e6] rounded-md p-5 space-y-4">
+              <button
+                type="button"
+                onClick={handleSubmit}
+                disabled={isProcessing}
+                className="btn-buy w-full py-2.5 text-sm font-semibold"
+              >
+                {isProcessing ? 'Placing Order...' : 'Place Your Order'}
+              </button>
 
-              <div className="space-y-4 mb-6">
+              <p className="text-[11px] text-[#565959] text-center">
+                By placing your order, you agree to Spell Computers store terms &amp; warranty policies.
+              </p>
+
+              <div className="border-t border-gray-200 pt-3 space-y-2 text-xs">
+                <h3 className="font-bold text-sm text-[#0f1111]">Order Summary</h3>
+                <div className="flex justify-between text-[#333]">
+                  <span>Items:</span>
+                  <span className="tabular-nums">₹{subtotal.toLocaleString('en-IN')}</span>
+                </div>
+                <div className="flex justify-between text-[#333]">
+                  <span>Delivery:</span>
+                  <span className={shipping === 0 ? 'text-[#007600] font-semibold' : ''}>
+                    {shipping === 0 ? 'FREE' : `₹${shipping}`}
+                  </span>
+                </div>
+                <div className="flex justify-between text-base font-bold text-[#b12704] border-t border-gray-200 pt-2">
+                  <span>Order Total:</span>
+                  <span className="tabular-nums">₹{total.toLocaleString('en-IN')}</span>
+                </div>
+              </div>
+
+              <div className="border-t border-gray-200 pt-3 space-y-2 max-h-56 overflow-y-auto">
                 {items.map((item) => (
-                  <div key={item.id} className="flex items-center space-x-4">
-                    <div className="w-16 h-16 bg-gray-700 rounded-lg overflow-hidden">
-                      <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                  <div key={item.id} className="flex items-center gap-3 text-xs">
+                    <img src={item.image} alt={item.name} className="w-12 h-12 rounded object-cover border border-gray-200" />
+                    <div className="flex-1 min-w-0">
+                      <div className="font-medium text-[#0f1111] truncate">{item.name}</div>
+                      <div className="text-[#565959]">Qty: {item.quantity}</div>
                     </div>
-                    <div className="flex-1">
-                      <div className="text-white font-semibold text-sm">{item.name}</div>
-                      <div className="text-gray-400 text-sm">Qty: {item.quantity}</div>
-                    </div>
-                    <div className="text-white font-semibold">
-                      ₹{(item.price * item.quantity).toLocaleString()}
+                    <div className="font-semibold text-[#0f1111] tabular-nums">
+                      ₹{(item.price * item.quantity).toLocaleString('en-IN')}
                     </div>
                   </div>
                 ))}
               </div>
-
-              <div className="space-y-3 border-t border-gray-700 pt-4">
-                <div className="flex justify-between text-gray-300">
-                  <span>Subtotal</span>
-                  <span>₹{subtotal.toLocaleString()}</span>
-                </div>
-                <div className="flex justify-between text-gray-300">
-                  <span>Shipping</span>
-                  <span className={shipping === 0 ? 'text-green-400' : ''}>
-                    {shipping === 0 ? 'Free' : `₹${shipping}`}
-                  </span>
-                </div>
-                <div className="flex justify-between text-lg font-bold text-white border-t border-gray-700 pt-3">
-                  <span>Total</span>
-                  <span>₹{total.toLocaleString()}</span>
-                </div>
-              </div>
             </div>
 
-            <div className="bg-gray-800 rounded-2xl p-6">
-              <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-                <Shield className="h-5 w-5 mr-2" />
+            <div className="bg-white border border-[#e3e6e6] rounded-md p-4 text-xs text-[#333] space-y-2">
+              <div className="flex items-center gap-2 font-bold text-[#0f1111]">
+                <ShieldCheck className="h-4 w-4 text-[#007185]" />
                 Spell Computers Guarantee
-              </h3>
-              <div className="space-y-3 text-sm text-gray-300">
-                <div className="flex items-center">
-                  <CheckCircle className="h-4 w-4 text-green-400 mr-2" />
-                  100% genuine products with manufacturer warranty
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-4 w-4 text-green-400 mr-2" />
-                  Order confirmation tracked directly in our Bilimora store
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-4 w-4 text-green-400 mr-2" />
-                  Same-day local support in Bilimora
-                </div>
               </div>
+              <div className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[#007600]" /> Genuine products &amp; official warranty</div>
+              <div className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[#007600]" /> Same-day support in Bilimora</div>
             </div>
-
-            <button
-              type="button"
-              onClick={handleSubmit}
-              disabled={isProcessing}
-              className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 disabled:from-gray-600 disabled:to-gray-600 disabled:cursor-not-allowed text-white py-4 rounded-lg font-semibold transition-all duration-300"
-            >
-              {isProcessing
-                ? 'Placing Order...'
-                : formData.paymentMethod === 'razorpay' && razorpayEnabled
-                ? `Pay ₹${total.toLocaleString()}`
-                : `Place Order • ₹${total.toLocaleString()}`}
-            </button>
           </div>
         </div>
       </div>

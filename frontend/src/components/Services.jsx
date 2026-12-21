@@ -1,5 +1,5 @@
 import React from 'react';
-import { Wrench, Shield, Truck, Headphones, Clock, Award } from 'lucide-react';
+import { Award, Check, Clock, Headphones, Shield, Truck, Wrench } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 
 const Services = () => {
@@ -11,8 +11,8 @@ const Services = () => {
       description: 'Expert technical assistance for all your computer needs',
       price: 799,
       image: 'https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg',
-      brand: 'Service',
-      features: ['Hardware Repair', 'Software Installation', 'Virus & Malware Removal', 'System Optimization']
+      brand: 'Spell Service',
+      features: ['Hardware Repair', 'Software Installation', 'Virus & Malware Removal', 'System Optimization'],
     },
     {
       id: 'service-warranty-returns',
@@ -21,8 +21,8 @@ const Services = () => {
       description: 'Comprehensive warranty handling and return support',
       price: 499,
       image: 'https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg',
-      brand: 'Service',
-      features: ['Warranty Registration', 'Claims Support', 'Quick Replacements', 'Genuine Parts']
+      brand: 'Spell Service',
+      features: ['Warranty Registration', 'Claims Support', 'Quick Replacements', 'Genuine Parts'],
     },
     {
       id: 'service-on-site-repair',
@@ -31,38 +31,38 @@ const Services = () => {
       description: 'Technician visit to diagnose and repair hardware issues at your location',
       price: 999,
       image: 'https://images.pexels.com/photos/428333/pexels-photo-428333.jpeg',
-      brand: 'Service',
-      features: ['Home Visit', 'Office Visit', 'Diagnostics', 'Minor Repairs']
+      brand: 'Spell Service',
+      features: ['Home Visit', 'Office Visit', 'Diagnostics', 'Minor Repairs'],
     },
     {
       id: 'service-24-7-support',
       icon: Headphones,
-      title: '24/7 Customer Support',
-      description: 'Round-the-clock help via phone, chat and email',
+      title: 'Priority Support Plan',
+      description: 'Fast help via phone, WhatsApp, and email for home or office',
       price: 299,
       image: 'https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg',
-      brand: 'Service',
-      features: ['Phone Support', 'WhatsApp Support', 'Email Support', 'Live Chat']
+      brand: 'Spell Service',
+      features: ['Phone Support', 'WhatsApp Support', 'Email Support', 'Remote Assistance'],
     },
     {
       id: 'service-same-day',
       icon: Clock,
-      title: 'Same Day Service',
-      description: 'Quick turnaround for urgent repairs and diagnostics',
+      title: 'Same Day Diagnostics',
+      description: 'Quick turnaround for urgent repairs and diagnostics in Bilimora',
       price: 699,
       image: 'https://images.pexels.com/photos/3182765/pexels-photo-3182765.jpeg',
-      brand: 'Service',
-      features: ['Express Diagnostics', 'Priority Repairs', 'Fast Parts Sourcing']
+      brand: 'Spell Service',
+      features: ['Express Diagnostics', 'Priority Repairs', 'Fast Parts Sourcing'],
     },
     {
       id: 'service-quality-assurance',
       icon: Award,
-      title: 'Quality Assurance',
-      description: 'Premium products and guaranteed satisfaction',
+      title: 'Full System Tune-up',
+      description: 'Complete cleaning, thermal check, and optimization service',
       price: 399,
       image: 'https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg',
-      brand: 'Service',
-      features: ['Genuine Parts', 'Quality Testing', 'Customer Satisfaction']
+      brand: 'Spell Service',
+      features: ['Genuine Parts', 'Quality Testing', 'Performance Check'],
     },
     {
       id: 'service-printer-refill',
@@ -71,8 +71,8 @@ const Services = () => {
       description: 'Fast and reliable cartridge refilling for most printer models',
       price: 199,
       image: 'https://images.pexels.com/photos/4226269/pexels-photo-4226269.jpeg',
-      brand: 'Service',
-      features: ['Color & Black Refills', 'Genuine/Compatible Options', 'Drop-off & Pickup']
+      brand: 'Spell Service',
+      features: ['Color & Black Refills', 'Compatible Options', 'Drop-off & Pickup'],
     },
     {
       id: 'service-ink-head-clean',
@@ -81,8 +81,8 @@ const Services = () => {
       description: 'Ink tank refills and printhead maintenance to restore print quality',
       price: 249,
       image: 'https://images.pexels.com/photos/4226140/pexels-photo-4226140.jpeg',
-      brand: 'Service',
-      features: ['Ink Tank Refill', 'Head Cleaning', 'Nozzle Check', 'Color Calibration']
+      brand: 'Spell Service',
+      features: ['Ink Tank Refill', 'Head Cleaning', 'Nozzle Check', 'Color Calibration'],
     },
     {
       id: 'service-printer-servicing',
@@ -91,8 +91,8 @@ const Services = () => {
       description: 'Full printer servicing including rollers, firmware updates, and parts replacement',
       price: 799,
       image: 'https://images.pexels.com/photos/4484078/pexels-photo-4484078.jpeg',
-      brand: 'Service',
-      features: ['Roller Replacement', 'Firmware Update', 'Alignment', 'Preventive Maintenance']
+      brand: 'Spell Service',
+      features: ['Roller Replacement', 'Firmware Update', 'Alignment', 'Preventive Maintenance'],
     },
     {
       id: 'service-battery-replacement',
@@ -101,8 +101,8 @@ const Services = () => {
       description: 'Genuine and high-quality replacement batteries with warranty',
       price: 1499,
       image: 'https://images.pexels.com/photos/18105/pexels-photo.jpg',
-      brand: 'Service',
-      features: ['Battery Health Diagnostics', 'Fast Replacement', 'Warranty Included']
+      brand: 'Spell Service',
+      features: ['Battery Health Check', 'Fast Replacement', 'Warranty Included'],
     },
     {
       id: 'service-data-recovery',
@@ -111,129 +111,128 @@ const Services = () => {
       description: 'Recover lost data from HDDs, SSDs, USB drives and memory cards',
       price: 2499,
       image: 'https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg',
-      brand: 'Service',
-      features: ['Logical Recovery', 'Physical Recovery Assessment', 'Secure Handling']
+      brand: 'Spell Service',
+      features: ['Logical Recovery', 'Assessment', 'Confidential Handling'],
     },
     {
       id: 'service-network-setup',
       icon: Headphones,
       title: 'Network Setup & Security',
-      description: 'Home and office network installations with security best practices',
+      description: 'Home and office Wi-Fi & router installations with security setup',
       price: 1199,
       image: 'https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg',
-      brand: 'Service',
-      features: ['Wi-Fi Setup', 'Router Configuration', 'VPN & Firewall Setup']
+      brand: 'Spell Service',
+      features: ['Wi-Fi Setup', 'Router Configuration', 'Security Hardening'],
     },
     {
       id: 'service-os-install',
       icon: Truck,
       title: 'Software & OS Installation',
-      description: 'Windows, Linux and macOS installations, upgrades and license setup',
+      description: 'Windows, Linux and macOS installations, upgrades and driver setup',
       price: 599,
       image: 'https://images.pexels.com/photos/3182765/pexels-photo-3182765.jpeg',
-      brand: 'Service',
-      features: ['Fresh Install', 'Upgrade', 'Driver Installation', 'System Tuning']
+      brand: 'Spell Service',
+      features: ['Fresh Install', 'Driver Setup', 'System Tuning'],
     },
     {
       id: 'service-hardware-upgrades',
       icon: Shield,
       title: 'Hardware Upgrades',
-      description: 'Memory, storage and GPU upgrades to boost performance',
+      description: 'RAM, SSD and GPU upgrades to boost laptop or desktop speed',
       price: 899,
       image: 'https://images.pexels.com/photos/1772123/pexels-photo-1772123.jpeg',
-      brand: 'Service',
-      features: ['RAM Upgrades', 'SSD/HDD Installation', 'GPU Upgrades', 'Thermal Paste Service']
+      brand: 'Spell Service',
+      features: ['RAM Upgrades', 'SSD/HDD Installation', 'Thermal Paste Service'],
     },
     {
       id: 'service-custom-pc',
       icon: Wrench,
       title: 'Custom PC Builds',
-      description: 'Tailored PC builds for gaming, content creation and professional use',
+      description: 'Tailored PC builds for gaming, editing and office workloads',
       price: 4999,
       image: 'https://images.pexels.com/photos/3945683/pexels-photo-3945683.jpeg',
-      brand: 'Service',
-      features: ['Component Selection', 'Assembly & Testing', 'Cable Management', 'Benchmarking']
-    }
+      brand: 'Spell Service',
+      features: ['Component Selection', 'Assembly & Testing', 'Cable Management'],
+    },
   ];
 
   const { addToCart } = useCart();
 
   const handleAddService = (service) => {
-    // create a cart item shape similar to products
-    const item = {
+    addToCart({
       id: service.id,
       name: service.title,
       price: service.price,
       image: service.image,
       brand: service.brand,
-      category: 'services'
-    };
-    addToCart(item);
+      category: 'services',
+    });
   };
 
   return (
-    <section className="py-20 bg-black">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-white mb-4">
-            Our Premium Services
-          </h2>
-          <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-            We don't just sell computers, we provide complete solutions 
-            with exceptional service and support
-          </p>
+    <section className="max-w-[1440px] mx-auto px-3 sm:px-5 mt-5">
+      <div className="bg-white border border-[#e3e6e6] rounded-md p-5 sm:p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
+          <div>
+            <h2 className="text-xl sm:text-2xl font-bold text-[#0f1111]">
+              Repair, Refill &amp; Installation Services
+            </h2>
+            <p className="text-xs text-[#565959] mt-0.5">
+              Professional technicians in Bilimora — book directly online or visit our store
+            </p>
+          </div>
+          <a href="tel:+919825759660" className="retail-link text-sm font-medium">
+            Call +91 98257 59660
+          </a>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {services.map((service) => {
             const IconComponent = service.icon;
             return (
               <div
-                key={index}
-                className="bg-gray-900 rounded-2xl p-8 hover:bg-gray-800 transition-all duration-300 transform hover:scale-105 border border-gray-800"
+                key={service.id}
+                className="border border-[#e3e6e6] rounded-md p-5 bg-[#fafafa] hover:bg-white hover:shadow-md transition-all flex flex-col justify-between"
               >
-                <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6">
-                  <IconComponent className="w-8 h-8 text-white" />
-                </div>
-                <div className="flex items-start justify-between mb-4">
-                  <h3 className="text-2xl font-bold text-white">
-                    {service.title}
-                  </h3>
-                  <div className="text-2xl font-bold text-white">₹{service.price.toLocaleString()}</div>
+                <div>
+                  <div className="flex items-start justify-between gap-3 mb-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-md bg-[#232f3e] text-[#febd69] flex items-center justify-center flex-shrink-0">
+                        <IconComponent className="w-5 h-5" />
+                      </div>
+                      <h3 className="text-base font-bold text-[#0f1111] leading-snug">
+                        {service.title}
+                      </h3>
+                    </div>
+                    <div className="text-lg font-bold text-[#0f1111] whitespace-nowrap tabular-nums">
+                      ₹{service.price.toLocaleString('en-IN')}
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-[#565959] leading-relaxed mb-3">
+                    {service.description}
+                  </p>
+
+                  <ul className="space-y-1.5 mb-4">
+                    {service.features.map((feature, idx) => (
+                      <li key={idx} className="flex items-center gap-2 text-xs text-[#333]">
+                        <Check className="h-3.5 w-3.5 text-[#007600] flex-shrink-0" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <p className="text-gray-300 mb-6">
-                  {service.description}
-                </p>
-                
-                <ul className="space-y-2">
-                  {service.features.map((feature, featureIndex) => (
-                    <li key={featureIndex} className="flex items-center text-gray-400">
-                      <div className="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                
-                <div className="mt-6">
-                  <button
-                    onClick={() => handleAddService(service)}
-                    className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105"
-                  >
-                    Add to Cart - ₹{service.price.toLocaleString()}
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => handleAddService(service)}
+                  className="btn-cart w-full py-2 text-xs font-medium"
+                >
+                  Book Service • ₹{service.price.toLocaleString('en-IN')}
+                </button>
               </div>
             );
           })}
-        </div>
-
-        <div className="text-center mt-16">
-          <div className="bg-gradient-to-r from-blue-600 to-purple-600 inline-block p-1 rounded-2xl">
-            <button className="bg-black text-white px-8 py-4 rounded-xl font-semibold hover:bg-gray-900 transition-colors duration-300">
-              Contact Us for Services
-            </button>
-          </div>
         </div>
       </div>
     </section>

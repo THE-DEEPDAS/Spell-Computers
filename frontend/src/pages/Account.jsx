@@ -85,24 +85,27 @@ const Account = () => {
   };
 
   if (loading || !user) {
-    return <div className="min-h-screen bg-gray-900 text-gray-300 flex items-center justify-center">Loading account...</div>;
+    return <div className="min-h-[60vh] bg-[#eaeded] text-[#565959] flex items-center justify-center text-sm">Loading account...</div>;
   }
 
+  const inputClass =
+    'w-full rounded border border-[#a6a6a6] bg-white px-3 py-2 text-sm text-[#0f1111] focus:border-[#007185] focus:ring-1 focus:ring-[#007185] outline-none';
+
   return (
-    <div className="min-h-screen bg-gray-900 text-white py-12">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+    <div className="min-h-screen bg-[#eaeded] py-8 px-4">
+      <div className="max-w-5xl mx-auto">
+        <div className="bg-white border border-[#e3e6e6] rounded-md p-6 mb-5 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold">My Account</h1>
-            <p className="text-gray-400 mt-1">{user.email}</p>
+            <h1 className="text-2xl font-bold text-[#0f1111]">Your Account</h1>
+            <p className="text-xs text-[#565959] mt-0.5">{user.name} • {user.email}</p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             {isAdmin && (
               <Link
                 to="/admin"
-                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-500 px-4 py-2 text-sm font-medium"
+                className="inline-flex items-center gap-1.5 rounded-md bg-[#232f3e] hover:bg-[#37475a] px-4 py-2 text-xs font-semibold text-white"
               >
-                <Shield className="h-4 w-4" />
+                <Shield className="h-3.5 w-3.5 text-[#febd69]" />
                 Admin Panel
               </Link>
             )}
@@ -112,19 +115,19 @@ const Account = () => {
                 logout();
                 navigate('/');
               }}
-              className="inline-flex items-center gap-2 rounded-lg bg-gray-800 border border-gray-700 hover:bg-gray-700 px-4 py-2 text-sm font-medium"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#d5d9d9] bg-white hover:bg-[#f7f8f8] px-4 py-2 text-xs font-medium text-[#0f1111]"
             >
-              <LogOut className="h-4 w-4" />
-              Sign Out
+              <LogOut className="h-3.5 w-3.5" />
+              Sign out
             </button>
           </div>
         </div>
 
-        <div className="flex gap-2 border-b border-gray-700 mb-8">
+        <div className="flex gap-1 border-b border-gray-300 mb-5">
           {[
-            { id: 'profile', label: 'Profile', icon: User },
-            { id: 'orders', label: 'My Orders', icon: Package },
-            { id: 'security', label: 'Password', icon: Lock },
+            { id: 'profile', label: 'Login & Profile', icon: User },
+            { id: 'orders', label: 'Your Orders', icon: Package },
+            { id: 'security', label: 'Password & Security', icon: Lock },
           ].map(({ id, label, icon: Icon }) => (
             <button
               key={id}
@@ -133,8 +136,10 @@ const Account = () => {
                 setTab(id);
                 setNotice({ type: '', text: '' });
               }}
-              className={`inline-flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition ${
-                tab === id ? 'border-blue-500 text-blue-400' : 'border-transparent text-gray-400 hover:text-white'
+              className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 transition ${
+                tab === id
+                  ? 'border-[#e47911] text-[#0f1111] bg-white rounded-t'
+                  : 'border-transparent text-[#565959] hover:text-[#0f1111]'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -145,10 +150,10 @@ const Account = () => {
 
         {notice.text && (
           <div
-            className={`mb-6 rounded-lg px-4 py-3 text-sm border ${
+            className={`mb-5 rounded-md px-4 py-3 text-sm border ${
               notice.type === 'success'
-                ? 'bg-green-500/10 border-green-500/40 text-green-200'
-                : 'bg-red-500/10 border-red-500/40 text-red-200'
+                ? 'bg-green-50 border-green-300 text-[#007600]'
+                : 'bg-red-50 border-red-300 text-[#cc0c39]'
             }`}
           >
             {notice.text}
@@ -156,38 +161,20 @@ const Account = () => {
         )}
 
         {tab === 'profile' && (
-          <form onSubmit={handleSaveProfile} className="bg-gray-800 border border-gray-700 rounded-2xl p-6 space-y-5 max-w-2xl">
+          <form onSubmit={handleSaveProfile} className="bg-white border border-[#e3e6e6] rounded-md p-6 space-y-4 max-w-2xl">
             <div>
-              <label className="block text-sm text-gray-300 mb-1.5">Full Name</label>
-              <input
-                value={profile.name}
-                onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-                required
-                className="w-full rounded-lg bg-gray-900 border border-gray-700 px-4 py-2.5 text-white focus:border-blue-500 outline-none"
-              />
+              <label className="block text-xs font-bold text-[#0f1111] mb-1">Full Name</label>
+              <input value={profile.name} onChange={(e) => setProfile({ ...profile, name: e.target.value })} required className={inputClass} />
             </div>
             <div>
-              <label className="block text-sm text-gray-300 mb-1.5">Phone Number</label>
-              <input
-                value={profile.phone}
-                onChange={(e) => setProfile({ ...profile, phone: e.target.value })}
-                className="w-full rounded-lg bg-gray-900 border border-gray-700 px-4 py-2.5 text-white focus:border-blue-500 outline-none"
-              />
+              <label className="block text-xs font-bold text-[#0f1111] mb-1">Phone Number</label>
+              <input value={profile.phone} onChange={(e) => setProfile({ ...profile, phone: e.target.value })} className={inputClass} />
             </div>
             <div>
-              <label className="block text-sm text-gray-300 mb-1.5">Default Shipping Address</label>
-              <textarea
-                rows={3}
-                value={profile.address}
-                onChange={(e) => setProfile({ ...profile, address: e.target.value })}
-                className="w-full rounded-lg bg-gray-900 border border-gray-700 px-4 py-2.5 text-white focus:border-blue-500 outline-none"
-              />
+              <label className="block text-xs font-bold text-[#0f1111] mb-1">Default Shipping Address</label>
+              <textarea rows={3} value={profile.address} onChange={(e) => setProfile({ ...profile, address: e.target.value })} className={inputClass} />
             </div>
-            <button
-              type="submit"
-              disabled={saving}
-              className="inline-flex items-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 px-5 py-2.5 font-semibold"
-            >
+            <button type="submit" disabled={saving} className="btn-cart inline-flex items-center gap-2 px-6 py-2 text-sm">
               <Save className="h-4 w-4" />
               {saving ? 'Saving...' : 'Save Changes'}
             </button>
@@ -195,49 +182,25 @@ const Account = () => {
         )}
 
         {tab === 'security' && (
-          <form onSubmit={handleChangePassword} className="bg-gray-800 border border-gray-700 rounded-2xl p-6 space-y-5 max-w-xl">
+          <form onSubmit={handleChangePassword} className="bg-white border border-[#e3e6e6] rounded-md p-6 space-y-4 max-w-xl">
             <div>
-              <label className="block text-sm text-gray-300 mb-1.5">Current Password</label>
-              <input
-                type="password"
-                value={passwords.currentPassword}
-                onChange={(e) => setPasswords({ ...passwords, currentPassword: e.target.value })}
-                required
-                className="w-full rounded-lg bg-gray-900 border border-gray-700 px-4 py-2.5 text-white focus:border-blue-500 outline-none"
-              />
+              <label className="block text-xs font-bold text-[#0f1111] mb-1">Current Password</label>
+              <input type="password" value={passwords.currentPassword} onChange={(e) => setPasswords({ ...passwords, currentPassword: e.target.value })} required className={inputClass} />
             </div>
             <div>
-              <label className="block text-sm text-gray-300 mb-1.5">New Password</label>
-              <input
-                type="password"
-                value={passwords.newPassword}
-                onChange={(e) => setPasswords({ ...passwords, newPassword: e.target.value })}
-                required
-                minLength={8}
-                className="w-full rounded-lg bg-gray-900 border border-gray-700 px-4 py-2.5 text-white focus:border-blue-500 outline-none"
-              />
+              <label className="block text-xs font-bold text-[#0f1111] mb-1">New Password</label>
+              <input type="password" value={passwords.newPassword} onChange={(e) => setPasswords({ ...passwords, newPassword: e.target.value })} required minLength={8} className={inputClass} />
             </div>
             <div>
-              <label className="block text-sm text-gray-300 mb-1.5">Confirm New Password</label>
-              <input
-                type="password"
-                value={passwords.confirmPassword}
-                onChange={(e) => setPasswords({ ...passwords, confirmPassword: e.target.value })}
-                required
-                minLength={8}
-                className="w-full rounded-lg bg-gray-900 border border-gray-700 px-4 py-2.5 text-white focus:border-blue-500 outline-none"
-              />
+              <label className="block text-xs font-bold text-[#0f1111] mb-1">Confirm New Password</label>
+              <input type="password" value={passwords.confirmPassword} onChange={(e) => setPasswords({ ...passwords, confirmPassword: e.target.value })} required minLength={8} className={inputClass} />
             </div>
             <div className="flex items-center justify-between pt-1">
-              <button
-                type="submit"
-                disabled={saving}
-                className="inline-flex items-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 px-5 py-2.5 font-semibold"
-              >
+              <button type="submit" disabled={saving} className="btn-cart inline-flex items-center gap-2 px-6 py-2 text-sm">
                 <Lock className="h-4 w-4" />
                 {saving ? 'Updating...' : 'Update Password'}
               </button>
-              <Link to="/forgot-password" className="text-sm text-blue-400 hover:text-blue-300">
+              <Link to="/forgot-password" className="retail-link text-xs">
                 Forgot password?
               </Link>
             </div>
@@ -247,37 +210,42 @@ const Account = () => {
         {tab === 'orders' && (
           <div className="space-y-4">
             {ordersLoading ? (
-              <div className="text-gray-400">Loading orders...</div>
+              <div className="text-sm text-[#565959]">Loading orders...</div>
             ) : orders.length === 0 ? (
-              <div className="bg-gray-800 border border-gray-700 rounded-2xl p-10 text-center text-gray-400">
-                <Package className="h-10 w-10 mx-auto mb-3 text-gray-500" />
-                <p>You haven't placed any orders yet.</p>
-                <Link to="/laptops" className="inline-block mt-4 text-blue-400 hover:text-blue-300">
-                  Browse products
+              <div className="bg-white border border-[#e3e6e6] rounded-md p-10 text-center text-[#565959]">
+                <Package className="h-10 w-10 mx-auto mb-2 text-gray-400" />
+                <p className="text-sm">You haven't placed any orders yet.</p>
+                <Link to="/products" className="inline-block mt-3 retail-link text-sm font-medium">
+                  Start shopping
                 </Link>
               </div>
             ) : (
               orders.map((order) => (
-                <div key={order.orderId} className="bg-gray-800 border border-gray-700 rounded-2xl p-6">
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                    <div>
-                      <div className="font-semibold text-white">{order.orderId}</div>
-                      <div className="text-xs text-gray-400">{new Date(order.createdAt).toLocaleString()}</div>
+                <div key={order.orderId} className="bg-white border border-[#e3e6e6] rounded-md overflow-hidden">
+                  <div className="bg-[#f0f2f2] border-b border-[#e3e6e6] px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[#565959]">
+                    <div className="flex flex-wrap gap-6">
+                      <div>
+                        <div className="uppercase font-medium">Order Placed</div>
+                        <div className="text-[#0f1111] font-semibold">{new Date(order.createdAt).toLocaleDateString('en-IN')}</div>
+                      </div>
+                      <div>
+                        <div className="uppercase font-medium">Total</div>
+                        <div className="text-[#0f1111] font-semibold">₹{Number(order.total || 0).toLocaleString('en-IN')}</div>
+                      </div>
+                      <div>
+                        <div className="uppercase font-medium">Order #</div>
+                        <div className="text-[#0f1111] font-semibold">{order.orderId}</div>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <span className="rounded-full bg-blue-500/20 text-blue-300 px-3 py-1 text-xs font-semibold capitalize">
-                        {order.status}
-                      </span>
-                      <span className="rounded-full bg-gray-700 text-gray-200 px-3 py-1 text-xs font-semibold">
-                        ₹{Number(order.total || 0).toLocaleString()}
-                      </span>
-                    </div>
+                    <span className="rounded-full bg-[#e7f4f5] text-[#007185] px-3 py-1 font-bold capitalize">
+                      {order.status}
+                    </span>
                   </div>
-                  <div className="space-y-2 border-t border-gray-700 pt-3">
+                  <div className="p-5 space-y-2">
                     {order.items.map((item, idx) => (
-                      <div key={idx} className="flex justify-between text-sm text-gray-300">
+                      <div key={idx} className="flex justify-between text-sm text-[#0f1111]">
                         <span>{item.name} × {item.quantity}</span>
-                        <span>₹{(item.price * item.quantity).toLocaleString()}</span>
+                        <span className="font-semibold tabular-nums">₹{(item.price * item.quantity).toLocaleString('en-IN')}</span>
                       </div>
                     ))}
                   </div>

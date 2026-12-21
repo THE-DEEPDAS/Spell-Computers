@@ -1,189 +1,109 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import {
-  Phone,
-  Mail,
-  MapPin,
-  Clock,
-  Facebook,
-  Instagram,
-  Twitter,
-  Youtube,
-} from "lucide-react";
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
-  return (
-    <footer className="bg-gray-900 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Company Info */}
-          <div className="lg:col-span-2">
-            <div className="flex items-center mb-6">
-              <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl flex items-center justify-center mr-4">
-                <span className="text-2xl font-bold text-white">S</span>
-              </div>
-              <div>
-                <h3 className="text-2xl font-bold">Spell Computers</h3>
-                <p className="text-blue-400">BILIMORA</p>
-              </div>
-            </div>
-            <p className="text-gray-300 mb-6 max-w-md">
-              Your trusted computer partner in Bilimora since 2010. We provide
-              premium laptops, printers, accessories, and expert technical
-              support to over 5000+ satisfied customers.
-            </p>
-            <div className="flex space-x-4">
-              <a
-                href="#"
-                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors duration-300"
-              >
-                <Facebook className="w-5 h-5" />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors duration-300"
-              >
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors duration-300"
-              >
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a
-                href="#"
-                className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors duration-300"
-              >
-                <Youtube className="w-5 h-5" />
-              </a>
-            </div>
-          </div>
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
-          {/* Quick Links */}
+  return (
+    <footer className="text-white mt-auto">
+      {/* Back to Top Strip */}
+      <button
+        type="button"
+        onClick={scrollToTop}
+        className="w-full bg-[#37475a] hover:bg-[#485769] text-white text-xs font-medium py-3.5 transition-colors"
+      >
+        Back to top
+      </button>
+
+      {/* Main Footer Columns */}
+      <div className="bg-[#232f3e]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-sm">
           <div>
-            <h4 className="text-lg font-semibold mb-6">Quick Links</h4>
-            <ul className="space-y-3">
-              <li>
-                <Link
-                  to="/"
-                  className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/laptops"
-                  className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
-                >
-                  Laptops
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/printers"
-                  className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
-                >
-                  Printers
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/accessories"
-                  className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
-                >
-                  Accessories
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/desktops"
-                  className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
-                >
-                  Desktops
-                </Link>
-              </li>
+            <h4 className="font-bold text-white mb-3.5">Shop by Category</h4>
+            <ul className="space-y-2 text-gray-300 text-xs">
+              <li><Link to="/laptops" className="hover:underline">Laptops</Link></li>
+              <li><Link to="/desktops" className="hover:underline">Desktops &amp; PCs</Link></li>
+              <li><Link to="/printers" className="hover:underline">Printers &amp; Scanners</Link></li>
+              <li><Link to="/accessories" className="hover:underline">Accessories &amp; Peripherals</Link></li>
+              <li><Link to="/gaming" className="hover:underline">Gaming Gear</Link></li>
+              <li><Link to="/networking" className="hover:underline">Routers &amp; Networking</Link></li>
             </ul>
           </div>
 
-          {/* Contact Info */}
           <div>
-            <h4 className="text-lg font-semibold mb-6">Contact Info</h4>
-            <div className="space-y-4">
-              <div className="flex items-start space-x-3">
-                <MapPin className="w-5 h-5 text-blue-400 mt-1 flex-shrink-0" />
-                <div className="text-gray-300 hover:text-blue-400 transition-colors duration-300">
-                  <a
-                    href="https://share.google/UTdJRf3PvUIoLGC6y"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <p>Below Snehal Hospital</p>
-                    <p>Bilimora, Gujarat 396321</p>
-                  </a>
-                </div>
-              </div>
+            <h4 className="font-bold text-white mb-3.5">Services &amp; Support</h4>
+            <ul className="space-y-2 text-gray-300 text-xs">
+              <li><Link to="/services" className="hover:underline">Laptop &amp; PC Repairs</Link></li>
+              <li><Link to="/services" className="hover:underline">Printer Cartridge Refill</Link></li>
+              <li><Link to="/services" className="hover:underline">On-site Technical Support</Link></li>
+              <li><Link to="/services" className="hover:underline">Data Recovery</Link></li>
+              <li><Link to="/services" className="hover:underline">Custom PC Builds</Link></li>
+            </ul>
+          </div>
 
-              <div className="flex items-center space-x-3">
-                <Phone className="w-5 h-5 text-blue-400" />
+          <div>
+            <h4 className="font-bold text-white mb-3.5">Your Account</h4>
+            <ul className="space-y-2 text-gray-300 text-xs">
+              <li><Link to="/account" className="hover:underline">My Account</Link></li>
+              <li><Link to="/account" className="hover:underline">Order History</Link></li>
+              <li><Link to="/cart" className="hover:underline">Shopping Cart</Link></li>
+              <li><Link to="/login" className="hover:underline">Sign In</Link></li>
+              <li><Link to="/register" className="hover:underline">Create Account</Link></li>
+              <li><Link to="/about" className="hover:underline">About Spell Computers</Link></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-bold text-white mb-3.5">Visit Our Store</h4>
+            <div className="space-y-2.5 text-gray-300 text-xs">
+              <div className="flex items-start gap-2">
+                <MapPin className="w-4 h-4 text-[#febd69] flex-shrink-0 mt-0.5" />
                 <a
-                  href="tel:+919825759660"
-                  className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
+                  href="https://share.google/UTdJRf3PvUIoLGC6y"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline"
                 >
-                  +91 98257 59660
+                  Below Snehal Hospital, Bilimora, Gujarat 396321
                 </a>
               </div>
-
-              <div className="flex items-center space-x-3">
-                <Mail className="w-5 h-5 text-blue-400" />
-                <a
-                  href="mailto:sphitesh@gmail.com"
-                  className="text-gray-300 hover:text-blue-400 transition-colors duration-300"
-                >
-                  sphitesh@gmail.com
-                </a>
+              <div className="flex items-center gap-2">
+                <Phone className="w-4 h-4 text-[#febd69] flex-shrink-0" />
+                <a href="tel:+919825759660" className="hover:underline">+91 98257 59660</a>
               </div>
-
-              <div className="flex items-center space-x-3">
-                <Clock className="w-5 h-5 text-blue-400" />
+              <div className="flex items-center gap-2">
+                <Mail className="w-4 h-4 text-[#febd69] flex-shrink-0" />
+                <a href="mailto:sphitesh@gmail.com" className="hover:underline">sphitesh@gmail.com</a>
+              </div>
+              <div className="flex items-start gap-2">
+                <Clock className="w-4 h-4 text-[#febd69] flex-shrink-0 mt-0.5" />
                 <div>
-                  <p className="text-gray-300">Mon-Sat: 9:00 AM - 8:00 PM</p>
-                  <p className="text-gray-300">Sunday: 10:00 AM - 6:00 PM</p>
+                  <p>Mon–Sat: 9:00 AM – 8:00 PM</p>
+                  <p>Sun: 10:00 AM – 6:00 PM</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-gray-800 mt-12 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-gray-400 text-sm">
-              © {currentYear} Spell Computers Bilimora. All rights reserved.
-            </p>
-            <div className="flex space-x-6 mt-4 md:mt-0">
-              <Link
-                to="/about"
-                className="text-gray-400 hover:text-blue-400 text-sm transition-colors duration-300"
-              >
-                About Us
-              </Link>
-              <Link
-                to="/services"
-                className="text-gray-400 hover:text-blue-400 text-sm transition-colors duration-300"
-              >
-                Services
-              </Link>
-              <Link
-                to="/admin"
-                className="text-gray-500 hover:text-blue-400 text-sm transition-colors duration-300"
-              >
-                Admin
-              </Link>
-            </div>
+      {/* Bottom Legal Bar */}
+      <div className="bg-[#131921] border-t border-gray-700/60">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
+          <div className="flex items-baseline gap-1">
+            <span className="text-base font-extrabold text-white">spell</span>
+            <span className="text-xs font-semibold text-[#febd69]">.computers</span>
+            <span className="ml-2">© {currentYear} Spell Computers Bilimora. All rights reserved.</span>
+          </div>
+          <div className="flex items-center gap-5">
+            <Link to="/about" className="hover:text-white hover:underline">About</Link>
+            <Link to="/services" className="hover:text-white hover:underline">Services</Link>
+            <Link to="/admin" className="text-gray-500 hover:text-[#febd69] hover:underline">Admin</Link>
           </div>
         </div>
       </div>

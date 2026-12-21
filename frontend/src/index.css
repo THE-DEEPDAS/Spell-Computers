@@ -1,3 +1,30 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background-color: #eaeded;
+    color: #0f1111;
+  }
+}
+
+@layer components {
+  .btn-cart {
+    @apply bg-[#ffd814] hover:bg-[#f7ca00] active:bg-[#f0b800] border border-[#fcd200] text-[#0f1111] font-medium rounded-full transition-colors cursor-pointer disabled:bg-gray-200 disabled:border-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed;
+  }
+
+  .btn-buy {
+    @apply bg-[#ffa41c] hover:bg-[#fa8900] active:bg-[#e47911] border border-[#ff8f00] text-[#0f1111] font-medium rounded-full transition-colors cursor-pointer disabled:bg-gray-200 disabled:border-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed;
+  }
+
+  .retail-link {
+    @apply text-[#007185] hover:text-[#c7511f] hover:underline transition-colors;
+  }
+
+  .store-card {
+    @apply bg-white border border-[#e3e6e6] rounded-lg;
+  }
+}

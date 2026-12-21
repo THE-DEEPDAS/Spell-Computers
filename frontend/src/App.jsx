@@ -23,26 +23,28 @@ function App() {
     <AuthProvider>
       <CartProvider>
         <Router>
-          <div className="min-h-screen bg-black">
+          <div className="min-h-screen flex flex-col bg-[#eaeded] text-[#0f1111]">
             <Header />
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/products" element={<ProductList />} />
-              <Route path="/search" element={<ProductList />} />
-              <Route path="/product/:id" element={<ProductDetail />} />
-              <Route path="/cart" element={<Cart />} />
-              <Route path="/checkout" element={<Checkout />} />
-              <Route path="/order-success" element={<OrderSuccess />} />
-              <Route path="/services" element={<ServicesPage />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
-              <Route path="/forgot-password" element={<ForgotPassword />} />
-              <Route path="/account" element={<Account />} />
-              <Route path="/admin" element={<AdminPanel />} />
-              <Route path="/admin/login" element={<AdminPanel />} />
-              <Route path="/:category" element={<ProductList />} />
-            </Routes>
+            <main className="flex-1">
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/products" element={<ProductList />} />
+                <Route path="/search" element={<ProductList />} />
+                <Route path="/product/:id" element={<ProductDetail />} />
+                <Route path="/cart" element={<Cart />} />
+                <Route path="/checkout" element={<Checkout />} />
+                <Route path="/order-success" element={<OrderSuccess />} />
+                <Route path="/services" element={<ServicesPage />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/forgot-password" element={<ForgotPassword />} />
+                <Route path="/account" element={<Account />} />
+                <Route path="/admin" element={<AdminPanel />} />
+                <Route path="/admin/login" element={<AdminPanel />} />
+                <Route path="/:category" element={<ProductList />} />
+              </Routes>
+            </main>
             <Footer />
           </div>
         </Router>
