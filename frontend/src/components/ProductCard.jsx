@@ -32,98 +32,84 @@ const ProductCard = ({ product, layout = 'grid' }) => {
 
   if (layout === 'list') {
     return (
-      <div className="bg-white border border-[#e3e6e6] rounded-md p-4 flex flex-col sm:flex-row gap-5 hover:shadow-md transition-shadow">
+      <div className="bg-white border border-[#e8e3d9] rounded-sm p-5 flex flex-col sm:flex-row gap-6 hover:border-[#1b3b4b]/40 transition-colors">
         <Link
           to={`/product/${product.id}`}
-          className="w-full sm:w-52 h-44 bg-[#f7f8f8] rounded overflow-hidden flex-shrink-0 flex items-center justify-center"
+          className="w-full sm:w-52 aspect-[4/3] bg-[#f2ede4] rounded-sm overflow-hidden flex-shrink-0"
         >
           <img
             src={safeProduct.image}
             alt={safeProduct.name}
-            className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+            className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
           />
         </Link>
 
         <div className="flex-1 min-w-0 flex flex-col justify-between">
           <div>
-            <div className="text-xs font-medium text-[#565959] uppercase tracking-wide">{safeProduct.brand}</div>
+            <div className="text-[11px] uppercase tracking-[0.18em] text-[#b85d3b] font-semibold">
+              {safeProduct.brand}
+            </div>
             <Link
               to={`/product/${product.id}`}
-              className="text-lg font-medium text-[#0f1111] hover:text-[#c7511f] leading-snug line-clamp-2"
+              className="font-display text-xl font-medium text-[#181816] hover:text-[#1b3b4b] transition-colors mt-0.5 block"
             >
               {safeProduct.name}
             </Link>
 
-            <div className="flex items-center gap-1.5 mt-1.5">
-              <span className="text-xs font-semibold text-[#0f1111]">{Number(safeProduct.rating).toFixed(1)}</span>
-              <div className="flex items-center">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className={`h-3.5 w-3.5 ${
-                      i < Math.round(safeProduct.rating) ? 'text-[#ffa41c] fill-[#ffa41c]' : 'text-gray-300'
-                    }`}
-                  />
-                ))}
-              </div>
-              <span className="text-xs text-[#007185]">({safeProduct.reviews})</span>
-            </div>
-
-            <div className="mt-2.5 flex items-baseline gap-2 flex-wrap">
-              {discountPercent > 0 && (
-                <span className="bg-[#cc0c39] text-white text-[11px] font-bold px-1.5 py-0.5 rounded-sm">
-                  -{discountPercent}%
-                </span>
-              )}
-              <span className="text-2xl font-bold text-[#0f1111]">
-                <span className="text-sm align-top font-medium mr-0.5">₹</span>
-                {price.toLocaleString('en-IN')}
-              </span>
-              {mrp > price && (
-                <span className="text-xs text-[#565959]">
-                  M.R.P.: <span className="line-through">₹{mrp.toLocaleString('en-IN')}</span>
-                </span>
-              )}
+            <div className="flex items-center gap-1.5 mt-2">
+              <Star className="h-3.5 w-3.5 text-[#b85d3b] fill-[#b85d3b]" />
+              <span className="text-xs font-semibold text-[#181816]">{Number(safeProduct.rating).toFixed(1)}</span>
+              <span className="text-xs text-[#635f57]">({safeProduct.reviews} reviews)</span>
             </div>
 
             {specPreview.length > 0 && (
-              <div className="mt-2 flex flex-wrap gap-1.5">
+              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#635f57]">
                 {specPreview.map(([key, value]) => (
-                  <span
-                    key={key}
-                    className="text-[11px] bg-[#f0f2f2] text-[#333] px-2 py-0.5 rounded capitalize"
-                  >
-                    {key.replace(/([A-Z])/g, ' $1')}: {String(value)}
+                  <span key={key} className="capitalize">
+                    <span className="text-[#181816] font-medium">{key.replace(/([A-Z])/g, ' $1')}:</span>{' '}
+                    {String(value)}
                   </span>
                 ))}
               </div>
             )}
-
-            <div className={`mt-2 text-xs font-semibold ${safeProduct.inStock ? 'text-[#007600]' : 'text-[#cc0c39]'}`}>
-              {safeProduct.inStock ? 'In Stock • Same-day pickup in Bilimora' : 'Out of Stock'}
-            </div>
           </div>
 
-          <div className="mt-4 flex items-center gap-3">
-            <button
-              type="button"
-              onClick={handleAddToCart}
-              disabled={!safeProduct.inStock}
-              className="btn-cart px-5 py-2 text-xs font-medium inline-flex items-center gap-1.5"
-            >
-              {added ? (
+          <div className="mt-5 pt-4 border-t border-[#f0ebe2] flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-baseline gap-2.5">
+              <span className="text-xl font-semibold text-[#181816] tabular-nums">
+                ₹{price.toLocaleString('en-IN')}
+              </span>
+              {mrp > price && (
                 <>
-                  <Check className="h-3.5 w-3.5" /> Added to Cart
+                  <span className="text-xs text-[#8c867c] line-through tabular-nums">
+                    ₹{mrp.toLocaleString('en-IN')}
+                  </span>
+                  <span className="text-[11px] font-semibold text-[#b85d3b]">
+                    {discountPercent}% off
+                  </span>
                 </>
-              ) : safeProduct.inStock ? (
-                'Add to Cart'
-              ) : (
-                'Out of Stock'
               )}
-            </button>
-            <Link to={`/product/${product.id}`} className="retail-link text-xs font-medium">
-              View details
-            </Link>
+            </div>
+
+            <div className="flex items-center gap-4">
+              <span className={`text-xs font-medium ${safeProduct.inStock ? 'text-[#2f6f4e]' : 'text-[#b85d3b]'}`}>
+                {safeProduct.inStock ? 'In Stock' : 'Unavailable'}
+              </span>
+              <button
+                type="button"
+                onClick={handleAddToCart}
+                disabled={!safeProduct.inStock}
+                className="btn-primary px-5 py-2 text-xs tracking-wide inline-flex items-center gap-1.5"
+              >
+                {added ? (
+                  <>
+                    <Check className="h-3.5 w-3.5" /> Added
+                  </>
+                ) : (
+                  'Add to Bag'
+                )}
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -131,90 +117,66 @@ const ProductCard = ({ product, layout = 'grid' }) => {
   }
 
   return (
-    <div className="bg-white border border-[#e3e6e6] rounded-md overflow-hidden flex flex-col hover:shadow-md transition-shadow group">
-      {/* Image Container */}
+    <div className="bg-white border border-[#e8e3d9] rounded-sm overflow-hidden flex flex-col hover:border-[#1b3b4b]/45 transition-all duration-300 group">
       <Link
         to={`/product/${product.id}`}
-        className="relative block bg-[#f7f8f8] aspect-[4/3] overflow-hidden"
+        className="relative block bg-[#f2ede4] aspect-[4/3] overflow-hidden"
       >
         <img
           src={safeProduct.image}
           alt={safeProduct.name}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
         {discountPercent > 0 && (
-          <span className="absolute top-2.5 left-2.5 bg-[#cc0c39] text-white text-[11px] font-bold px-2 py-0.5 rounded-sm">
-            {discountPercent}% off
+          <span className="absolute top-3 left-3 bg-[#faf8f4]/95 border border-[#e8e3d9] text-[#b85d3b] text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-sm">
+            Save {discountPercent}%
           </span>
         )}
       </Link>
 
-      {/* Card Body */}
-      <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+      <div className="p-5 flex-1 flex flex-col justify-between gap-4">
         <div>
-          <div className="text-[11px] font-medium text-[#565959] uppercase tracking-wide mb-0.5">
-            {safeProduct.brand}
+          <div className="flex items-center justify-between gap-2 mb-1">
+            <span className="text-[10px] uppercase tracking-[0.18em] text-[#635f57] font-semibold">
+              {safeProduct.brand}
+            </span>
+            <span className="inline-flex items-center gap-1 text-[11px] text-[#635f57]">
+              <Star className="h-3 w-3 text-[#b85d3b] fill-[#b85d3b]" />
+              {Number(safeProduct.rating).toFixed(1)}
+            </span>
           </div>
+
           <Link
             to={`/product/${product.id}`}
-            className="text-sm font-medium text-[#0f1111] hover:text-[#c7511f] leading-snug line-clamp-2 min-h-[2.5rem]"
+            className="font-display text-[17px] font-medium text-[#181816] hover:text-[#1b3b4b] leading-snug line-clamp-2 min-h-[2.8rem] block transition-colors"
           >
             {safeProduct.name}
           </Link>
 
-          {/* Rating */}
-          <div className="flex items-center gap-1 mt-1.5">
-            <div className="flex items-center">
-              {[...Array(5)].map((_, i) => (
-                <Star
-                  key={i}
-                  className={`h-3.5 w-3.5 ${
-                    i < Math.round(safeProduct.rating) ? 'text-[#ffa41c] fill-[#ffa41c]' : 'text-gray-300'
-                  }`}
-                />
-              ))}
-            </div>
-            <span className="text-xs text-[#007185] font-medium">{safeProduct.reviews}</span>
-          </div>
-
-          {/* Price */}
-          <div className="mt-2">
-            <div className="flex items-baseline gap-1.5 flex-wrap">
-              <span className="text-xl font-bold text-[#0f1111] tabular-nums">
-                <span className="text-xs font-medium align-top mr-0.5">₹</span>
-                {price.toLocaleString('en-IN')}
+          <div className="mt-3 flex items-baseline gap-2">
+            <span className="text-lg font-semibold text-[#181816] tabular-nums">
+              ₹{price.toLocaleString('en-IN')}
+            </span>
+            {mrp > price && (
+              <span className="text-xs text-[#8c867c] line-through tabular-nums">
+                ₹{mrp.toLocaleString('en-IN')}
               </span>
-              {mrp > price && (
-                <span className="text-xs text-[#565959] line-through tabular-nums">
-                  ₹{mrp.toLocaleString('en-IN')}
-                </span>
-              )}
-            </div>
-            {price >= 25000 && (
-              <div className="text-[11px] text-[#565959] mt-0.5">
-                <span className="font-semibold text-[#0f1111]">FREE Delivery</span> by Spell Computers
-              </div>
             )}
-          </div>
-
-          <div className={`mt-1.5 text-[11px] font-semibold ${safeProduct.inStock ? 'text-[#007600]' : 'text-[#cc0c39]'}`}>
-            {safeProduct.inStock ? 'In Stock' : 'Out of Stock'}
           </div>
         </div>
 
-        {/* Add to Cart Button */}
         <button
           type="button"
           onClick={handleAddToCart}
           disabled={!safeProduct.inStock}
-          className="btn-cart w-full py-2 text-xs font-medium inline-flex items-center justify-center gap-1.5"
+          className="btn-primary w-full py-2.5 text-xs tracking-wide inline-flex items-center justify-center gap-1.5"
         >
           {added ? (
             <>
-              <Check className="h-3.5 w-3.5" /> Added to Cart
+              <Check className="h-3.5 w-3.5" /> Added to Bag
             </>
           ) : safeProduct.inStock ? (
-            'Add to Cart'
+            'Add to Bag'
           ) : (
             'Out of Stock'
           )}

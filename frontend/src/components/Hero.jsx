@@ -1,121 +1,83 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
-
-const SLIDES = [
-  {
-    id: 'laptops',
-    eyebrow: 'Authorized Sales & Service • Bilimora',
-    title: 'Latest Laptops & Ultrabooks',
-    subtitle: 'Genuine Apple, Dell, HP, Lenovo & ASUS laptops with full manufacturer warranty and same-day setup.',
-    ctaLabel: 'Shop Laptops',
-    ctaTo: '/laptops',
-    secondaryLabel: 'Browse All',
-    secondaryTo: '/products',
-    image: 'https://images.pexels.com/photos/18105/pexels-photo.jpg',
-    bg: 'from-[#0f2942] via-[#133554] to-[#0b1f33]',
-  },
-  {
-    id: 'gaming',
-    eyebrow: 'High Performance Computing',
-    title: 'Custom Gaming Desktops & Gear',
-    subtitle: 'Upgrade-ready RTX gaming towers, 144Hz laptops, mechanical keyboards & precision mice.',
-    ctaLabel: 'Shop Gaming',
-    ctaTo: '/gaming',
-    secondaryLabel: 'Shop Desktops',
-    secondaryTo: '/desktops',
-    image: 'https://images.pexels.com/photos/1714208/pexels-photo-1714208.jpeg',
-    bg: 'from-[#1a1f2c] via-[#232f3e] to-[#131921]',
-  },
-  {
-    id: 'printers',
-    eyebrow: 'Home & Office Essentials',
-    title: 'Reliable Printers & Expert Repairs',
-    subtitle: 'LaserJet & Ink Tank printers plus fast cartridge refilling, on-site repairs & networking support.',
-    ctaLabel: 'Shop Printers',
-    ctaTo: '/printers',
-    secondaryLabel: 'Book Service',
-    secondaryTo: '/services',
-    image: 'https://images.pexels.com/photos/4226269/pexels-photo-4226269.jpeg',
-    bg: 'from-[#1b3a4b] via-[#1d4e5f] to-[#112a36]',
-  },
-];
+import { ArrowRight } from 'lucide-react';
 
 const Hero = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % SLIDES.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, []);
-
-  const slide = SLIDES[activeIndex];
-  const goPrev = () => setActiveIndex((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
-  const goNext = () => setActiveIndex((prev) => (prev + 1) % SLIDES.length);
-
   return (
-    <section className="relative w-full overflow-hidden">
-      <div className={`relative bg-gradient-to-r ${slide.bg} text-white transition-all duration-500`}>
-        {/* Subtle right-side hero photo */}
-        <div className="hidden md:block absolute inset-y-0 right-0 w-1/2 overflow-hidden">
-          <img
-            src={slide.image}
-            alt={slide.title}
-            className="w-full h-full object-cover opacity-45"
-          />
-          <div className={`absolute inset-0 bg-gradient-to-r ${slide.bg} via-transparent to-transparent`} />
-        </div>
+    <section className="bg-[#faf8f4] border-b border-[#e8e3d9]">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Left: Editorial Copy */}
+          <div className="lg:col-span-6 space-y-6">
+            <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-[#b85d3b] font-semibold">
+              <span className="w-8 h-px bg-[#b85d3b]" />
+              <span>Bilimora · Gujarat · Since 2010</span>
+            </div>
 
-        {/* Bottom fade into light retail canvas */}
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#eaeded] via-[#eaeded]/40 to-transparent pointer-events-none z-10" />
-
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-12 py-14 sm:py-16 md:pb-32 md:pt-16 relative z-20">
-          <div className="max-w-xl">
-            <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#febd69] mb-2">
-              {slide.eyebrow}
-            </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight">
-              {slide.title}
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-medium leading-[1.08] tracking-tight text-[#181816]">
+              Thoughtful technology, chosen to last.
             </h1>
-            <p className="mt-3 text-sm sm:text-base text-gray-200 leading-relaxed">
-              {slide.subtitle}
+
+            <p className="text-base text-[#635f57] leading-relaxed max-w-lg">
+              Genuine laptops, custom desktops, reliable printers, and personal technical care from a local store Bilimora has trusted for over thirteen years.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+
+            <div className="flex flex-wrap items-center gap-5 pt-2">
               <Link
-                to={slide.ctaTo}
-                className="btn-buy px-6 py-2.5 text-sm font-semibold inline-flex items-center"
+                to="/products"
+                className="btn-primary inline-flex items-center gap-2.5 px-7 py-3.5 text-sm tracking-wide"
               >
-                {slide.ctaLabel}
+                Explore Catalog
+                <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                to={slide.secondaryTo}
-                className="px-5 py-2.5 rounded-full border border-white/60 hover:bg-white/10 text-white text-sm font-medium transition-colors"
+                to="/services"
+                className="text-sm font-medium text-[#1b3b4b] border-b border-[#1b3b4b]/40 hover:border-[#b85d3b] hover:text-[#b85d3b] pb-1 transition-colors"
               >
-                {slide.secondaryLabel}
+                Repairs &amp; Support
               </Link>
+            </div>
+
+            {/* Quiet Heritage Stats */}
+            <div className="grid grid-cols-3 gap-6 pt-8 mt-4 border-t border-[#e8e3d9] max-w-md">
+              <div>
+                <div className="font-display text-2xl sm:text-3xl font-medium text-[#181816]">13+</div>
+                <div className="text-xs text-[#635f57] mt-1">Years in Bilimora</div>
+              </div>
+              <div>
+                <div className="font-display text-2xl sm:text-3xl font-medium text-[#181816]">5,000+</div>
+                <div className="text-xs text-[#635f57] mt-1">Happy Clients</div>
+              </div>
+              <div>
+                <div className="font-display text-2xl sm:text-3xl font-medium text-[#181816]">Same Day</div>
+                <div className="text-xs text-[#635f57] mt-1">Local Care</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Framed Architectural Product Visual */}
+          <div className="lg:col-span-6">
+            <div className="relative">
+              {/* Subtle geometric offset frame */}
+              <div className="hidden sm:block absolute -bottom-4 -right-4 inset-0 border border-[#d6cfc2] rounded-sm pointer-events-none" />
+              <div className="relative bg-[#f2ede4] rounded-sm overflow-hidden border border-[#e8e3d9] aspect-[4/3]">
+                <img
+                  src="https://images.pexels.com/photos/18105/pexels-photo.jpg"
+                  alt="Premium laptops at Spell Computers Bilimora"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute bottom-4 left-4 right-4 sm:right-auto bg-[#faf8f4]/95 backdrop-blur-sm border border-[#e8e3d9] px-5 py-3.5 rounded-sm">
+                  <div className="text-[10px] uppercase tracking-[0.2em] text-[#b85d3b] font-semibold">
+                    In Store &amp; Online
+                  </div>
+                  <div className="font-display text-base text-[#181816] mt-0.5">
+                    Apple · Dell · HP · Lenovo · ASUS
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-
-        {/* Prev / Next Arrows */}
-        <button
-          type="button"
-          aria-label="Previous slide"
-          onClick={goPrev}
-          className="absolute left-2 top-1/2 -translate-y-1/2 z-30 p-2 rounded hover:bg-black/25 text-white/90 hover:text-white transition"
-        >
-          <ChevronLeft className="h-7 w-7" />
-        </button>
-        <button
-          type="button"
-          aria-label="Next slide"
-          onClick={goNext}
-          className="absolute right-2 top-1/2 -translate-y-1/2 z-30 p-2 rounded hover:bg-black/25 text-white/90 hover:text-white transition"
-        >
-          <ChevronRight className="h-7 w-7" />
-        </button>
       </div>
     </section>
   );

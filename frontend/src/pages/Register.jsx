@@ -8,7 +8,7 @@ const Register = () => {
   const { setSessionFromOtp } = useAuth();
   const navigate = useNavigate();
 
-  const [step, setStep] = useState('details'); // 'details' | 'otp'
+  const [step, setStep] = useState('details');
   const [form, setForm] = useState({ name: '', email: '', phone: '', password: '', confirmPassword: '' });
   const [otp, setOtp] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -24,9 +24,7 @@ const Register = () => {
     return () => clearInterval(id);
   }, [resendTimer]);
 
-  const handleChange = (e) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  };
+  const handleChange = (e) => setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
   const handleSendOtp = async (e) => {
     if (e) e.preventDefault();
@@ -34,18 +32,9 @@ const Register = () => {
     setMessage('');
     setDevOtp('');
 
-    if (form.name.trim().length < 2) {
-      setError('Please enter your full name.');
-      return;
-    }
-    if (form.password.length < 8) {
-      setError('Password must be at least 8 characters long.');
-      return;
-    }
-    if (form.password !== form.confirmPassword) {
-      setError('Passwords do not match.');
-      return;
-    }
+    if (form.name.trim().length < 2) return setError('Please enter your full name.');
+    if (form.password.length < 8) return setError('Password must be at least 8 characters long.');
+    if (form.password !== form.confirmPassword) return setError('Passwords do not match.');
 
     setSubmitting(true);
     try {
@@ -55,7 +44,6 @@ const Register = () => {
         phone: form.phone.trim(),
         password: form.password,
       });
-
       setMessage(res.message || 'Verification code sent to your email.');
       setResendTimer(res.data?.resendAfterSeconds || 30);
       if (res.data?.devOtp) setDevOtp(res.data.devOtp);
@@ -71,19 +59,11 @@ const Register = () => {
     e.preventDefault();
     setError('');
     setMessage('');
-
-    if (!/^\d{6}$/.test(otp.trim())) {
-      setError('Please enter the 6-digit OTP code sent to your email.');
-      return;
-    }
+    if (!/^\d{6}$/.test(otp.trim())) return setError('Please enter the 6-digit OTP code.');
 
     setSubmitting(true);
     try {
-      const res = await userAPI.verifySignupOtp({
-        email: form.email.trim(),
-        otp: otp.trim(),
-      });
-
+      const res = await userAPI.verifySignupOtp({ email: form.email.trim(), otp: otp.trim() });
       setSessionFromOtp(res.data.token, res.data.user);
       navigate('/', { replace: true });
     } catch (err) {
@@ -93,101 +73,73 @@ const Register = () => {
     }
   };
 
-  const inputClass =
-    'w-full rounded border border-[#a6a6a6] bg-white px-3 py-2 text-sm text-[#0f1111] focus:border-[#007185] focus:ring-1 focus:ring-[#007185] outline-none';
-
   return (
-    <div className="min-h-[75vh] bg-white flex flex-col items-center px-4 py-12">
-      <div className="w-full max-w-[380px] border border-[#d5d9d9] rounded-lg p-6">
-        <h1 className="text-2xl font-medium text-[#0f1111] mb-1">
-          {step === 'details' ? 'Create Account' : 'Verify email address'}
+    <div className="min-h-[75vh] bg-[#faf8f4] flex items-center justify-center px-4 py-14">
+      <div className="w-full max-w-[420px] paper-card p-8">
+        <p className="text-[11px] uppercase tracking-[0.22em] text-[#b85d3b] font-semibold mb-1">
+          {step === 'details' ? 'Join Spell Computers' : 'Email Verification'}
+        </p>
+        <h1 className="font-display text-3xl font-medium text-[#181816] mb-1.5">
+          {step === 'details' ? 'Create Account' : 'Enter Code'}
         </h1>
-        <p className="text-xs text-[#565959] mb-4">
+        <p className="text-xs text-[#635f57] mb-5">
           {step === 'details'
-            ? 'We will send a 6-digit OTP to verify your email.'
-            : `Enter the OTP sent to ${form.email}`}
+            ? 'We will send a 6-digit code to verify your email address.'
+            : `Enter the verification code sent to ${form.email}`}
         </p>
 
         {error && (
-          <div className="mb-4 rounded-md border border-red-300 bg-red-50 px-3 py-2 text-xs text-[#cc0c39]">
+          <div className="mb-4 rounded-sm border border-[#b85d3b]/40 bg-[#b85d3b]/10 px-3.5 py-2.5 text-xs text-[#7f361b]">
             {error}
           </div>
         )}
-
         {message && (
-          <div className="mb-4 rounded-md border border-green-300 bg-green-50 px-3 py-2 text-xs text-[#007600] flex items-start gap-2">
+          <div className="mb-4 rounded-sm border border-[#2f6f4e]/30 bg-[#2f6f4e]/10 px-3.5 py-2.5 text-xs text-[#2f6f4e] flex items-start gap-2">
             <CheckCircle2 className="h-4 w-4 flex-shrink-0 mt-0.5" />
             <span>{message}</span>
           </div>
         )}
-
         {devOtp && (
-          <div className="mb-4 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900">
-            Dev mode (SMTP not configured) — Your OTP: <strong className="tracking-widest">{devOtp}</strong>
+          <div className="mb-4 rounded-sm border border-[#b85d3b]/30 bg-[#f2ede4] px-3.5 py-2.5 text-xs text-[#181816]">
+            Dev mode (SMTP not configured) — OTP: <strong className="tracking-widest">{devOtp}</strong>
           </div>
         )}
 
         {step === 'details' ? (
           <form onSubmit={handleSendOtp} className="space-y-3.5">
-            <div>
-              <label className="block text-xs font-bold text-[#0f1111] mb-1">Your name</label>
-              <input type="text" name="name" value={form.name} onChange={handleChange} required placeholder="First and last name" className={inputClass} />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-[#0f1111] mb-1">Email</label>
-              <input type="email" name="email" value={form.email} onChange={handleChange} required placeholder="you@example.com" className={inputClass} />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-[#0f1111] mb-1">Mobile number (optional)</label>
-              <input type="tel" name="phone" value={form.phone} onChange={handleChange} placeholder="10-digit mobile number" className={inputClass} />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-[#0f1111] mb-1">Password</label>
+            <label className="block space-y-1">
+              <span className="text-xs font-medium text-[#3b3934]">Full Name</span>
+              <input name="name" value={form.name} onChange={handleChange} required className="field-input" />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-xs font-medium text-[#3b3934]">Email Address</span>
+              <input type="email" name="email" value={form.email} onChange={handleChange} required className="field-input" />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-xs font-medium text-[#3b3934]">Mobile Number (optional)</span>
+              <input type="tel" name="phone" value={form.phone} onChange={handleChange} className="field-input" />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-xs font-medium text-[#3b3934]">Password (min 8 characters)</span>
               <div className="relative">
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  name="password"
-                  value={form.password}
-                  onChange={handleChange}
-                  required
-                  minLength={8}
-                  placeholder="At least 8 characters"
-                  className={`${inputClass} pr-9`}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-2.5 top-2.5 text-gray-500"
-                >
+                <input type={showPassword ? 'text' : 'password'} name="password" value={form.password} onChange={handleChange} required minLength={8} className="field-input pr-10" />
+                <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-3 text-[#635f57]">
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-[#0f1111] mb-1">Re-enter password</label>
-              <input
-                type={showPassword ? 'text' : 'password'}
-                name="confirmPassword"
-                value={form.confirmPassword}
-                onChange={handleChange}
-                required
-                minLength={8}
-                className={inputClass}
-              />
-            </div>
-
-            <button type="submit" disabled={submitting} className="btn-cart w-full py-2 text-sm font-medium mt-2">
-              {submitting ? 'Sending OTP...' : 'Verify email & Continue'}
+            </label>
+            <label className="block space-y-1">
+              <span className="text-xs font-medium text-[#3b3934]">Confirm Password</span>
+              <input type={showPassword ? 'text' : 'password'} name="confirmPassword" value={form.confirmPassword} onChange={handleChange} required minLength={8} className="field-input" />
+            </label>
+            <button type="submit" disabled={submitting} className="btn-primary w-full py-3 text-xs uppercase tracking-wider mt-2">
+              {submitting ? 'Sending OTP...' : 'Send Verification OTP'}
             </button>
           </form>
         ) : (
           <form onSubmit={handleVerifyOtp} className="space-y-4">
-            <div>
-              <label className="block text-xs font-bold text-[#0f1111] mb-1">Enter OTP</label>
+            <label className="block space-y-1.5">
+              <span className="text-xs font-medium text-[#3b3934]">6-Digit OTP</span>
               <input
                 type="text"
                 inputMode="numeric"
@@ -196,44 +148,28 @@ const Register = () => {
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
                 placeholder="000000"
                 required
-                className="w-full text-center text-xl tracking-[0.5em] font-bold rounded border border-[#a6a6a6] bg-white px-3 py-2 text-[#0f1111] focus:border-[#007185] outline-none"
+                className="field-input text-center text-2xl tracking-[0.5em] font-semibold"
               />
-            </div>
-
-            <button type="submit" disabled={submitting || otp.length !== 6} className="btn-cart w-full py-2 text-sm font-medium">
-              {submitting ? 'Verifying...' : 'Create your account'}
+            </label>
+            <button type="submit" disabled={submitting || otp.length !== 6} className="btn-primary w-full py-3 text-xs uppercase tracking-wider">
+              {submitting ? 'Verifying...' : 'Verify & Create Account'}
             </button>
-
-            <div className="flex items-center justify-between text-xs">
-              <button
-                type="button"
-                onClick={() => {
-                  setStep('details');
-                  setOtp('');
-                  setError('');
-                }}
-                className="inline-flex items-center gap-1 retail-link"
-              >
+            <div className="flex items-center justify-between text-xs pt-1">
+              <button type="button" onClick={() => { setStep('details'); setOtp(''); setError(''); }} className="inline-flex items-center gap-1 text-[#635f57] hover:text-[#1b3b4b]">
                 <ArrowLeft className="h-3.5 w-3.5" /> Change email
               </button>
-              <button
-                type="button"
-                disabled={resendTimer > 0 || submitting}
-                onClick={() => handleSendOtp()}
-                className="retail-link disabled:text-gray-400 disabled:no-underline"
-              >
+              <button type="button" disabled={resendTimer > 0 || submitting} onClick={() => handleSendOtp()} className="editorial-link font-medium disabled:text-[#a6a095]">
                 {resendTimer > 0 ? `Resend in ${resendTimer}s` : 'Resend OTP'}
               </button>
             </div>
           </form>
         )}
 
-        <div className="border-t border-gray-200 mt-5 pt-4 text-xs text-[#0f1111]">
+        <div className="craft-divider my-6" />
+        <p className="text-center text-xs text-[#635f57]">
           Already have an account?{' '}
-          <Link to="/login" className="retail-link font-medium">
-            Sign in
-          </Link>
-        </div>
+          <Link to="/login" className="text-[#1b3b4b] font-semibold hover:text-[#b85d3b]">Sign in</Link>
+        </p>
       </div>
     </div>
   );

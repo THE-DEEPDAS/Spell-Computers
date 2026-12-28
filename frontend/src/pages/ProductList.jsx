@@ -107,17 +107,18 @@ const ProductList = () => {
   };
 
   const title = searchQuery
-    ? `Results for "${searchQuery}"`
+    ? `Search: “${searchQuery}”`
     : effectiveCategory
     ? effectiveCategory.charAt(0).toUpperCase() + effectiveCategory.slice(1)
     : 'All Electronics';
 
   const FilterSidebarContent = () => (
-    <div className="space-y-5 text-sm">
-      {/* Department */}
+    <div className="space-y-6 text-sm">
       <div>
-        <h3 className="font-bold text-[#0f1111] mb-2">Department</h3>
-        <ul className="space-y-1.5">
+        <h3 className="text-[11px] uppercase tracking-[0.18em] text-[#b85d3b] font-semibold mb-3">
+          Department
+        </h3>
+        <ul className="space-y-2">
           {DEPARTMENT_LINKS.map((dept) => {
             const active = (effectiveCategory || '') === dept.value && !searchQuery;
             return (
@@ -125,8 +126,8 @@ const ProductList = () => {
                 <Link
                   to={dept.to}
                   onClick={() => setMobileFiltersOpen(false)}
-                  className={`block text-xs hover:text-[#c7511f] ${
-                    active ? 'font-bold text-[#0f1111]' : 'text-[#333]'
+                  className={`block text-sm transition-colors ${
+                    active ? 'font-semibold text-[#1b3b4b]' : 'text-[#635f57] hover:text-[#181816]'
                   }`}
                 >
                   {dept.label}
@@ -137,47 +138,19 @@ const ProductList = () => {
         </ul>
       </div>
 
-      {/* Customer Review */}
-      <div className="border-t border-gray-200 pt-4">
-        <h3 className="font-bold text-[#0f1111] mb-2">Customer Review</h3>
-        <div className="space-y-1.5">
-          {[4, 3].map((stars) => (
-            <button
-              key={stars}
-              type="button"
-              onClick={() => setMinRating(minRating === stars ? 0 : stars)}
-              className={`flex items-center gap-1.5 text-xs ${
-                minRating === stars ? 'font-bold text-[#c7511f]' : 'text-[#333] hover:text-[#c7511f]'
-              }`}
-            >
-              <span className="flex items-center">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className={`h-3.5 w-3.5 ${
-                      i < stars ? 'text-[#ffa41c] fill-[#ffa41c]' : 'text-gray-300'
-                    }`}
-                  />
-                ))}
-              </span>
-              <span>&amp; Up</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Brands */}
       {brands.length > 0 && (
-        <div className="border-t border-gray-200 pt-4">
-          <h3 className="font-bold text-[#0f1111] mb-2">Brand</h3>
-          <div className="space-y-1.5 max-h-48 overflow-y-auto">
+        <div className="border-t border-[#e8e3d9] pt-5">
+          <h3 className="text-[11px] uppercase tracking-[0.18em] text-[#b85d3b] font-semibold mb-3">
+            Brand
+          </h3>
+          <div className="space-y-2 max-h-48 overflow-y-auto">
             {brands.map((brand) => (
-              <label key={brand} className="flex items-center gap-2 text-xs text-[#333] cursor-pointer hover:text-[#c7511f]">
+              <label key={brand} className="flex items-center gap-2.5 text-sm text-[#3b3934] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={selectedBrand === brand}
                   onChange={() => setSelectedBrand(selectedBrand === brand ? '' : brand)}
-                  className="rounded accent-[#007185]"
+                  className="accent-[#1b3b4b]"
                 />
                 <span>{brand}</span>
               </label>
@@ -186,9 +159,40 @@ const ProductList = () => {
         </div>
       )}
 
-      {/* Price */}
-      <div className="border-t border-gray-200 pt-4">
-        <h3 className="font-bold text-[#0f1111] mb-2">Max Price</h3>
+      <div className="border-t border-[#e8e3d9] pt-5">
+        <h3 className="text-[11px] uppercase tracking-[0.18em] text-[#b85d3b] font-semibold mb-3">
+          Rating
+        </h3>
+        <div className="space-y-2">
+          {[4, 3].map((stars) => (
+            <button
+              key={stars}
+              type="button"
+              onClick={() => setMinRating(minRating === stars ? 0 : stars)}
+              className={`flex items-center gap-1.5 text-xs ${
+                minRating === stars ? 'font-semibold text-[#1b3b4b]' : 'text-[#635f57] hover:text-[#181816]'
+              }`}
+            >
+              <span className="flex items-center">
+                {[...Array(5)].map((_, i) => (
+                  <Star
+                    key={i}
+                    className={`h-3.5 w-3.5 ${
+                      i < stars ? 'text-[#b85d3b] fill-[#b85d3b]' : 'text-[#d6cfc2]'
+                    }`}
+                  />
+                ))}
+              </span>
+              <span>&amp; above</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="border-t border-[#e8e3d9] pt-5">
+        <h3 className="text-[11px] uppercase tracking-[0.18em] text-[#b85d3b] font-semibold mb-3">
+          Max Price
+        </h3>
         <input
           type="range"
           min="0"
@@ -196,123 +200,123 @@ const ProductList = () => {
           step="1000"
           value={priceMax}
           onChange={(e) => setPriceMax(parseInt(e.target.value, 10))}
-          className="w-full accent-[#007185]"
+          className="w-full accent-[#1b3b4b]"
         />
-        <div className="flex justify-between text-xs text-[#565959] mt-1">
+        <div className="flex justify-between text-xs text-[#635f57] mt-1.5 tabular-nums">
           <span>₹0</span>
-          <span className="font-semibold text-[#0f1111]">₹{priceMax.toLocaleString('en-IN')}</span>
+          <span className="font-semibold text-[#181816]">₹{priceMax.toLocaleString('en-IN')}</span>
         </div>
       </div>
 
-      {/* Availability */}
-      <div className="border-t border-gray-200 pt-4">
-        <h3 className="font-bold text-[#0f1111] mb-2">Availability</h3>
-        <label className="flex items-center gap-2 text-xs text-[#333] cursor-pointer">
+      <div className="border-t border-[#e8e3d9] pt-5">
+        <label className="flex items-center gap-2.5 text-sm text-[#3b3934] cursor-pointer">
           <input
             type="checkbox"
             checked={onlyInStock}
             onChange={(e) => setOnlyInStock(e.target.checked)}
-            className="accent-[#007185]"
+            className="accent-[#1b3b4b]"
           />
-          <span>In Stock only</span>
+          <span>In stock only</span>
         </label>
       </div>
 
       <button
         type="button"
         onClick={clearAllFilters}
-        className="w-full text-xs font-medium py-2 rounded-md border border-[#d5d9d9] bg-white hover:bg-[#f7f8f8] text-[#0f1111]"
+        className="w-full text-xs font-medium py-2 rounded-sm border border-[#d6cfc2] text-[#1b3b4b] hover:border-[#1b3b4b] transition-colors"
       >
-        Clear all filters
+        Reset filters
       </button>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-[#eaeded] pb-10">
-      {/* Top Results Bar */}
-      <div className="bg-white border-b border-[#d5d9d9]">
-        <div className="max-w-[1440px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="text-sm text-[#0f1111]">
-            <span className="font-semibold">{filteredAndSortedProducts.length}</span>{' '}
-            {filteredAndSortedProducts.length === 1 ? 'result' : 'results'} for{' '}
-            <span className="font-bold text-[#c7511f]">{title}</span>
+    <div className="min-h-screen bg-[#faf8f4] pb-16">
+      {/* Editorial Page Header */}
+      <div className="border-b border-[#e8e3d9] bg-white/50">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#b85d3b] font-semibold mb-1.5">
+              Catalog
+            </p>
+            <h1 className="font-display text-3xl sm:text-4xl font-medium text-[#181816]">{title}</h1>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3">
+            <span className="text-xs text-[#635f57]">
+              {filteredAndSortedProducts.length}{' '}
+              {filteredAndSortedProducts.length === 1 ? 'item' : 'items'}
+            </span>
+
             <button
               type="button"
               onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}
-              className="lg:hidden inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-md border border-[#d5d9d9] bg-[#f0f2f2] text-[#0f1111]"
+              className="lg:hidden inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-sm border border-[#d6cfc2] bg-white text-[#181816]"
             >
-              <Filter className="h-3.5 w-3.5" />
-              Filters
+              <Filter className="h-3.5 w-3.5" /> Filters
             </button>
 
             <select
               aria-label="Sort products"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="text-xs font-medium px-3 py-1.5 rounded-md border border-[#d5d9d9] bg-[#f0f2f2] hover:bg-[#e3e6e6] text-[#0f1111] outline-none cursor-pointer"
+              className="text-xs font-medium px-3 py-2 rounded-sm border border-[#d6cfc2] bg-white text-[#181816] outline-none cursor-pointer focus:border-[#1b3b4b]"
             >
-              <option value="featured">Sort by: Featured</option>
+              <option value="featured">Sort: Featured</option>
               <option value="price-low">Price: Low to High</option>
               <option value="price-high">Price: High to Low</option>
-              <option value="rating">Avg. Customer Review</option>
+              <option value="rating">Highest Rated</option>
               <option value="name">Name: A to Z</option>
             </select>
 
-            <div className="hidden sm:flex items-center border border-[#d5d9d9] rounded-md overflow-hidden bg-white">
+            <div className="hidden sm:flex items-center border border-[#d6cfc2] rounded-sm overflow-hidden bg-white">
               <button
                 type="button"
                 aria-label="Grid view"
                 onClick={() => setViewMode('grid')}
-                className={`p-1.5 ${viewMode === 'grid' ? 'bg-[#e7f4f5] text-[#007185]' : 'text-gray-500 hover:bg-gray-50'}`}
+                className={`p-2 ${viewMode === 'grid' ? 'bg-[#1b3b4b] text-white' : 'text-[#635f57] hover:text-[#181816]'}`}
               >
-                <Grid className="h-4 w-4" />
+                <Grid className="h-3.5 w-3.5" />
               </button>
               <button
                 type="button"
                 aria-label="List view"
                 onClick={() => setViewMode('list')}
-                className={`p-1.5 ${viewMode === 'list' ? 'bg-[#e7f4f5] text-[#007185]' : 'text-gray-500 hover:bg-gray-50'}`}
+                className={`p-2 ${viewMode === 'list' ? 'bg-[#1b3b4b] text-white' : 'text-[#635f57] hover:text-[#181816]'}`}
               >
-                <List className="h-4 w-4" />
+                <List className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Main Content Layout */}
-      <div className="max-w-[1440px] mx-auto px-3 sm:px-4 pt-4">
-        {/* Mobile collapsible filters */}
+      {/* Main Content */}
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-10">
         {mobileFiltersOpen && (
-          <div className="lg:hidden bg-white border border-[#e3e6e6] rounded-md p-4 mb-4">
+          <div className="lg:hidden paper-card p-5 mb-6">
             <FilterSidebarContent />
           </div>
         )}
 
-        <div className="flex gap-5 items-start">
-          {/* Persistent Desktop Filter Sidebar */}
-          <aside className="hidden lg:block w-56 xl:w-60 flex-shrink-0 bg-white border border-[#e3e6e6] rounded-md p-4 sticky top-[120px]">
+        <div className="flex gap-10 items-start">
+          <aside className="hidden lg:block w-56 flex-shrink-0 sticky top-24">
             <FilterSidebarContent />
           </aside>
 
-          {/* Results Grid / List */}
           <div className="flex-1 min-w-0">
             {loading ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                {[...Array(8)].map((_, i) => (
-                  <div key={i} className="h-72 bg-white border border-[#e3e6e6] rounded-md animate-pulse" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[...Array(6)].map((_, i) => (
+                  <div key={i} className="h-80 bg-[#f2ede4] rounded-sm animate-pulse" />
                 ))}
               </div>
             ) : filteredAndSortedProducts.length > 0 ? (
               <div
                 className={
                   viewMode === 'grid'
-                    ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4'
-                    : 'space-y-3'
+                    ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'
+                    : 'space-y-4'
                 }
               >
                 {filteredAndSortedProducts.map((product) => (
@@ -320,17 +324,15 @@ const ProductList = () => {
                 ))}
               </div>
             ) : (
-              <div className="bg-white border border-[#e3e6e6] rounded-md p-12 text-center">
-                <h2 className="text-lg font-bold text-[#0f1111] mb-1">No matching products found</h2>
-                <p className="text-sm text-[#565959] mb-4">
-                  Try removing some filters or searching for a different keyword.
+              <div className="paper-card p-12 text-center">
+                <h2 className="font-display text-xl font-medium text-[#181816] mb-2">
+                  No matching items found
+                </h2>
+                <p className="text-sm text-[#635f57] mb-5">
+                  Try widening your price range or clearing your selected filters.
                 </p>
-                <button
-                  type="button"
-                  onClick={clearAllFilters}
-                  className="btn-cart px-6 py-2 text-sm"
-                >
-                  Reset Filters
+                <button type="button" onClick={clearAllFilters} className="btn-primary px-6 py-2.5 text-xs uppercase tracking-wider">
+                  Clear Filters
                 </button>
               </div>
             )}

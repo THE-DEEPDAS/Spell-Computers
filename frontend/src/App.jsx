@@ -23,7 +23,7 @@ function App() {
     <AuthProvider>
       <CartProvider>
         <Router>
-          <div className="min-h-screen flex flex-col bg-[#eaeded] text-[#0f1111]">
+          <div className="min-h-screen flex flex-col bg-[#faf8f4] text-[#181816]">
             <Header />
             <main className="flex-1">
               <Routes>

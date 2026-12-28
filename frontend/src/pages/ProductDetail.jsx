@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { Check, Lock, MapPin, RotateCcw, Share2, ShieldCheck, Star, Truck } from 'lucide-react';
+import { Check, RotateCcw, Share2, ShieldCheck, Star, Truck } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { productAPI } from '../services/api';
 
@@ -14,6 +14,7 @@ const ProductDetail = () => {
   const [selectedImage, setSelectedImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [copied, setCopied] = useState(false);
+  const [added, setAdded] = useState(false);
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -36,20 +37,20 @@ const ProductDetail = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center text-sm text-[#565959]">
-        Loading product details...
+      <div className="min-h-[60vh] bg-[#faf8f4] flex items-center justify-center text-sm text-[#635f57]">
+        Loading product...
       </div>
     );
   }
 
   if (!product) {
     return (
-      <div className="min-h-[60vh] bg-white flex items-center justify-center px-4">
+      <div className="min-h-[60vh] bg-[#faf8f4] flex items-center justify-center px-4">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-[#0f1111] mb-2">Product Not Found</h2>
-          <p className="text-sm text-[#565959] mb-4">This item may have been removed or unlisted.</p>
-          <Link to="/products" className="btn-cart px-6 py-2 text-sm inline-block">
-            Browse All Products
+          <h2 className="font-display text-2xl font-medium text-[#181816] mb-2">Product Not Found</h2>
+          <p className="text-sm text-[#635f57] mb-5">This item may have been removed or unlisted.</p>
+          <Link to="/products" className="btn-primary px-6 py-2.5 text-xs uppercase tracking-wider inline-block">
+            Explore Catalog
           </Link>
         </div>
       </div>
@@ -69,13 +70,13 @@ const ProductDetail = () => {
   const savings = Math.max(0, mrp - price);
 
   const handleAddToCart = () => {
-    for (let i = 0; i < quantity; i++) {
-      addToCart(product);
-    }
+    for (let i = 0; i < quantity; i++) addToCart(product);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1400);
   };
 
   const handleBuyNow = () => {
-    handleAddToCart();
+    for (let i = 0; i < quantity; i++) addToCart(product);
     navigate('/checkout');
   };
 
@@ -88,42 +89,24 @@ const ProductDetail = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white pb-16">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 pt-4">
+    <div className="min-h-screen bg-[#faf8f4] pb-20">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         {/* Breadcrumb */}
-        <nav className="text-xs text-[#565959] mb-5 flex flex-wrap items-center gap-1.5">
-          <Link to="/" className="hover:underline hover:text-[#c7511f]">Home</Link>
-          <span>›</span>
-          <Link to={`/${product.category}`} className="capitalize hover:underline hover:text-[#c7511f]">
+        <nav className="text-xs text-[#635f57] mb-8 flex flex-wrap items-center gap-2">
+          <Link to="/" className="hover:text-[#1b3b4b]">Home</Link>
+          <span>/</span>
+          <Link to={`/${product.category}`} className="capitalize hover:text-[#1b3b4b]">
             {product.category}
           </Link>
-          <span>›</span>
-          <span className="text-[#0f1111] font-medium truncate max-w-md">{product.name}</span>
+          <span>/</span>
+          <span className="text-[#181816] font-medium truncate max-w-md">{product.name}</span>
         </nav>
 
-        {/* 3-Column Amazon-Style Product Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Column 1: Gallery */}
-          <div className="lg:col-span-5 flex flex-col-reverse sm:flex-row gap-3 lg:sticky lg:top-[120px]">
-            {galleryImages.length > 1 && (
-              <div className="flex sm:flex-col gap-2 overflow-x-auto sm:overflow-visible">
-                {galleryImages.map((img, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => setSelectedImage(idx)}
-                    onMouseEnter={() => setSelectedImage(idx)}
-                    className={`w-14 h-14 rounded-md overflow-hidden border-2 flex-shrink-0 bg-[#f7f8f8] ${
-                      selectedImage === idx ? 'border-[#007185] shadow' : 'border-gray-200 hover:border-gray-400'
-                    }`}
-                  >
-                    <img src={img} alt={`${product.name} ${idx + 1}`} className="w-full h-full object-cover" />
-                  </button>
-                ))}
-              </div>
-            )}
-
-            <div className="flex-1 aspect-square bg-[#f7f8f8] border border-gray-200 rounded-lg overflow-hidden relative">
+        {/* Clean 2-Column Editorial Product View */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left: Gallery */}
+          <div className="lg:col-span-6 space-y-4 lg:sticky lg:top-24">
+            <div className="aspect-[4/3] bg-[#f2ede4] border border-[#e8e3d9] rounded-sm overflow-hidden relative">
               <img
                 src={galleryImages[selectedImage] || galleryImages[0]}
                 alt={product.name}
@@ -132,184 +115,176 @@ const ProductDetail = () => {
               <button
                 type="button"
                 onClick={handleShare}
-                title="Copy product link"
-                className="absolute top-3 right-3 bg-white/90 hover:bg-white border border-gray-200 rounded-full p-2 text-gray-700 shadow-sm"
+                title="Copy link"
+                className="absolute top-3.5 right-3.5 bg-[#faf8f4]/90 hover:bg-white border border-[#e8e3d9] rounded-full p-2 text-[#181816] transition-colors"
               >
-                {copied ? <Check className="h-4 w-4 text-[#007600]" /> : <Share2 className="h-4 w-4" />}
+                {copied ? <Check className="h-4 w-4 text-[#2f6f4e]" /> : <Share2 className="h-4 w-4" />}
               </button>
             </div>
+
+            {galleryImages.length > 1 && (
+              <div className="flex gap-3 overflow-x-auto pb-1">
+                {galleryImages.map((img, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setSelectedImage(idx)}
+                    className={`w-20 h-16 rounded-sm overflow-hidden border-2 flex-shrink-0 bg-[#f2ede4] transition-colors ${
+                      selectedImage === idx ? 'border-[#1b3b4b]' : 'border-transparent opacity-70 hover:opacity-100'
+                    }`}
+                  >
+                    <img src={img} alt={`${product.name} ${idx + 1}`} className="w-full h-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
-          {/* Column 2: Product Information */}
-          <div className="lg:col-span-4 space-y-4">
-            <div className="border-b border-gray-200 pb-3">
-              <Link
-                to={`/${product.category}`}
-                className="retail-link text-xs font-medium"
-              >
-                Visit the {product.brand} Store
-              </Link>
-              <h1 className="text-2xl font-medium text-[#0f1111] leading-snug mt-1">
+          {/* Right: Story, Price & Purchase */}
+          <div className="lg:col-span-6 space-y-6">
+            <div>
+              <div className="text-[11px] uppercase tracking-[0.22em] text-[#b85d3b] font-semibold">
+                {product.brand} · {product.category}
+              </div>
+              <h1 className="font-display text-3xl sm:text-4xl font-medium text-[#181816] leading-tight mt-2">
                 {product.name}
               </h1>
 
-              {/* Rating */}
-              <div className="flex items-center gap-2 mt-2">
-                <span className="text-sm font-medium text-[#0f1111]">{Number(product.rating || 0).toFixed(1)}</span>
-                <div className="flex items-center">
+              <div className="flex items-center gap-2 mt-3">
+                <div className="flex items-center gap-0.5">
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
                       className={`h-4 w-4 ${
-                        i < Math.round(product.rating || 0) ? 'text-[#ffa41c] fill-[#ffa41c]' : 'text-gray-300'
+                        i < Math.round(product.rating || 0) ? 'text-[#b85d3b] fill-[#b85d3b]' : 'text-[#d6cfc2]'
                       }`}
                     />
                   ))}
                 </div>
-                <span className="text-xs text-[#007185]">{product.reviews || 0} ratings</span>
+                <span className="text-xs font-semibold text-[#181816]">{Number(product.rating || 0).toFixed(1)}</span>
+                <span className="text-xs text-[#635f57]">({product.reviews || 0} reviews)</span>
               </div>
             </div>
 
-            {/* Price Block */}
-            <div className="border-b border-gray-200 pb-4 space-y-1">
-              <div className="flex items-baseline gap-2.5 flex-wrap">
-                {discountPercent > 0 && (
-                  <span className="text-2xl font-light text-[#cc0c39]">-{discountPercent}%</span>
-                )}
-                <span className="text-3xl font-medium text-[#0f1111] tabular-nums">
-                  <span className="text-sm align-top mr-0.5">₹</span>
-                  {price.toLocaleString('en-IN')}
+            {/* Price */}
+            <div className="py-5 border-y border-[#e8e3d9]">
+              <div className="flex items-baseline gap-3 flex-wrap">
+                <span className="text-3xl font-semibold text-[#181816] tabular-nums">
+                  ₹{price.toLocaleString('en-IN')}
                 </span>
+                {mrp > price && (
+                  <>
+                    <span className="text-sm text-[#8c867c] line-through tabular-nums">
+                      ₹{mrp.toLocaleString('en-IN')}
+                    </span>
+                    <span className="text-xs font-semibold text-[#b85d3b]">
+                      Save ₹{savings.toLocaleString('en-IN')} ({discountPercent}% off)
+                    </span>
+                  </>
+                )}
               </div>
-              {mrp > price && (
-                <div className="text-xs text-[#565959]">
-                  M.R.P.: <span className="line-through">₹{mrp.toLocaleString('en-IN')}</span>{' '}
-                  <span className="text-[#007600] font-medium ml-1">
-                    (You save ₹{savings.toLocaleString('en-IN')})
-                  </span>
-                </div>
-              )}
-              <div className="text-xs text-[#0f1111]">Inclusive of all taxes</div>
-            </div>
-
-            {/* Service Badges */}
-            <div className="grid grid-cols-3 gap-2 border-b border-gray-200 pb-4 text-center">
-              <div className="p-2 rounded bg-[#f7f8f8]">
-                <Truck className="h-5 w-5 mx-auto text-[#007185] mb-1" />
-                <div className="text-[11px] text-[#007185] leading-tight">
-                  {price >= 25000 ? 'Free Delivery' : 'Fast Delivery'}
-                </div>
-              </div>
-              <div className="p-2 rounded bg-[#f7f8f8]">
-                <RotateCcw className="h-5 w-5 mx-auto text-[#007185] mb-1" />
-                <div className="text-[11px] text-[#007185] leading-tight">7-Day Replacement</div>
-              </div>
-              <div className="p-2 rounded bg-[#f7f8f8]">
-                <ShieldCheck className="h-5 w-5 mx-auto text-[#007185] mb-1" />
-                <div className="text-[11px] text-[#007185] leading-tight truncate" title={product.warranty || '1 Year Warranty'}>
-                  {product.warranty || '1 Year Warranty'}
-                </div>
+              <div className="flex items-center gap-4 mt-2 text-xs">
+                <span className={product.inStock ? 'text-[#2f6f4e] font-semibold' : 'text-[#b85d3b] font-semibold'}>
+                  {product.inStock ? 'In stock — Ready for pickup or delivery' : 'Currently out of stock'}
+                </span>
+                <span className="text-[#635f57]">Inclusive of all taxes</span>
               </div>
             </div>
 
             {/* Description */}
             {product.description && (
-              <div>
-                <h2 className="text-sm font-bold text-[#0f1111] mb-1.5">Overview</h2>
-                <p className="text-sm text-[#333] leading-relaxed">{product.description}</p>
-              </div>
+              <p className="text-sm text-[#3b3934] leading-relaxed">{product.description}</p>
             )}
 
-            {/* Key Features */}
-            {features.length > 0 && (
-              <div>
-                <h2 className="text-sm font-bold text-[#0f1111] mb-2">About this item</h2>
-                <ul className="list-disc pl-5 space-y-1.5 text-sm text-[#0f1111]">
-                  {features.map((feature, idx) => (
-                    <li key={idx}>{feature}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
+            {/* Quantity & Actions */}
+            <div className="space-y-3 pt-1">
+              <div className="flex items-center gap-3">
+                {product.inStock && (
+                  <div className="flex items-center border border-[#d6cfc2] rounded-sm bg-white">
+                    <button
+                      type="button"
+                      onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                      className="px-3.5 py-2.5 text-sm text-[#181816] hover:bg-[#f2ede4]"
+                    >
+                      −
+                    </button>
+                    <span className="px-4 text-sm font-semibold text-[#181816] tabular-nums">{quantity}</span>
+                    <button
+                      type="button"
+                      onClick={() => setQuantity(quantity + 1)}
+                      className="px-3.5 py-2.5 text-sm text-[#181816] hover:bg-[#f2ede4]"
+                    >
+                      +
+                    </button>
+                  </div>
+                )}
 
-          {/* Column 3: Sticky Buy Box */}
-          <div className="lg:col-span-3 lg:sticky lg:top-[120px]">
-            <div className="border border-[#d5d9d9] rounded-lg p-5 space-y-3.5 shadow-sm bg-white">
-              <div className="text-2xl font-medium text-[#0f1111] tabular-nums">
-                <span className="text-xs align-top mr-0.5">₹</span>
-                {price.toLocaleString('en-IN')}
-              </div>
-
-              <div className="text-xs text-[#333] space-y-1">
-                <p>
-                  <span className="text-[#007185] font-medium">
-                    {price >= 25000 ? 'FREE delivery' : 'Delivery ₹500'}
-                  </span>{' '}
-                  or <span className="font-semibold">same-day pickup</span> at Bilimora store.
-                </p>
-                <div className="flex items-center gap-1 text-[#007185] pt-0.5">
-                  <MapPin className="h-3.5 w-3.5 flex-shrink-0" />
-                  <span>Delivering to Bilimora 396321</span>
-                </div>
-              </div>
-
-              <div className={`text-lg font-medium ${product.inStock ? 'text-[#007600]' : 'text-[#cc0c39]'}`}>
-                {product.inStock ? 'In stock' : 'Currently unavailable'}
-              </div>
-
-              {product.inStock && (
-                <div className="flex items-center gap-2 text-xs">
-                  <label htmlFor="qty-select" className="text-[#0f1111] font-medium">Quantity:</label>
-                  <select
-                    id="qty-select"
-                    value={quantity}
-                    onChange={(e) => setQuantity(parseInt(e.target.value, 10))}
-                    className="rounded-md border border-[#d5d9d9] bg-[#f0f2f2] px-2.5 py-1 text-xs font-medium text-[#0f1111] outline-none shadow-sm"
-                  >
-                    {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
-                      <option key={n} value={n}>{n}</option>
-                    ))}
-                  </select>
-                </div>
-              )}
-
-              <div className="space-y-2.5 pt-1">
                 <button
                   type="button"
                   onClick={handleAddToCart}
                   disabled={!product.inStock}
-                  className="btn-cart w-full py-2.5 text-sm font-medium"
+                  className="btn-primary flex-1 py-3 text-sm tracking-wide inline-flex items-center justify-center gap-2"
                 >
-                  Add to Cart
-                </button>
-                <button
-                  type="button"
-                  onClick={handleBuyNow}
-                  disabled={!product.inStock}
-                  className="btn-buy w-full py-2.5 text-sm font-medium"
-                >
-                  Buy Now
+                  {added ? (
+                    <>
+                      <Check className="h-4 w-4" /> Added to Bag
+                    </>
+                  ) : product.inStock ? (
+                    'Add to Bag'
+                  ) : (
+                    'Out of Stock'
+                  )}
                 </button>
               </div>
 
-              <div className="flex items-center gap-1.5 text-xs text-[#007185] pt-1">
-                <Lock className="h-3.5 w-3.5" />
-                <span>Secure transaction</span>
-              </div>
+              <button
+                type="button"
+                onClick={handleBuyNow}
+                disabled={!product.inStock}
+                className="btn-outline w-full py-3 text-sm tracking-wide"
+              >
+                Buy Now
+              </button>
+            </div>
 
-              <div className="border-t border-gray-200 pt-3 text-xs space-y-1.5">
-                <div className="flex justify-between gap-2">
-                  <span className="text-[#565959]">Sold by</span>
-                  <span className="text-[#007185] font-medium text-right">Spell Computers Bilimora</span>
+            {/* Features */}
+            {features.length > 0 && (
+              <div className="pt-2">
+                <h2 className="text-[11px] uppercase tracking-[0.18em] text-[#b85d3b] font-semibold mb-3">
+                  Highlights
+                </h2>
+                <ul className="grid sm:grid-cols-2 gap-2.5 text-sm text-[#3b3934]">
+                  {features.map((feature, idx) => (
+                    <li key={idx} className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#b85d3b] flex-shrink-0" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Quiet Trust Notes */}
+            <div className="grid sm:grid-cols-3 gap-4 pt-6 border-t border-[#e8e3d9] text-xs">
+              <div className="flex items-start gap-2.5">
+                <Truck className="h-4 w-4 text-[#1b3b4b] flex-shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-semibold text-[#181816]">Free Delivery</div>
+                  <div className="text-[#635f57]">Orders above ₹25,000</div>
                 </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-[#565959]">Warranty</span>
-                  <span className="text-[#0f1111] text-right">{product.warranty || '1 Year'}</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <ShieldCheck className="h-4 w-4 text-[#1b3b4b] flex-shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-semibold text-[#181816]">Warranty</div>
+                  <div className="text-[#635f57]">{product.warranty || '1 Year Official'}</div>
                 </div>
-                <div className="flex justify-between gap-2">
-                  <span className="text-[#565959]">Support</span>
-                  <span className="text-[#0f1111] text-right">Same-day local</span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <RotateCcw className="h-4 w-4 text-[#1b3b4b] flex-shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-semibold text-[#181816]">7-Day Returns</div>
+                  <div className="text-[#635f57]">Bilimora store support</div>
                 </div>
               </div>
             </div>
@@ -318,17 +293,22 @@ const ProductDetail = () => {
 
         {/* Specifications Table */}
         {specEntries.length > 0 && (
-          <section className="mt-14 border-t border-gray-200 pt-8">
-            <h2 className="text-xl font-bold text-[#0f1111] mb-4">Technical Specifications</h2>
-            <div className="max-w-3xl border border-gray-200 rounded-md overflow-hidden">
+          <section className="mt-20 pt-10 border-t border-[#e8e3d9]">
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#b85d3b] font-semibold mb-2">
+              Details
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#181816] mb-6">
+              Technical Specifications
+            </h2>
+            <div className="max-w-3xl paper-card overflow-hidden">
               <table className="w-full text-sm">
                 <tbody>
                   {specEntries.map(([key, value], idx) => (
-                    <tr key={key} className={idx % 2 === 0 ? 'bg-[#f7f8f8]' : 'bg-white'}>
-                      <th className="w-2/5 text-left px-4 py-3 font-semibold text-[#333] capitalize border-b border-gray-200">
+                    <tr key={key} className={idx % 2 === 0 ? 'bg-[#f2ede4]/60' : 'bg-white'}>
+                      <th className="w-2/5 text-left px-5 py-3.5 font-semibold text-[#3b3934] capitalize border-b border-[#e8e3d9]">
                         {key.replace(/([A-Z])/g, ' $1')}
                       </th>
-                      <td className="px-4 py-3 text-[#0f1111] border-b border-gray-200">
+                      <td className="px-5 py-3.5 text-[#181816] border-b border-[#e8e3d9]">
                         {String(value)}
                       </td>
                     </tr>

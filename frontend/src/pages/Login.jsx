@@ -19,14 +19,10 @@ const Login = () => {
     e.preventDefault();
     setError('');
     setSubmitting(true);
-
     try {
       const user = await login({ email: email.trim(), password });
-      if (user?.role === 'admin') {
-        navigate('/admin', { replace: true });
-      } else {
-        navigate(redirectTo, { replace: true });
-      }
+      if (user?.role === 'admin') navigate('/admin', { replace: true });
+      else navigate(redirectTo, { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || 'Unable to sign in. Please check your credentials.');
     } finally {
@@ -35,81 +31,61 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-[75vh] bg-white flex flex-col items-center px-4 py-12">
-      <div className="w-full max-w-[360px]">
-        <div className="border border-[#d5d9d9] rounded-lg p-6">
-          <h1 className="text-2xl font-medium text-[#0f1111] mb-4">Sign in</h1>
+    <div className="min-h-[75vh] bg-[#faf8f4] flex items-center justify-center px-4 py-14">
+      <div className="w-full max-w-[400px] paper-card p-8">
+        <p className="text-[11px] uppercase tracking-[0.22em] text-[#b85d3b] font-semibold mb-1">
+          Account
+        </p>
+        <h1 className="font-display text-3xl font-medium text-[#181816] mb-6">Sign in</h1>
 
-          {error && (
-            <div className="mb-4 rounded-md border border-red-300 bg-red-50 px-3 py-2.5 text-xs text-[#cc0c39]">
-              {error}
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-xs font-bold text-[#0f1111] mb-1">Email address</label>
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="w-full rounded border border-[#a6a6a6] bg-white px-3 py-2 text-sm text-[#0f1111] focus:border-[#007185] focus:ring-1 focus:ring-[#007185] outline-none"
-              />
-            </div>
-
-            <div>
-              <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-bold text-[#0f1111]">Password</label>
-                <Link to="/forgot-password" className="retail-link text-xs">
-                  Forgot password?
-                </Link>
-              </div>
-              <div className="relative">
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  className="w-full rounded border border-[#a6a6a6] bg-white pl-3 pr-9 py-2 text-sm text-[#0f1111] focus:border-[#007185] focus:ring-1 focus:ring-[#007185] outline-none"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-2.5 top-2.5 text-gray-500 hover:text-gray-800"
-                >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={submitting}
-              className="btn-cart w-full py-2 text-sm font-medium"
-            >
-              {submitting ? 'Signing in...' : 'Sign in'}
-            </button>
-          </form>
-
-          <p className="text-[11px] text-[#565959] mt-4 leading-relaxed">
-            By continuing, you agree to Spell Computers Bilimora's store terms and privacy practices.
-          </p>
-        </div>
-
-        <div className="relative my-5 text-center">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-gray-200" />
+        {error && (
+          <div className="mb-5 rounded-sm border border-[#b85d3b]/40 bg-[#b85d3b]/10 px-3.5 py-2.5 text-xs text-[#7f361b]">
+            {error}
           </div>
-          <span className="relative bg-white px-2 text-xs text-[#565959]">New to Spell Computers?</span>
-        </div>
+        )}
 
-        <Link
-          to="/register"
-          className="block w-full text-center rounded-lg border border-[#d5d9d9] bg-white hover:bg-[#f7f8f8] py-2 text-xs font-medium text-[#0f1111] shadow-sm"
-        >
-          Create your Spell Computers account
-        </Link>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <label className="block space-y-1">
+            <span className="text-xs font-medium text-[#3b3934]">Email address</span>
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required className="field-input" />
+          </label>
+
+          <label className="block space-y-1">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium text-[#3b3934]">Password</span>
+              <Link to="/forgot-password" className="text-xs editorial-link">Forgot password?</Link>
+            </div>
+            <div className="relative">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                className="field-input pr-10"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-3 text-[#635f57] hover:text-[#181816]"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
+            </div>
+          </label>
+
+          <button type="submit" disabled={submitting} className="btn-primary w-full py-3 text-xs uppercase tracking-wider mt-2">
+            {submitting ? 'Signing in...' : 'Sign In'}
+          </button>
+        </form>
+
+        <div className="craft-divider my-6" />
+
+        <p className="text-center text-xs text-[#635f57]">
+          New to Spell Computers?{' '}
+          <Link to="/register" className="text-[#1b3b4b] font-semibold hover:text-[#b85d3b]">
+            Create an account
+          </Link>
+        </p>
       </div>
     </div>
   );

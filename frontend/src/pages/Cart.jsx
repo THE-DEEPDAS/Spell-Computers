@@ -8,15 +8,15 @@ const Cart = () => {
 
   if (items.length === 0) {
     return (
-      <div className="min-h-[65vh] bg-[#eaeded] py-14 px-4">
-        <div className="max-w-3xl mx-auto bg-white border border-[#e3e6e6] rounded-md p-10 text-center">
-          <ShoppingBag className="h-16 w-16 text-gray-400 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-[#0f1111] mb-2">Your Spell Computers Cart is empty</h1>
-          <p className="text-sm text-[#565959] mb-6">
-            Explore laptops, desktops, printers, accessories &amp; repair services.
+      <div className="min-h-[65vh] bg-[#faf8f4] py-20 px-4">
+        <div className="max-w-xl mx-auto text-center">
+          <ShoppingBag className="h-12 w-12 text-[#8c867c] mx-auto mb-4 stroke-[1.3]" />
+          <h1 className="font-display text-3xl font-medium text-[#181816] mb-2">Your bag is empty</h1>
+          <p className="text-sm text-[#635f57] mb-6">
+            Explore our collection of laptops, desktops, printers, and services.
           </p>
-          <Link to="/products" className="btn-cart px-8 py-2.5 text-sm inline-block">
-            Shop Today's Electronics
+          <Link to="/products" className="btn-primary px-8 py-3 text-xs uppercase tracking-wider inline-block">
+            Explore Catalog
           </Link>
         </div>
       </div>
@@ -29,80 +29,77 @@ const Cart = () => {
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-[#eaeded] py-6 px-3 sm:px-5">
-      <div className="max-w-[1440px] mx-auto grid lg:grid-cols-12 gap-5 items-start">
-        {/* Left: Shopping Cart Items */}
-        <div className="lg:col-span-9 bg-white border border-[#e3e6e6] rounded-md p-5 sm:p-6">
-          <div className="flex items-baseline justify-between border-b border-gray-200 pb-3 mb-4">
-            <h1 className="text-2xl font-medium text-[#0f1111]">Shopping Cart</h1>
-            <button
-              type="button"
-              onClick={clearCart}
-              className="retail-link text-xs font-medium"
-            >
-              Clear all items
-            </button>
+    <div className="min-h-screen bg-[#faf8f4] py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1280px] mx-auto">
+        <div className="flex items-end justify-between border-b border-[#e8e3d9] pb-5 mb-8">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#b85d3b] font-semibold mb-1">
+              Shopping Bag
+            </p>
+            <h1 className="font-display text-3xl sm:text-4xl font-medium text-[#181816]">
+              Your Selection
+            </h1>
           </div>
+          <button type="button" onClick={clearCart} className="text-xs text-[#635f57] hover:text-[#b85d3b] transition-colors">
+            Clear bag
+          </button>
+        </div>
 
-          <div className="hidden sm:block text-right text-xs text-[#565959] mb-2">Price</div>
-
-          <div className="divide-y divide-gray-200">
+        <div className="grid lg:grid-cols-12 gap-10 items-start">
+          {/* Items */}
+          <div className="lg:col-span-8 divide-y divide-[#e8e3d9]">
             {items.map((item) => (
-              <div key={item.id} className="py-5 flex flex-col sm:flex-row gap-4">
+              <div key={item.id} className="py-6 flex flex-col sm:flex-row gap-5">
                 <Link
                   to={item.category === 'services' ? '/services' : `/product/${item.id}`}
-                  className="w-28 h-28 bg-[#f7f8f8] rounded border border-gray-200 overflow-hidden flex-shrink-0"
+                  className="w-28 h-24 bg-[#f2ede4] rounded-sm border border-[#e8e3d9] overflow-hidden flex-shrink-0"
                 >
                   <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
                 </Link>
 
-                <div className="flex-1 min-w-0">
+                <div className="flex-1 min-w-0 flex flex-col justify-between">
                   <div className="flex flex-col sm:flex-row sm:justify-between gap-2">
-                    <Link
-                      to={item.category === 'services' ? '/services' : `/product/${item.id}`}
-                      className="text-base font-medium text-[#0f1111] hover:text-[#c7511f] line-clamp-2"
-                    >
-                      {item.name}
-                    </Link>
-                    <div className="text-lg font-bold text-[#0f1111] whitespace-nowrap tabular-nums">
+                    <div>
+                      <div className="text-[10px] uppercase tracking-[0.18em] text-[#635f57] font-semibold">
+                        {item.brand}
+                      </div>
+                      <Link
+                        to={item.category === 'services' ? '/services' : `/product/${item.id}`}
+                        className="font-display text-lg font-medium text-[#181816] hover:text-[#1b3b4b] block"
+                      >
+                        {item.name}
+                      </Link>
+                    </div>
+                    <div className="text-base font-semibold text-[#181816] whitespace-nowrap tabular-nums">
                       ₹{(item.price * item.quantity).toLocaleString('en-IN')}
                     </div>
                   </div>
 
-                  <div className="text-xs text-[#565959] mt-0.5">{item.brand}</div>
-                  <div className="text-xs text-[#007600] font-medium mt-1">In stock</div>
-                  {item.price >= 25000 && (
-                    <div className="text-[11px] text-[#565959] mt-0.5">Eligible for FREE delivery</div>
-                  )}
-
-                  <div className="flex flex-wrap items-center gap-4 mt-3">
-                    <div className="inline-flex items-center border border-[#d5d9d9] rounded-full bg-[#f0f2f2] overflow-hidden">
+                  <div className="flex flex-wrap items-center gap-5 mt-4">
+                    <div className="inline-flex items-center border border-[#d6cfc2] rounded-sm bg-white">
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                        className="px-2.5 py-1 hover:bg-[#e3e6e6] text-[#0f1111]"
+                        className="px-2.5 py-1.5 hover:bg-[#f2ede4] text-[#181816]"
                       >
                         <Minus className="h-3.5 w-3.5" />
                       </button>
-                      <span className="px-3 text-xs font-bold text-[#0f1111]">{item.quantity}</span>
+                      <span className="px-3 text-xs font-semibold text-[#181816] tabular-nums">{item.quantity}</span>
                       <button
                         type="button"
                         onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                        className="px-2.5 py-1 hover:bg-[#e3e6e6] text-[#0f1111]"
+                        className="px-2.5 py-1.5 hover:bg-[#f2ede4] text-[#181816]"
                       >
                         <Plus className="h-3.5 w-3.5" />
                       </button>
                     </div>
 
-                    <span className="text-gray-300">|</span>
-
                     <button
                       type="button"
                       onClick={() => removeFromCart(item.id)}
-                      className="inline-flex items-center gap-1 retail-link text-xs"
+                      className="inline-flex items-center gap-1 text-xs text-[#635f57] hover:text-[#b85d3b] transition-colors"
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
-                      Delete
+                      <Trash2 className="h-3.5 w-3.5" /> Remove
                     </button>
                   </div>
                 </div>
@@ -110,55 +107,46 @@ const Cart = () => {
             ))}
           </div>
 
-          <div className="text-right pt-4 border-t border-gray-200 text-lg text-[#0f1111]">
-            Subtotal ({itemCount} {itemCount === 1 ? 'item' : 'items'}):{' '}
-            <span className="font-bold tabular-nums">₹{subtotal.toLocaleString('en-IN')}</span>
-          </div>
-        </div>
+          {/* Summary */}
+          <div className="lg:col-span-4 lg:sticky lg:top-24">
+            <div className="paper-card p-6 space-y-5">
+              <h2 className="font-display text-xl font-medium text-[#181816]">Order Summary</h2>
 
-        {/* Right: Checkout Box */}
-        <div className="lg:col-span-3 lg:sticky lg:top-[120px] space-y-4">
-          <div className="bg-white border border-[#e3e6e6] rounded-md p-5 space-y-4">
-            {subtotal >= 25000 ? (
-              <div className="flex items-start gap-2 text-xs text-[#007600]">
-                <CheckCircle2 className="h-4 w-4 flex-shrink-0 mt-0.5" />
-                <span>Your order qualifies for <strong>FREE Delivery</strong>.</span>
+              {subtotal >= 25000 ? (
+                <div className="flex items-start gap-2 text-xs text-[#2f6f4e]">
+                  <CheckCircle2 className="h-4 w-4 flex-shrink-0 mt-0.5" />
+                  <span>Complimentary delivery unlocked.</span>
+                </div>
+              ) : (
+                <p className="text-xs text-[#635f57]">
+                  Add <strong className="text-[#181816]">₹{(25000 - subtotal).toLocaleString('en-IN')}</strong> more for complimentary delivery.
+                </p>
+              )}
+
+              <div className="space-y-2.5 text-sm border-t border-[#e8e3d9] pt-4">
+                <div className="flex justify-between text-[#635f57]">
+                  <span>Subtotal ({itemCount} {itemCount === 1 ? 'item' : 'items'})</span>
+                  <span className="text-[#181816] tabular-nums">₹{subtotal.toLocaleString('en-IN')}</span>
+                </div>
+                <div className="flex justify-between text-[#635f57]">
+                  <span>Delivery</span>
+                  <span className={shipping === 0 ? 'text-[#2f6f4e] font-medium' : 'text-[#181816]'}>
+                    {shipping === 0 ? 'Free' : `₹${shipping}`}
+                  </span>
+                </div>
+                <div className="flex justify-between text-base font-semibold text-[#181816] border-t border-[#e8e3d9] pt-3">
+                  <span>Total</span>
+                  <span className="tabular-nums">₹{total.toLocaleString('en-IN')}</span>
+                </div>
               </div>
-            ) : (
-              <div className="text-xs text-[#565959]">
-                Add <strong className="text-[#0f1111]">₹{(25000 - subtotal).toLocaleString('en-IN')}</strong> more for{' '}
-                <strong className="text-[#007600]">FREE Delivery</strong>.
-              </div>
-            )}
 
-            <div className="text-lg text-[#0f1111]">
-              Subtotal ({itemCount} {itemCount === 1 ? 'item' : 'items'}):{' '}
-              <span className="font-bold tabular-nums">₹{subtotal.toLocaleString('en-IN')}</span>
+              <Link to="/checkout" className="btn-primary w-full py-3 text-xs uppercase tracking-wider block text-center">
+                Proceed to Checkout
+              </Link>
+              <Link to="/products" className="block text-center text-xs text-[#635f57] hover:text-[#1b3b4b]">
+                Continue browsing
+              </Link>
             </div>
-
-            <div className="text-xs text-[#565959] flex justify-between border-t border-gray-200 pt-2">
-              <span>Shipping</span>
-              <span className={shipping === 0 ? 'text-[#007600] font-semibold' : ''}>
-                {shipping === 0 ? 'FREE' : `₹${shipping}`}
-              </span>
-            </div>
-            <div className="text-sm font-bold text-[#0f1111] flex justify-between">
-              <span>Order Total</span>
-              <span className="tabular-nums">₹{total.toLocaleString('en-IN')}</span>
-            </div>
-
-            <Link
-              to="/checkout"
-              className="btn-cart w-full py-2.5 text-sm font-medium block text-center"
-            >
-              Proceed to Buy
-            </Link>
-            <Link
-              to="/products"
-              className="block text-center retail-link text-xs font-medium"
-            >
-              Continue shopping
-            </Link>
           </div>
         </div>
       </div>

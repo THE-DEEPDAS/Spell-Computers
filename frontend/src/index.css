@@ -5,26 +5,57 @@
 @layer base {
   html,
   body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-    background-color: #eaeded;
-    color: #0f1111;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #faf8f4;
+    color: #181816;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-optical-sizing: auto;
   }
 }
 
 @layer components {
-  .btn-cart {
-    @apply bg-[#ffd814] hover:bg-[#f7ca00] active:bg-[#f0b800] border border-[#fcd200] text-[#0f1111] font-medium rounded-full transition-colors cursor-pointer disabled:bg-gray-200 disabled:border-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed;
+  /* Primary Brand Action — Deep Indigo */
+  .btn-primary {
+    @apply bg-[#1b3b4b] hover:bg-[#142d3a] text-[#faf8f4] font-medium rounded-sm transition-colors cursor-pointer disabled:bg-[#c8c2b7] disabled:text-[#635f57] disabled:cursor-not-allowed;
   }
 
-  .btn-buy {
-    @apply bg-[#ffa41c] hover:bg-[#fa8900] active:bg-[#e47911] border border-[#ff8f00] text-[#0f1111] font-medium rounded-full transition-colors cursor-pointer disabled:bg-gray-200 disabled:border-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed;
+  /* Secondary Outlined Action */
+  .btn-outline {
+    @apply bg-transparent border border-[#1b3b4b] text-[#1b3b4b] hover:bg-[#1b3b4b] hover:text-[#faf8f4] font-medium rounded-sm transition-colors cursor-pointer disabled:border-[#c8c2b7] disabled:text-[#8c867c] disabled:cursor-not-allowed;
   }
 
-  .retail-link {
-    @apply text-[#007185] hover:text-[#c7511f] hover:underline transition-colors;
+  /* Warm Terracotta Accent Action */
+  .btn-accent {
+    @apply bg-[#b85d3b] hover:bg-[#9e4c2e] text-white font-medium rounded-sm transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
-  .store-card {
-    @apply bg-white border border-[#e3e6e6] rounded-lg;
+  .editorial-link {
+    @apply text-[#1b3b4b] hover:text-[#b85d3b] transition-colors;
+  }
+
+  .paper-card {
+    @apply bg-white border border-[#e8e3d9] rounded-sm;
+  }
+
+  .field-input {
+    @apply w-full rounded-sm border border-[#d6cfc2] bg-white px-3.5 py-2.5 text-sm text-[#181816] placeholder-[#948e82] focus:border-[#1b3b4b] focus:outline-none transition-colors;
+  }
+
+  /* Subtle geometric hairline divider inspired by Gujarati block-print borders */
+  .craft-divider {
+    height: 1px;
+    background-image: repeating-linear-gradient(
+      90deg,
+      #d6cfc2 0px,
+      #d6cfc2 6px,
+      transparent 6px,
+      transparent 10px
+    );
   }
 }

@@ -61,9 +61,9 @@ connectDB()
     await productRoutes.seedProductsIfEmpty();
     await ensureSingleAdminFromEnv();
     app.listen(PORT, () => {
-      console.log(`🚀 Spell Computers Backend running on port ${PORT}`);
-      console.log(`📍 Environment: ${process.env.NODE_ENV || 'development'}`);
-      console.log(`🌐 Health check: http://localhost:${PORT}/api/health`);
+      console.log(`Spell Computers Backend running on port ${PORT}`);
+      console.log(`Environment: ${process.env.NODE_ENV}`);
+      console.log(`Health check: http://localhost:${PORT}/api/health`);
     });
   })
   .catch((error) => {

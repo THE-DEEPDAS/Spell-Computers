@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Mail } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { contactAPI } from '../services/api';
 
 const Newsletter = () => {
@@ -26,44 +26,41 @@ const Newsletter = () => {
   };
 
   return (
-    <section className="max-w-[1440px] mx-auto px-3 sm:px-5 my-5">
-      <div className="bg-white border border-[#e3e6e6] rounded-md p-6 sm:p-8 text-center">
-        <div className="mx-auto w-11 h-11 rounded-full bg-[#f0f2f2] text-[#007185] flex items-center justify-center mb-3">
-          <Mail className="h-5 w-5" />
-        </div>
-        <h2 className="text-lg sm:text-xl font-bold text-[#0f1111]">
-          Get deals &amp; stock alerts from Spell Computers
+    <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <div className="craft-divider mb-16" />
+      <div className="max-w-xl mx-auto text-center">
+        <p className="text-[11px] uppercase tracking-[0.22em] text-[#b85d3b] font-semibold mb-2">
+          Stay Informed
+        </p>
+        <h2 className="font-display text-2xl sm:text-3xl font-medium text-[#181816]">
+          Notes from Spell Computers
         </h2>
-        <p className="text-xs sm:text-sm text-[#565959] mt-1 max-w-lg mx-auto">
-          Subscribe to receive exclusive laptop discounts, printer offers, and service reminders in Bilimora.
+        <p className="text-sm text-[#635f57] mt-2">
+          Occasional updates on new arrivals, seasonal offers, and store announcements in Bilimora.
         </p>
 
         {subscribed ? (
-          <div className="mt-4 inline-flex items-center gap-2 rounded-md bg-green-50 border border-green-200 px-4 py-2 text-sm text-[#007600] font-medium">
+          <div className="mt-6 inline-flex items-center gap-2 text-sm text-[#2f6f4e] font-medium">
             <CheckCircle2 className="h-4 w-4" />
-            You're subscribed! Thanks for joining.
+            Thank you for subscribing.
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-5 max-w-md mx-auto flex flex-col sm:flex-row gap-2">
+          <form onSubmit={handleSubmit} className="mt-6 flex flex-col sm:flex-row gap-3">
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email address"
+              placeholder="Your email address"
               required
-              className="flex-1 rounded-md border border-[#888c8c] bg-white px-3.5 py-2 text-sm text-[#0f1111] focus:border-[#007185] focus:ring-1 focus:ring-[#007185] outline-none"
+              className="field-input flex-1"
             />
-            <button
-              type="submit"
-              disabled={submitting}
-              className="btn-cart px-6 py-2 text-sm whitespace-nowrap"
-            >
-              {submitting ? 'Subscribing...' : 'Subscribe'}
+            <button type="submit" disabled={submitting} className="btn-primary px-6 py-2.5 text-xs uppercase tracking-wider whitespace-nowrap">
+              {submitting ? 'Joining...' : 'Subscribe'}
             </button>
           </form>
         )}
 
-        {error && <p className="mt-2 text-xs text-[#cc0c39]">{error}</p>}
+        {error && <p className="mt-2 text-xs text-[#b85d3b]">{error}</p>}
       </div>
     </section>
   );

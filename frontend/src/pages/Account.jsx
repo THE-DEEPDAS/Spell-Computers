@@ -23,13 +23,7 @@ const Account = () => {
   }, [loading, isAuthenticated, navigate]);
 
   useEffect(() => {
-    if (user) {
-      setProfile({
-        name: user.name || '',
-        phone: user.phone || '',
-        address: user.address || '',
-      });
-    }
+    if (user) setProfile({ name: user.name || '', phone: user.phone || '', address: user.address || '' });
   }, [user]);
 
   useEffect(() => {
@@ -61,20 +55,11 @@ const Account = () => {
   const handleChangePassword = async (e) => {
     e.preventDefault();
     setNotice({ type: '', text: '' });
-    if (passwords.newPassword.length < 8) {
-      setNotice({ type: 'error', text: 'New password must be at least 8 characters.' });
-      return;
-    }
-    if (passwords.newPassword !== passwords.confirmPassword) {
-      setNotice({ type: 'error', text: 'New passwords do not match.' });
-      return;
-    }
+    if (passwords.newPassword.length < 8) return setNotice({ type: 'error', text: 'New password must be at least 8 characters.' });
+    if (passwords.newPassword !== passwords.confirmPassword) return setNotice({ type: 'error', text: 'New passwords do not match.' });
     setSaving(true);
     try {
-      await userAPI.changePassword({
-        currentPassword: passwords.currentPassword,
-        newPassword: passwords.newPassword,
-      });
+      await userAPI.changePassword({ currentPassword: passwords.currentPassword, newPassword: passwords.newPassword });
       setPasswords({ currentPassword: '', newPassword: '', confirmPassword: '' });
       setNotice({ type: 'success', text: 'Password updated successfully.' });
     } catch (err) {
@@ -85,124 +70,94 @@ const Account = () => {
   };
 
   if (loading || !user) {
-    return <div className="min-h-[60vh] bg-[#eaeded] text-[#565959] flex items-center justify-center text-sm">Loading account...</div>;
+    return <div className="min-h-[60vh] bg-[#faf8f4] text-[#635f57] flex items-center justify-center text-sm">Loading account...</div>;
   }
 
-  const inputClass =
-    'w-full rounded border border-[#a6a6a6] bg-white px-3 py-2 text-sm text-[#0f1111] focus:border-[#007185] focus:ring-1 focus:ring-[#007185] outline-none';
-
   return (
-    <div className="min-h-screen bg-[#eaeded] py-8 px-4">
-      <div className="max-w-5xl mx-auto">
-        <div className="bg-white border border-[#e3e6e6] rounded-md p-6 mb-5 flex flex-wrap items-center justify-between gap-4">
+    <div className="min-h-screen bg-[#faf8f4] py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e8e3d9] pb-5 mb-6">
           <div>
-            <h1 className="text-2xl font-bold text-[#0f1111]">Your Account</h1>
-            <p className="text-xs text-[#565959] mt-0.5">{user.name} • {user.email}</p>
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#b85d3b] font-semibold mb-1">Account</p>
+            <h1 className="font-display text-3xl font-medium text-[#181816]">{user.name}</h1>
+            <p className="text-xs text-[#635f57] mt-0.5">{user.email}</p>
           </div>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-3">
             {isAdmin && (
-              <Link
-                to="/admin"
-                className="inline-flex items-center gap-1.5 rounded-md bg-[#232f3e] hover:bg-[#37475a] px-4 py-2 text-xs font-semibold text-white"
-              >
-                <Shield className="h-3.5 w-3.5 text-[#febd69]" />
-                Admin Panel
+              <Link to="/admin" className="btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs uppercase tracking-wider">
+                <Shield className="h-3.5 w-3.5" /> Admin
               </Link>
             )}
-            <button
-              type="button"
-              onClick={() => {
-                logout();
-                navigate('/');
-              }}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#d5d9d9] bg-white hover:bg-[#f7f8f8] px-4 py-2 text-xs font-medium text-[#0f1111]"
-            >
-              <LogOut className="h-3.5 w-3.5" />
-              Sign out
+            <button type="button" onClick={() => { logout(); navigate('/'); }} className="btn-outline inline-flex items-center gap-1.5 px-4 py-2 text-xs uppercase tracking-wider">
+              <LogOut className="h-3.5 w-3.5" /> Sign out
             </button>
           </div>
         </div>
 
-        <div className="flex gap-1 border-b border-gray-300 mb-5">
+        <div className="flex gap-6 border-b border-[#e8e3d9] mb-8">
           {[
-            { id: 'profile', label: 'Login & Profile', icon: User },
-            { id: 'orders', label: 'Your Orders', icon: Package },
-            { id: 'security', label: 'Password & Security', icon: Lock },
+            { id: 'profile', label: 'Profile', icon: User },
+            { id: 'orders', label: 'Orders', icon: Package },
+            { id: 'security', label: 'Password', icon: Lock },
           ].map(({ id, label, icon: Icon }) => (
             <button
               key={id}
               type="button"
-              onClick={() => {
-                setTab(id);
-                setNotice({ type: '', text: '' });
-              }}
-              className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 transition ${
-                tab === id
-                  ? 'border-[#e47911] text-[#0f1111] bg-white rounded-t'
-                  : 'border-transparent text-[#565959] hover:text-[#0f1111]'
+              onClick={() => { setTab(id); setNotice({ type: '', text: '' }); }}
+              className={`inline-flex items-center gap-2 pb-3 text-sm font-medium border-b-2 transition-colors ${
+                tab === id ? 'border-[#b85d3b] text-[#181816]' : 'border-transparent text-[#635f57] hover:text-[#181816]'
               }`}
             >
-              <Icon className="h-4 w-4" />
-              {label}
+              <Icon className="h-4 w-4" /> {label}
             </button>
           ))}
         </div>
 
         {notice.text && (
-          <div
-            className={`mb-5 rounded-md px-4 py-3 text-sm border ${
-              notice.type === 'success'
-                ? 'bg-green-50 border-green-300 text-[#007600]'
-                : 'bg-red-50 border-red-300 text-[#cc0c39]'
-            }`}
-          >
+          <div className={`mb-6 rounded-sm px-4 py-3 text-sm border ${notice.type === 'success' ? 'bg-[#2f6f4e]/10 border-[#2f6f4e]/30 text-[#2f6f4e]' : 'bg-[#b85d3b]/10 border-[#b85d3b]/40 text-[#7f361b]'}`}>
             {notice.text}
           </div>
         )}
 
         {tab === 'profile' && (
-          <form onSubmit={handleSaveProfile} className="bg-white border border-[#e3e6e6] rounded-md p-6 space-y-4 max-w-2xl">
-            <div>
-              <label className="block text-xs font-bold text-[#0f1111] mb-1">Full Name</label>
-              <input value={profile.name} onChange={(e) => setProfile({ ...profile, name: e.target.value })} required className={inputClass} />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-[#0f1111] mb-1">Phone Number</label>
-              <input value={profile.phone} onChange={(e) => setProfile({ ...profile, phone: e.target.value })} className={inputClass} />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-[#0f1111] mb-1">Default Shipping Address</label>
-              <textarea rows={3} value={profile.address} onChange={(e) => setProfile({ ...profile, address: e.target.value })} className={inputClass} />
-            </div>
-            <button type="submit" disabled={saving} className="btn-cart inline-flex items-center gap-2 px-6 py-2 text-sm">
-              <Save className="h-4 w-4" />
-              {saving ? 'Saving...' : 'Save Changes'}
+          <form onSubmit={handleSaveProfile} className="paper-card p-6 space-y-4 max-w-xl">
+            <label className="block space-y-1">
+              <span className="text-xs font-medium text-[#3b3934]">Full Name</span>
+              <input value={profile.name} onChange={(e) => setProfile({ ...profile, name: e.target.value })} required className="field-input" />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-xs font-medium text-[#3b3934]">Phone Number</span>
+              <input value={profile.phone} onChange={(e) => setProfile({ ...profile, phone: e.target.value })} className="field-input" />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-xs font-medium text-[#3b3934]">Default Delivery Address</span>
+              <textarea rows={3} value={profile.address} onChange={(e) => setProfile({ ...profile, address: e.target.value })} className="field-input" />
+            </label>
+            <button type="submit" disabled={saving} className="btn-primary inline-flex items-center gap-2 px-6 py-2.5 text-xs uppercase tracking-wider">
+              <Save className="h-3.5 w-3.5" /> {saving ? 'Saving...' : 'Save Changes'}
             </button>
           </form>
         )}
 
         {tab === 'security' && (
-          <form onSubmit={handleChangePassword} className="bg-white border border-[#e3e6e6] rounded-md p-6 space-y-4 max-w-xl">
-            <div>
-              <label className="block text-xs font-bold text-[#0f1111] mb-1">Current Password</label>
-              <input type="password" value={passwords.currentPassword} onChange={(e) => setPasswords({ ...passwords, currentPassword: e.target.value })} required className={inputClass} />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-[#0f1111] mb-1">New Password</label>
-              <input type="password" value={passwords.newPassword} onChange={(e) => setPasswords({ ...passwords, newPassword: e.target.value })} required minLength={8} className={inputClass} />
-            </div>
-            <div>
-              <label className="block text-xs font-bold text-[#0f1111] mb-1">Confirm New Password</label>
-              <input type="password" value={passwords.confirmPassword} onChange={(e) => setPasswords({ ...passwords, confirmPassword: e.target.value })} required minLength={8} className={inputClass} />
-            </div>
+          <form onSubmit={handleChangePassword} className="paper-card p-6 space-y-4 max-w-xl">
+            <label className="block space-y-1">
+              <span className="text-xs font-medium text-[#3b3934]">Current Password</span>
+              <input type="password" value={passwords.currentPassword} onChange={(e) => setPasswords({ ...passwords, currentPassword: e.target.value })} required className="field-input" />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-xs font-medium text-[#3b3934]">New Password</span>
+              <input type="password" value={passwords.newPassword} onChange={(e) => setPasswords({ ...passwords, newPassword: e.target.value })} required minLength={8} className="field-input" />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-xs font-medium text-[#3b3934]">Confirm New Password</span>
+              <input type="password" value={passwords.confirmPassword} onChange={(e) => setPasswords({ ...passwords, confirmPassword: e.target.value })} required minLength={8} className="field-input" />
+            </label>
             <div className="flex items-center justify-between pt-1">
-              <button type="submit" disabled={saving} className="btn-cart inline-flex items-center gap-2 px-6 py-2 text-sm">
-                <Lock className="h-4 w-4" />
-                {saving ? 'Updating...' : 'Update Password'}
+              <button type="submit" disabled={saving} className="btn-primary inline-flex items-center gap-2 px-6 py-2.5 text-xs uppercase tracking-wider">
+                <Lock className="h-3.5 w-3.5" /> {saving ? 'Updating...' : 'Update Password'}
               </button>
-              <Link to="/forgot-password" className="retail-link text-xs">
-                Forgot password?
-              </Link>
+              <Link to="/forgot-password" className="text-xs editorial-link">Forgot password?</Link>
             </div>
           </form>
         )}
@@ -210,40 +165,36 @@ const Account = () => {
         {tab === 'orders' && (
           <div className="space-y-4">
             {ordersLoading ? (
-              <div className="text-sm text-[#565959]">Loading orders...</div>
+              <div className="text-sm text-[#635f57]">Loading orders...</div>
             ) : orders.length === 0 ? (
-              <div className="bg-white border border-[#e3e6e6] rounded-md p-10 text-center text-[#565959]">
-                <Package className="h-10 w-10 mx-auto mb-2 text-gray-400" />
+              <div className="paper-card p-10 text-center text-[#635f57]">
+                <Package className="h-10 w-10 mx-auto mb-3 text-[#8c867c] stroke-[1.3]" />
                 <p className="text-sm">You haven't placed any orders yet.</p>
-                <Link to="/products" className="inline-block mt-3 retail-link text-sm font-medium">
-                  Start shopping
-                </Link>
+                <Link to="/products" className="inline-block mt-3 text-sm editorial-link font-medium">Explore catalog</Link>
               </div>
             ) : (
               orders.map((order) => (
-                <div key={order.orderId} className="bg-white border border-[#e3e6e6] rounded-md overflow-hidden">
-                  <div className="bg-[#f0f2f2] border-b border-[#e3e6e6] px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-xs text-[#565959]">
-                    <div className="flex flex-wrap gap-6">
+                <div key={order.orderId} className="paper-card overflow-hidden">
+                  <div className="bg-[#f2ede4]/70 border-b border-[#e8e3d9] px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div className="flex flex-wrap gap-6 text-[#635f57]">
                       <div>
-                        <div className="uppercase font-medium">Order Placed</div>
-                        <div className="text-[#0f1111] font-semibold">{new Date(order.createdAt).toLocaleDateString('en-IN')}</div>
+                        <div className="uppercase tracking-wider text-[10px]">Placed</div>
+                        <div className="text-[#181816] font-semibold">{new Date(order.createdAt).toLocaleDateString('en-IN')}</div>
                       </div>
                       <div>
-                        <div className="uppercase font-medium">Total</div>
-                        <div className="text-[#0f1111] font-semibold">₹{Number(order.total || 0).toLocaleString('en-IN')}</div>
+                        <div className="uppercase tracking-wider text-[10px]">Total</div>
+                        <div className="text-[#181816] font-semibold">₹{Number(order.total || 0).toLocaleString('en-IN')}</div>
                       </div>
                       <div>
-                        <div className="uppercase font-medium">Order #</div>
-                        <div className="text-[#0f1111] font-semibold">{order.orderId}</div>
+                        <div className="uppercase tracking-wider text-[10px]">Reference</div>
+                        <div className="text-[#181816] font-semibold">{order.orderId}</div>
                       </div>
                     </div>
-                    <span className="rounded-full bg-[#e7f4f5] text-[#007185] px-3 py-1 font-bold capitalize">
-                      {order.status}
-                    </span>
+                    <span className="text-[#1b3b4b] font-semibold capitalize">{order.status}</span>
                   </div>
-                  <div className="p-5 space-y-2">
+                  <div className="p-5 space-y-2 text-sm">
                     {order.items.map((item, idx) => (
-                      <div key={idx} className="flex justify-between text-sm text-[#0f1111]">
+                      <div key={idx} className="flex justify-between text-[#181816]">
                         <span>{item.name} × {item.quantity}</span>
                         <span className="font-semibold tabular-nums">₹{(item.price * item.quantity).toLocaleString('en-IN')}</span>
                       </div>

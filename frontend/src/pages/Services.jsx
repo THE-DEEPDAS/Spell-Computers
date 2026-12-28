@@ -3,7 +3,7 @@ import Services from '../components/Services';
 
 const ServicesPage = () => {
   return (
-    <div className="min-h-screen bg-[#eaeded] py-6">
+    <div className="min-h-screen bg-[#faf8f4]">
       <Services />
     </div>
   );

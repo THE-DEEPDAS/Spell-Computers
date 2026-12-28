@@ -96,7 +96,7 @@ const sanitizeDraft = (product = {}) => {
 };
 
 const inputCls =
-  'w-full rounded border border-[#a6a6a6] bg-white px-3 py-2 text-sm text-[#0f1111] focus:border-[#007185] focus:ring-1 focus:ring-[#007185] outline-none';
+  'w-full rounded border border-[#d6cfc2] bg-white px-3 py-2 text-sm text-[#181816] focus:border-[#1b3b4b] focus:ring-1 focus:ring-[#1b3b4b] outline-none';
 
 const AdminLoginGate = () => {
   const { adminLogin, user, isAuthenticated, logout } = useAuth();
@@ -121,7 +121,7 @@ const AdminLoginGate = () => {
 
   if (showForgot) {
     return (
-      <div className="min-h-[75vh] bg-[#eaeded] flex items-center justify-center px-4 py-12">
+      <div className="min-h-[75vh] bg-[#faf8f4] flex items-center justify-center px-4 py-12">
         <ForgotPassword isAdminContext onDone={() => setShowForgot(false)} />
       </div>
     );
@@ -141,20 +141,20 @@ const AdminLoginGate = () => {
   };
 
   return (
-    <div className="min-h-[75vh] bg-[#eaeded] flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-[400px] bg-white border border-[#d5d9d9] rounded-lg p-6 shadow-sm">
+    <div className="min-h-[75vh] bg-[#faf8f4] flex items-center justify-center px-4 py-12">
+      <div className="w-full max-w-[400px] bg-white border border-[#d6cfc2] rounded-sm p-6 shadow-sm">
         <div className="flex items-center gap-3 mb-5 pb-4 border-b border-gray-200">
-          <div className="w-10 h-10 rounded-md bg-[#232f3e] text-[#febd69] flex items-center justify-center flex-shrink-0">
+          <div className="w-10 h-10 rounded-sm bg-[#1b3b4b] text-[#e09d7f] flex items-center justify-center flex-shrink-0">
             <Shield className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-[#0f1111]">Store Admin Sign In</h1>
-            <p className="text-xs text-[#565959]">Spell Computers Bilimora Management</p>
+            <h1 className="text-xl font-bold text-[#181816]">Store Admin Sign In</h1>
+            <p className="text-xs text-[#635f57]">Spell Computers Bilimora Management</p>
           </div>
         </div>
 
         {!adminConfigured && (
-          <div className="mb-4 rounded-md border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900 space-y-1.5">
+          <div className="mb-4 rounded-sm border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900 space-y-1.5">
             <p className="font-bold">Admin account is not set up yet.</p>
             <p>Run this in the <code className="bg-amber-100 px-1 rounded">backend</code> folder:</p>
             <code className="block bg-white border border-amber-200 p-2 rounded text-[11px] break-all">
@@ -164,7 +164,7 @@ const AdminLoginGate = () => {
         )}
 
         {isAuthenticated && user?.role !== 'admin' && (
-          <div className="mb-4 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900 flex items-center justify-between gap-2">
+          <div className="mb-4 rounded-sm border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900 flex items-center justify-between gap-2">
             <span>Signed in as customer ({user.email}).</span>
             <button type="button" onClick={logout} className="underline font-semibold">
               Sign out
@@ -173,14 +173,14 @@ const AdminLoginGate = () => {
         )}
 
         {error && (
-          <div className="mb-4 rounded-md border border-red-300 bg-red-50 px-3 py-2 text-xs text-[#cc0c39]">
+          <div className="mb-4 rounded-sm border border-red-300 bg-red-50 px-3 py-2 text-xs text-[#b85d3b]">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-bold text-[#0f1111] mb-1">Admin Email</label>
+            <label className="block text-xs font-bold text-[#181816] mb-1">Admin Email</label>
             <input
               type="email"
               value={email}
@@ -192,11 +192,11 @@ const AdminLoginGate = () => {
 
           <div>
             <div className="flex items-center justify-between mb-1">
-              <label className="text-xs font-bold text-[#0f1111]">Password</label>
+              <label className="text-xs font-bold text-[#181816]">Password</label>
               <button
                 type="button"
                 onClick={() => setShowForgot(true)}
-                className="retail-link text-xs"
+                className="editorial-link text-xs"
               >
                 Forgot password?
               </button>
@@ -222,7 +222,7 @@ const AdminLoginGate = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="btn-buy w-full py-2.5 text-sm font-semibold"
+            className="btn-primary w-full py-2.5 text-sm font-semibold"
           >
             {submitting ? 'Signing in...' : 'Sign In to Admin Portal'}
           </button>
@@ -339,7 +339,7 @@ const AdminPanel = () => {
 
   if (authLoading) {
     return (
-      <div className="min-h-[60vh] bg-[#eaeded] text-[#565959] flex items-center justify-center text-sm">
+      <div className="min-h-[60vh] bg-[#faf8f4] text-[#635f57] flex items-center justify-center text-sm">
         Checking admin session...
       </div>
     );
@@ -570,20 +570,20 @@ const AdminPanel = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#eaeded] py-6 px-3 sm:px-5">
+    <div className="min-h-screen bg-[#faf8f4] py-6 px-3 sm:px-5">
       <div className="max-w-[1440px] mx-auto">
         {/* Top Bar */}
-        <div className="bg-white border border-[#e3e6e6] rounded-md px-5 py-4 mb-5 flex flex-wrap items-center justify-between gap-4">
+        <div className="bg-white border border-[#e8e3d9] rounded-sm px-5 py-4 mb-5 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#007185]">Seller Central • Spell Computers</p>
-            <h1 className="text-2xl font-bold text-[#0f1111]">Store Management Dashboard</h1>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#1b3b4b]">Spell Computers • Management</p>
+            <h1 className="text-2xl font-bold text-[#181816]">Store Management Dashboard</h1>
           </div>
           <div className="flex items-center gap-2.5">
             {activeTab === 'products' && (
               <button
                 type="button"
                 onClick={handleCreateNew}
-                className="btn-buy inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold"
+                className="btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold"
               >
                 <Plus className="h-4 w-4" />
                 Add Product
@@ -592,7 +592,7 @@ const AdminPanel = () => {
             <button
               type="button"
               onClick={logout}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#d5d9d9] bg-white hover:bg-[#f7f8f8] px-4 py-2 text-xs font-medium text-[#0f1111]"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-[#d6cfc2] bg-white hover:bg-[#f2ede4]/60 px-4 py-2 text-xs font-medium text-[#181816]"
             >
               <LogOut className="h-4 w-4" />
               Sign out
@@ -617,8 +617,8 @@ const AdminPanel = () => {
               }}
               className={`inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 transition ${
                 activeTab === id
-                  ? 'border-[#e47911] bg-white text-[#0f1111] rounded-t'
-                  : 'border-transparent text-[#565959] hover:text-[#0f1111]'
+                  ? 'border-[#b85d3b] bg-white text-[#181816] rounded-t'
+                  : 'border-transparent text-[#635f57] hover:text-[#181816]'
               }`}
             >
               <Icon className="h-4 w-4" />
@@ -630,10 +630,10 @@ const AdminPanel = () => {
         {/* Notice */}
         {notice.text && (
           <div
-            className={`mb-5 flex items-center justify-between gap-3 rounded-md px-4 py-3 text-sm border ${
+            className={`mb-5 flex items-center justify-between gap-3 rounded-sm px-4 py-3 text-sm border ${
               notice.type === 'success'
-                ? 'bg-green-50 border-green-300 text-[#007600]'
-                : 'bg-red-50 border-red-300 text-[#cc0c39]'
+                ? 'bg-green-50 border-green-300 text-[#2f6f4e]'
+                : 'bg-red-50 border-red-300 text-[#b85d3b]'
             }`}
           >
             <div className="flex items-center gap-2">
@@ -650,46 +650,46 @@ const AdminPanel = () => {
         {activeTab === 'products' && (
           <>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-5">
-              <div className="bg-white border border-[#e3e6e6] rounded-md p-4">
-                <div className="text-xs text-[#565959]">Total Products</div>
-                <div className="text-2xl font-bold text-[#0f1111] mt-1">{dashboardStats.totalProducts}</div>
+              <div className="bg-white border border-[#e8e3d9] rounded-sm p-4">
+                <div className="text-xs text-[#635f57]">Total Products</div>
+                <div className="text-2xl font-bold text-[#181816] mt-1">{dashboardStats.totalProducts}</div>
               </div>
-              <div className="bg-white border border-[#e3e6e6] rounded-md p-4">
-                <div className="text-xs text-[#565959]">Active / Listed</div>
-                <div className="text-2xl font-bold text-[#007600] mt-1">{dashboardStats.listedProducts}</div>
+              <div className="bg-white border border-[#e8e3d9] rounded-sm p-4">
+                <div className="text-xs text-[#635f57]">Active / Listed</div>
+                <div className="text-2xl font-bold text-[#2f6f4e] mt-1">{dashboardStats.listedProducts}</div>
               </div>
-              <div className="bg-white border border-[#e3e6e6] rounded-md p-4">
-                <div className="text-xs text-[#565959]">Delisted</div>
-                <div className="text-2xl font-bold text-[#cc0c39] mt-1">{dashboardStats.delistedProducts}</div>
+              <div className="bg-white border border-[#e8e3d9] rounded-sm p-4">
+                <div className="text-xs text-[#635f57]">Delisted</div>
+                <div className="text-2xl font-bold text-[#b85d3b] mt-1">{dashboardStats.delistedProducts}</div>
               </div>
-              <div className="bg-white border border-[#e3e6e6] rounded-md p-4">
-                <div className="text-xs text-[#565959]">Featured</div>
-                <div className="text-2xl font-bold text-[#007185] mt-1">{dashboardStats.featuredProducts}</div>
+              <div className="bg-white border border-[#e8e3d9] rounded-sm p-4">
+                <div className="text-xs text-[#635f57]">Featured</div>
+                <div className="text-2xl font-bold text-[#1b3b4b] mt-1">{dashboardStats.featuredProducts}</div>
               </div>
             </div>
 
             {loading ? (
-              <div className="text-sm text-[#565959]">Loading inventory...</div>
+              <div className="text-sm text-[#635f57]">Loading inventory...</div>
             ) : (
               <div className="grid gap-5 xl:grid-cols-[380px_minmax(0,1fr)] items-start">
                 {/* Inventory Sidebar */}
-                <aside className="bg-white border border-[#e3e6e6] rounded-md overflow-hidden">
-                  <div className="p-4 border-b border-gray-200 space-y-2.5 bg-[#f7f8f8]">
-                    <h2 className="text-sm font-bold text-[#0f1111]">Inventory ({filteredProducts.length})</h2>
+                <aside className="bg-white border border-[#e8e3d9] rounded-sm overflow-hidden">
+                  <div className="p-4 border-b border-gray-200 space-y-2.5 bg-[#f2ede4]/60">
+                    <h2 className="text-sm font-bold text-[#181816]">Inventory ({filteredProducts.length})</h2>
                     <div className="relative">
                       <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-400" />
                       <input
                         value={inventorySearch}
                         onChange={(e) => setInventorySearch(e.target.value)}
                         placeholder="Search products..."
-                        className="w-full rounded border border-[#a6a6a6] bg-white pl-8 pr-3 py-1.5 text-xs text-[#0f1111] outline-none focus:border-[#007185]"
+                        className="w-full rounded border border-[#d6cfc2] bg-white pl-8 pr-3 py-1.5 text-xs text-[#181816] outline-none focus:border-[#1b3b4b]"
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       <select
                         value={inventoryCategory}
                         onChange={(e) => setInventoryCategory(e.target.value)}
-                        className="rounded border border-[#d5d9d9] bg-white px-2 py-1.5 text-xs text-[#0f1111] outline-none"
+                        className="rounded border border-[#d6cfc2] bg-white px-2 py-1.5 text-xs text-[#181816] outline-none"
                       >
                         <option value="all">All Categories</option>
                         {CATEGORIES.map((c) => (
@@ -699,7 +699,7 @@ const AdminPanel = () => {
                       <select
                         value={inventoryVisibility}
                         onChange={(e) => setInventoryVisibility(e.target.value)}
-                        className="rounded border border-[#d5d9d9] bg-white px-2 py-1.5 text-xs text-[#0f1111] outline-none"
+                        className="rounded border border-[#d6cfc2] bg-white px-2 py-1.5 text-xs text-[#181816] outline-none"
                       >
                         <option value="all">All Status</option>
                         <option value="listed">Listed</option>
@@ -710,13 +710,13 @@ const AdminPanel = () => {
 
                   <div className="max-h-[780px] overflow-y-auto divide-y divide-gray-200">
                     {filteredProducts.length === 0 ? (
-                      <div className="p-6 text-center text-xs text-[#565959]">No matching products.</div>
+                      <div className="p-6 text-center text-xs text-[#635f57]">No matching products.</div>
                     ) : (
                       filteredProducts.map((product) => (
                         <div
                           key={product.id}
                           className={`p-3.5 transition ${
-                            selectedId === product.id ? 'bg-[#e7f4f5] border-l-4 border-l-[#007185]' : 'hover:bg-[#fafafa]'
+                            selectedId === product.id ? 'bg-[#f2ede4] border-l-4 border-l-[#1b3b4b]' : 'hover:bg-[#fafafa]'
                           }`}
                         >
                           <div className="flex items-start gap-3">
@@ -730,31 +730,31 @@ const AdminPanel = () => {
                                 <button
                                   type="button"
                                   onClick={() => applyProductToEditor(product)}
-                                  className="text-left text-sm font-semibold text-[#0f1111] truncate hover:text-[#c7511f]"
+                                  className="text-left text-sm font-semibold text-[#181816] truncate hover:text-[#b85d3b]"
                                 >
                                   {product.name}
                                 </button>
                                 <span
                                   className={`rounded-full px-2 py-0.5 text-[10px] font-bold flex-shrink-0 ${
                                     product.isListed === false
-                                      ? 'bg-red-100 text-[#cc0c39]'
-                                      : 'bg-green-100 text-[#007600]'
+                                      ? 'bg-red-100 text-[#b85d3b]'
+                                      : 'bg-green-100 text-[#2f6f4e]'
                                   }`}
                                 >
                                   {product.isListed === false ? 'Delisted' : 'Listed'}
                                 </span>
                               </div>
-                              <p className="text-[11px] text-[#565959] capitalize mt-0.5">
+                              <p className="text-[11px] text-[#635f57] capitalize mt-0.5">
                                 {product.brand} • {product.category}
                               </p>
-                              <p className="text-sm font-bold text-[#0f1111] mt-1 tabular-nums">
+                              <p className="text-sm font-bold text-[#181816] mt-1 tabular-nums">
                                 ₹{Number(product.price || 0).toLocaleString('en-IN')}
                               </p>
                               <div className="flex items-center gap-1.5 mt-2">
                                 <button
                                   type="button"
                                   onClick={() => handleToggleListing(product.id, product.isListed !== false)}
-                                  className="inline-flex items-center gap-1 rounded border border-[#d5d9d9] bg-white px-2 py-0.5 text-[11px] text-[#0f1111] hover:bg-gray-50"
+                                  className="inline-flex items-center gap-1 rounded border border-[#d6cfc2] bg-white px-2 py-0.5 text-[11px] text-[#181816] hover:bg-gray-50"
                                 >
                                   {product.isListed === false ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
                                   {product.isListed === false ? 'List' : 'Delist'}
@@ -762,14 +762,14 @@ const AdminPanel = () => {
                                 <button
                                   type="button"
                                   onClick={() => applyProductToEditor(product)}
-                                  className="inline-flex items-center gap-1 rounded border border-[#d5d9d9] bg-white px-2 py-0.5 text-[11px] text-[#0f1111] hover:bg-gray-50"
+                                  className="inline-flex items-center gap-1 rounded border border-[#d6cfc2] bg-white px-2 py-0.5 text-[11px] text-[#181816] hover:bg-gray-50"
                                 >
                                   <Pencil className="h-3 w-3" /> Edit
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => handleDelete(product.id, product.name)}
-                                  className="inline-flex items-center gap-1 rounded border border-red-200 bg-red-50 px-2 py-0.5 text-[11px] text-[#cc0c39] hover:bg-red-100"
+                                  className="inline-flex items-center gap-1 rounded border border-red-200 bg-red-50 px-2 py-0.5 text-[11px] text-[#b85d3b] hover:bg-red-100"
                                 >
                                   <Trash2 className="h-3 w-3" /> Delete
                                 </button>
@@ -783,14 +783,14 @@ const AdminPanel = () => {
                 </aside>
 
                 {/* Editor */}
-                <section className="bg-white border border-[#e3e6e6] rounded-md p-6">
+                <section className="bg-white border border-[#e8e3d9] rounded-sm p-6">
                   <div className="flex items-center justify-between border-b border-gray-200 pb-4 mb-5">
                     <div>
-                      <h2 className="text-xl font-bold text-[#0f1111]">{selectedId ? 'Edit Listing' : 'Add New Product'}</h2>
-                      {selectedId && <p className="text-xs text-[#565959]">Product ID: {selectedId}</p>}
+                      <h2 className="text-xl font-bold text-[#181816]">{selectedId ? 'Edit Listing' : 'Add New Product'}</h2>
+                      {selectedId && <p className="text-xs text-[#635f57]">Product ID: {selectedId}</p>}
                     </div>
                     {selectedId && (
-                      <button type="button" onClick={handleCreateNew} className="retail-link text-xs font-medium inline-flex items-center gap-1">
+                      <button type="button" onClick={handleCreateNew} className="editorial-link text-xs font-medium inline-flex items-center gap-1">
                         <Plus className="h-3.5 w-3.5" /> New Product
                       </button>
                     )}
@@ -798,17 +798,17 @@ const AdminPanel = () => {
 
                   <div className="grid gap-4 md:grid-cols-2">
                     <label className="space-y-1">
-                      <span className="text-xs font-bold text-[#0f1111]">Product Name *</span>
+                      <span className="text-xs font-bold text-[#181816]">Product Name *</span>
                       <input name="name" value={draft.name} onChange={handleChange} className={inputCls} />
                     </label>
 
                     <label className="space-y-1">
-                      <span className="text-xs font-bold text-[#0f1111]">Brand *</span>
+                      <span className="text-xs font-bold text-[#181816]">Brand *</span>
                       <input name="brand" value={draft.brand} onChange={handleChange} className={inputCls} />
                     </label>
 
                     <label className="space-y-1">
-                      <span className="text-xs font-bold text-[#0f1111]">Category</span>
+                      <span className="text-xs font-bold text-[#181816]">Category</span>
                       <select name="category" value={draft.category} onChange={handleChange} className={inputCls}>
                         {CATEGORIES.map((c) => (
                           <option key={c.value} value={c.value}>{c.label}</option>
@@ -817,44 +817,44 @@ const AdminPanel = () => {
                     </label>
 
                     <label className="space-y-1">
-                      <span className="text-xs font-bold text-[#0f1111]">Warranty</span>
+                      <span className="text-xs font-bold text-[#181816]">Warranty</span>
                       <input name="warranty" value={draft.warranty} onChange={handleChange} className={inputCls} />
                     </label>
 
                     <label className="space-y-1">
-                      <span className="text-xs font-bold text-[#0f1111]">Selling Price (₹) *</span>
+                      <span className="text-xs font-bold text-[#181816]">Selling Price (₹) *</span>
                       <input name="price" type="number" min="0" value={draft.price} onChange={handleChange} className={inputCls} />
                     </label>
 
                     <label className="space-y-1">
-                      <span className="text-xs font-bold text-[#0f1111]">Original / M.R.P. (₹)</span>
+                      <span className="text-xs font-bold text-[#181816]">Original / M.R.P. (₹)</span>
                       <input name="originalPrice" type="number" min="0" value={draft.originalPrice} onChange={handleChange} className={inputCls} />
                     </label>
 
                     <div className="grid grid-cols-3 gap-3 md:col-span-2">
                       <label className="space-y-1">
-                        <span className="text-xs font-bold text-[#0f1111]">Stock Qty</span>
+                        <span className="text-xs font-bold text-[#181816]">Stock Qty</span>
                         <input name="stockQuantity" type="number" min="0" value={draft.stockQuantity} onChange={handleChange} className={inputCls} />
                       </label>
                       <label className="space-y-1">
-                        <span className="text-xs font-bold text-[#0f1111]">Rating (0–5)</span>
+                        <span className="text-xs font-bold text-[#181816]">Rating (0–5)</span>
                         <input name="rating" type="number" min="0" max="5" step="0.1" value={draft.rating} onChange={handleChange} className={inputCls} />
                       </label>
                       <label className="space-y-1">
-                        <span className="text-xs font-bold text-[#0f1111]">Reviews Count</span>
+                        <span className="text-xs font-bold text-[#181816]">Reviews Count</span>
                         <input name="reviews" type="number" min="0" value={draft.reviews} onChange={handleChange} className={inputCls} />
                       </label>
                     </div>
 
                     <div className="space-y-1 md:col-span-2">
-                      <span className="text-xs font-bold text-[#0f1111]">Primary Image URL / Upload</span>
+                      <span className="text-xs font-bold text-[#181816]">Primary Image URL / Upload</span>
                       <div className="flex flex-col sm:flex-row gap-3 items-start">
                         {draft.image && (
                           <img src={draft.image} alt="Preview" className="w-16 h-16 rounded object-cover border border-gray-300 flex-shrink-0" />
                         )}
                         <div className="flex-1 flex gap-2 w-full">
                           <input name="image" value={draft.image} onChange={handleChange} placeholder="https://..." className={inputCls} />
-                          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#d5d9d9] bg-[#f0f2f2] hover:bg-[#e3e6e6] px-4 py-2 text-xs font-semibold text-[#0f1111] whitespace-nowrap">
+                          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-[#d6cfc2] bg-[#f2ede4] hover:bg-[#e8e3d9] px-4 py-2 text-xs font-semibold text-[#181816] whitespace-nowrap">
                             <UploadCloud className="h-4 w-4" />
                             {uploadingImage ? 'Uploading...' : 'Upload'}
                             <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
@@ -864,25 +864,25 @@ const AdminPanel = () => {
                     </div>
 
                     <label className="space-y-1 md:col-span-2">
-                      <span className="text-xs font-bold text-[#0f1111]">Additional Gallery Image URLs (one per line)</span>
+                      <span className="text-xs font-bold text-[#181816]">Additional Gallery Image URLs (one per line)</span>
                       <textarea name="imagesText" value={draft.imagesText} onChange={handleChange} rows={2} className={inputCls} />
                     </label>
 
                     <label className="space-y-1 md:col-span-2">
-                      <span className="text-xs font-bold text-[#0f1111]">Description</span>
+                      <span className="text-xs font-bold text-[#181816]">Description</span>
                       <textarea name="description" value={draft.description} onChange={handleChange} rows={2} className={inputCls} />
                     </label>
 
                     <label className="space-y-1 md:col-span-2">
-                      <span className="text-xs font-bold text-[#0f1111]">Key Features (comma separated)</span>
+                      <span className="text-xs font-bold text-[#181816]">Key Features (comma separated)</span>
                       <input name="features" value={draft.features} onChange={handleChange} className={inputCls} />
                     </label>
 
                     {/* Specs Editor */}
                     <div className="space-y-1.5 md:col-span-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-[#0f1111]">Specifications</span>
-                        <button type="button" onClick={handleToggleSpecsMode} className="retail-link text-xs">
+                        <span className="text-xs font-bold text-[#181816]">Specifications</span>
+                        <button type="button" onClick={handleToggleSpecsMode} className="editorial-link text-xs">
                           {rawSpecsMode ? 'Switch to Key-Value Editor' : 'Switch to Raw JSON'}
                         </button>
                       </div>
@@ -890,25 +890,25 @@ const AdminPanel = () => {
                       {rawSpecsMode ? (
                         <textarea value={rawSpecsText} onChange={(e) => setRawSpecsText(e.target.value)} rows={6} className={`${inputCls} font-mono text-xs`} />
                       ) : (
-                        <div className="space-y-2 bg-[#f7f8f8] border border-gray-200 rounded-md p-3">
+                        <div className="space-y-2 bg-[#f2ede4]/60 border border-gray-200 rounded-sm p-3">
                           {specRows.map((row, idx) => (
                             <div key={idx} className="flex gap-2">
                               <input
                                 value={row.key}
                                 onChange={(e) => setSpecRows((prev) => prev.map((r, i) => (i === idx ? { ...r, key: e.target.value } : r)))}
                                 placeholder="e.g. processor"
-                                className="w-1/3 rounded border border-[#a6a6a6] bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#007185]"
+                                className="w-1/3 rounded border border-[#d6cfc2] bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#1b3b4b]"
                               />
                               <input
                                 value={row.value}
                                 onChange={(e) => setSpecRows((prev) => prev.map((r, i) => (i === idx ? { ...r, value: e.target.value } : r)))}
                                 placeholder="e.g. Intel Core i7"
-                                className="flex-1 rounded border border-[#a6a6a6] bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#007185]"
+                                className="flex-1 rounded border border-[#d6cfc2] bg-white px-2.5 py-1.5 text-xs outline-none focus:border-[#1b3b4b]"
                               />
                               <button
                                 type="button"
                                 onClick={() => setSpecRows((prev) => prev.filter((_, i) => i !== idx))}
-                                className="px-2 rounded border border-red-200 bg-white text-[#cc0c39] hover:bg-red-50"
+                                className="px-2 rounded border border-red-200 bg-white text-[#b85d3b] hover:bg-red-50"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
@@ -917,7 +917,7 @@ const AdminPanel = () => {
                           <button
                             type="button"
                             onClick={() => setSpecRows((prev) => [...prev, { key: '', value: '' }])}
-                            className="inline-flex items-center gap-1 retail-link text-xs font-medium pt-1"
+                            className="inline-flex items-center gap-1 editorial-link text-xs font-medium pt-1"
                           >
                             <Plus className="h-3.5 w-3.5" /> Add Spec Row
                           </button>
@@ -925,17 +925,17 @@ const AdminPanel = () => {
                       )}
                     </div>
 
-                    <div className="md:col-span-2 flex flex-wrap gap-6 pt-2 text-xs font-medium text-[#0f1111]">
+                    <div className="md:col-span-2 flex flex-wrap gap-6 pt-2 text-xs font-medium text-[#181816]">
                       <label className="inline-flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" name="inStock" checked={draft.inStock} onChange={handleChange} className="accent-[#007185]" />
+                        <input type="checkbox" name="inStock" checked={draft.inStock} onChange={handleChange} className="accent-[#1b3b4b]" />
                         In Stock
                       </label>
                       <label className="inline-flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" name="isFeatured" checked={draft.isFeatured} onChange={handleChange} className="accent-[#007185]" />
+                        <input type="checkbox" name="isFeatured" checked={draft.isFeatured} onChange={handleChange} className="accent-[#1b3b4b]" />
                         Featured on Home
                       </label>
                       <label className="inline-flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" name="isListed" checked={draft.isListed} onChange={handleChange} className="accent-[#007185]" />
+                        <input type="checkbox" name="isListed" checked={draft.isListed} onChange={handleChange} className="accent-[#1b3b4b]" />
                         Visible in Storefront
                       </label>
                     </div>
@@ -946,7 +946,7 @@ const AdminPanel = () => {
                       type="button"
                       onClick={handleSave}
                       disabled={saving || !draft.name.trim() || !draft.brand.trim()}
-                      className="btn-cart inline-flex items-center gap-2 px-6 py-2.5 text-sm font-semibold"
+                      className="btn-primary inline-flex items-center gap-2 px-6 py-2.5 text-sm font-semibold"
                     >
                       <Save className="h-4 w-4" />
                       {saving ? 'Saving...' : selectedId ? 'Save Changes' : 'Create Product'}
@@ -962,16 +962,16 @@ const AdminPanel = () => {
         {activeTab === 'orders' && (
           <div className="space-y-4">
             {orders.length === 0 ? (
-              <div className="bg-white border border-[#e3e6e6] rounded-md p-10 text-center text-sm text-[#565959]">
+              <div className="bg-white border border-[#e8e3d9] rounded-sm p-10 text-center text-sm text-[#635f57]">
                 No orders yet.
               </div>
             ) : (
               orders.map((order) => (
-                <div key={order.orderId} className="bg-white border border-[#e3e6e6] rounded-md overflow-hidden">
-                  <div className="bg-[#f0f2f2] border-b border-[#e3e6e6] px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div key={order.orderId} className="bg-white border border-[#e8e3d9] rounded-sm overflow-hidden">
+                  <div className="bg-[#f2ede4] border-b border-[#e8e3d9] px-5 py-3 flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <div className="font-bold text-sm text-[#0f1111]">{order.orderId}</div>
-                      <div className="text-xs text-[#565959]">
+                      <div className="font-bold text-sm text-[#181816]">{order.orderId}</div>
+                      <div className="text-xs text-[#635f57]">
                         {order.customerInfo?.firstName} {order.customerInfo?.lastName} • {order.customerInfo?.phone} • {order.customerInfo?.email}
                       </div>
                     </div>
@@ -979,7 +979,7 @@ const AdminPanel = () => {
                       <select
                         value={order.status}
                         onChange={(e) => handleUpdateOrder(order.orderId, { status: e.target.value })}
-                        className="rounded border border-[#d5d9d9] bg-white px-2.5 py-1 text-xs"
+                        className="rounded border border-[#d6cfc2] bg-white px-2.5 py-1 text-xs"
                       >
                         <option value="pending">Pending</option>
                         <option value="confirmed">Confirmed</option>
@@ -991,13 +991,13 @@ const AdminPanel = () => {
                       <select
                         value={order.paymentStatus}
                         onChange={(e) => handleUpdateOrder(order.orderId, { paymentStatus: e.target.value })}
-                        className="rounded border border-[#d5d9d9] bg-white px-2.5 py-1 text-xs"
+                        className="rounded border border-[#d6cfc2] bg-white px-2.5 py-1 text-xs"
                       >
                         <option value="pending">Payment Pending</option>
                         <option value="paid">Paid</option>
                         <option value="failed">Failed</option>
                       </select>
-                      <span className="font-bold text-sm text-[#b12704] ml-2">
+                      <span className="font-bold text-sm text-[#181816] ml-2">
                         ₹{Number(order.total || 0).toLocaleString('en-IN')}
                       </span>
                     </div>
@@ -1020,23 +1020,23 @@ const AdminPanel = () => {
         {activeTab === 'inquiries' && (
           <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
             <div className="space-y-3">
-              <h2 className="text-lg font-bold text-[#0f1111]">Contact Inquiries ({messages.length})</h2>
+              <h2 className="text-lg font-bold text-[#181816]">Contact Inquiries ({messages.length})</h2>
               {messages.length === 0 ? (
-                <div className="bg-white border border-[#e3e6e6] rounded-md p-8 text-center text-sm text-[#565959]">
+                <div className="bg-white border border-[#e8e3d9] rounded-sm p-8 text-center text-sm text-[#635f57]">
                   No contact messages yet.
                 </div>
               ) : (
                 messages.map((msg) => (
-                  <div key={msg._id} className="bg-white border border-[#e3e6e6] rounded-md p-5 space-y-2">
+                  <div key={msg._id} className="bg-white border border-[#e8e3d9] rounded-sm p-5 space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <div className="font-bold text-sm text-[#0f1111]">{msg.name}</div>
-                        <div className="text-xs text-[#565959]">{msg.email} {msg.phone ? `• ${msg.phone}` : ''}</div>
+                        <div className="font-bold text-sm text-[#181816]">{msg.name}</div>
+                        <div className="text-xs text-[#635f57]">{msg.email} {msg.phone ? `• ${msg.phone}` : ''}</div>
                       </div>
                       <select
                         value={msg.status}
                         onChange={(e) => handleUpdateMessageStatus(msg._id, e.target.value)}
-                        className="rounded border border-[#d5d9d9] bg-white px-2.5 py-1 text-xs"
+                        className="rounded border border-[#d6cfc2] bg-white px-2.5 py-1 text-xs"
                       >
                         <option value="new">New</option>
                         <option value="read">Read</option>
@@ -1044,25 +1044,25 @@ const AdminPanel = () => {
                       </select>
                     </div>
                     <p className="text-sm text-[#333]">{msg.message}</p>
-                    <div className="text-[11px] text-[#565959]">{new Date(msg.createdAt).toLocaleString('en-IN')}</div>
+                    <div className="text-[11px] text-[#635f57]">{new Date(msg.createdAt).toLocaleString('en-IN')}</div>
                   </div>
                 ))
               )}
             </div>
 
             <div className="space-y-3">
-              <h2 className="text-lg font-bold text-[#0f1111] flex items-center gap-2">
-                <Users className="h-4 w-4 text-[#007185]" />
+              <h2 className="text-lg font-bold text-[#181816] flex items-center gap-2">
+                <Users className="h-4 w-4 text-[#1b3b4b]" />
                 Newsletter ({subscribers.length})
               </h2>
-              <div className="bg-white border border-[#e3e6e6] rounded-md p-4 max-h-[520px] overflow-y-auto divide-y divide-gray-200">
+              <div className="bg-white border border-[#e8e3d9] rounded-sm p-4 max-h-[520px] overflow-y-auto divide-y divide-gray-200">
                 {subscribers.length === 0 ? (
-                  <div className="text-xs text-[#565959] text-center py-4">No subscribers yet.</div>
+                  <div className="text-xs text-[#635f57] text-center py-4">No subscribers yet.</div>
                 ) : (
                   subscribers.map((sub) => (
                     <div key={sub._id} className="py-2 text-xs">
-                      <div className="font-medium text-[#0f1111]">{sub.email}</div>
-                      <div className="text-[#565959]">{new Date(sub.createdAt).toLocaleDateString('en-IN')}</div>
+                      <div className="font-medium text-[#181816]">{sub.email}</div>
+                      <div className="text-[#635f57]">{new Date(sub.createdAt).toLocaleDateString('en-IN')}</div>
                     </div>
                   ))
                 )}
@@ -1074,37 +1074,37 @@ const AdminPanel = () => {
         {/* ADMIN ACCOUNT TAB */}
         {activeTab === 'account' && (
           <div className="grid gap-5 md:grid-cols-2">
-            <form onSubmit={handleSaveAdminProfile} className="bg-white border border-[#e3e6e6] rounded-md p-6 space-y-4">
-              <h2 className="text-lg font-bold text-[#0f1111]">Admin Profile</h2>
-              <p className="text-xs text-[#565959]">Single admin login: {user?.email}</p>
+            <form onSubmit={handleSaveAdminProfile} className="bg-white border border-[#e8e3d9] rounded-sm p-6 space-y-4">
+              <h2 className="text-lg font-bold text-[#181816]">Admin Profile</h2>
+              <p className="text-xs text-[#635f57]">Single admin login: {user?.email}</p>
               <label className="block space-y-1">
-                <span className="text-xs font-bold text-[#0f1111]">Display Name</span>
+                <span className="text-xs font-bold text-[#181816]">Display Name</span>
                 <input value={accountProfile.name} onChange={(e) => setAccountProfile({ ...accountProfile, name: e.target.value })} required className={inputCls} />
               </label>
               <label className="block space-y-1">
-                <span className="text-xs font-bold text-[#0f1111]">Phone</span>
+                <span className="text-xs font-bold text-[#181816]">Phone</span>
                 <input value={accountProfile.phone} onChange={(e) => setAccountProfile({ ...accountProfile, phone: e.target.value })} className={inputCls} />
               </label>
-              <button type="submit" className="btn-cart inline-flex items-center gap-2 px-5 py-2 text-sm">
+              <button type="submit" className="btn-primary inline-flex items-center gap-2 px-5 py-2 text-sm">
                 <Save className="h-4 w-4" /> Save Profile
               </button>
             </form>
 
-            <form onSubmit={handleChangeAdminPassword} className="bg-white border border-[#e3e6e6] rounded-md p-6 space-y-4">
-              <h2 className="text-lg font-bold text-[#0f1111]">Change Admin Password</h2>
+            <form onSubmit={handleChangeAdminPassword} className="bg-white border border-[#e8e3d9] rounded-sm p-6 space-y-4">
+              <h2 className="text-lg font-bold text-[#181816]">Change Admin Password</h2>
               <label className="block space-y-1">
-                <span className="text-xs font-bold text-[#0f1111]">Current Password</span>
+                <span className="text-xs font-bold text-[#181816]">Current Password</span>
                 <input type="password" value={passwords.currentPassword} onChange={(e) => setPasswords({ ...passwords, currentPassword: e.target.value })} required className={inputCls} />
               </label>
               <label className="block space-y-1">
-                <span className="text-xs font-bold text-[#0f1111]">New Password (min 8 chars)</span>
+                <span className="text-xs font-bold text-[#181816]">New Password (min 8 chars)</span>
                 <input type="password" value={passwords.newPassword} onChange={(e) => setPasswords({ ...passwords, newPassword: e.target.value })} required minLength={8} className={inputCls} />
               </label>
               <label className="block space-y-1">
-                <span className="text-xs font-bold text-[#0f1111]">Confirm New Password</span>
+                <span className="text-xs font-bold text-[#181816]">Confirm New Password</span>
                 <input type="password" value={passwords.confirmPassword} onChange={(e) => setPasswords({ ...passwords, confirmPassword: e.target.value })} required minLength={8} className={inputCls} />
               </label>
-              <button type="submit" className="btn-cart inline-flex items-center gap-2 px-5 py-2 text-sm">
+              <button type="submit" className="btn-primary inline-flex items-center gap-2 px-5 py-2 text-sm">
                 <Lock className="h-4 w-4" /> Update Password
               </button>
             </form>

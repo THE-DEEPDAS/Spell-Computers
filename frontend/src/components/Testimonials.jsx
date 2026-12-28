@@ -1,86 +1,50 @@
 import React from 'react';
-import { Star } from 'lucide-react';
 
 const Testimonials = () => {
   const testimonials = [
     {
       name: 'Rajesh Patel',
-      role: 'Patel Enterprises',
+      role: 'Patel Enterprises, Bilimora',
       content:
-        'Spell Computers has been our trusted partner for over 5 years. Their technical support is fast and they always deliver genuine products.',
-      rating: 5,
+        'Spell Computers has looked after our office systems for over five years. Honest advice, genuine parts, and quick turnaround every time.',
     },
     {
       name: 'Priya Sharma',
       role: 'Software Developer',
       content:
-        'Bought my laptop from Spell Computers and the setup was seamless. They helped me pick the right configuration for development work.',
-      rating: 5,
-    },
-    {
-      name: 'Amit Kumar',
-      role: 'Student, Gujarat University',
-      content:
-        'Competitive pricing and reliable after-sales support. They installed everything I needed and explained warranty coverage clearly.',
-      rating: 5,
+        'They helped me pick the exact laptop configuration I needed for work without pushing anything unnecessary. Truly thoughtful service.',
     },
     {
       name: 'Meera Desai',
       role: "St. Mary's School",
       content:
-        'We equipped our computer lab through Spell Computers. Smooth delivery, clean installation, and helpful staff training.',
-      rating: 5,
-    },
-    {
-      name: 'Vikram Singh',
-      role: 'Gaming Enthusiast',
-      content:
-        'Best gaming laptop experience in Bilimora. Great recommendations on accessories, cooling, and upgrades.',
-      rating: 5,
-    },
-    {
-      name: 'Sunita Verma',
-      role: 'Bilimora Resident',
-      content:
-        'Very trustworthy local store. Delivered and set up our home PC and Wi-Fi printer the very same day.',
-      rating: 5,
+        'We outfitted our entire computer lab through Spell Computers. Clean installation, dependable follow-up, and fair pricing.',
     },
   ];
 
   return (
-    <section className="max-w-[1440px] mx-auto px-3 sm:px-5 mt-5">
-      <div className="bg-white border border-[#e3e6e6] rounded-md p-5 sm:p-6">
-        <div className="mb-5">
-          <h2 className="text-xl sm:text-2xl font-bold text-[#0f1111]">
-            Customer Reviews
-          </h2>
-          <p className="text-xs text-[#565959] mt-0.5">
-            Trusted by 5,000+ customers across Bilimora and South Gujarat since 2010
-          </p>
-        </div>
+    <section className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div className="mb-10">
+        <p className="text-[11px] uppercase tracking-[0.22em] text-[#b85d3b] font-semibold mb-2">
+          Community Voices
+        </p>
+        <h2 className="font-display text-3xl sm:text-4xl font-medium text-[#181816]">
+          Trusted Across Bilimora
+        </h2>
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {testimonials.map((t, index) => (
-            <div
-              key={index}
-              className="border border-[#e3e6e6] rounded-md p-4 bg-[#fafafa]"
-            >
-              <div className="flex items-center gap-0.5 mb-2">
-                {[...Array(t.rating)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 text-[#ffa41c] fill-[#ffa41c]" />
-                ))}
-                <span className="ml-2 text-xs font-semibold text-[#c7511f]">Verified Buyer</span>
-              </div>
-              <p className="text-sm text-[#0f1111] leading-relaxed mb-3">
-                "{t.content}"
-              </p>
-              <div className="text-xs">
-                <span className="font-bold text-[#0f1111]">{t.name}</span>
-                <span className="text-[#565959]"> — {t.role}</span>
-              </div>
-            </div>
-          ))}
-        </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {testimonials.map((t, index) => (
+          <figure key={index} className="border-t border-[#d6cfc2] pt-6 flex flex-col justify-between">
+            <blockquote className="font-display text-lg text-[#181816] leading-relaxed mb-6">
+              “{t.content}”
+            </blockquote>
+            <figcaption className="text-xs">
+              <div className="font-semibold text-[#181816]">{t.name}</div>
+              <div className="text-[#635f57] mt-0.5">{t.role}</div>
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   );

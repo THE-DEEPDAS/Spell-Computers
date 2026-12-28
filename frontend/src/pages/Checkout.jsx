@@ -117,12 +117,7 @@ const Checkout = () => {
     }
 
     const receipt = `rcpt_${Date.now()}`;
-    const paymentOrderRes = await paymentAPI.createOrder({
-      amount: totalAmount,
-      currency: 'INR',
-      receipt,
-    });
-
+    const paymentOrderRes = await paymentAPI.createOrder({ amount: totalAmount, currency: 'INR', receipt });
     const { orderId, amount, currency, keyId } = paymentOrderRes.data;
 
     const options = {
@@ -155,12 +150,8 @@ const Checkout = () => {
         email: formData.email,
         contact: formData.phone,
       },
-      theme: { color: '#232f3e' },
-      modal: {
-        ondismiss: function () {
-          setIsProcessing(false);
-        },
-      },
+      theme: { color: '#1b3b4b' },
+      modal: { ondismiss: () => setIsProcessing(false) },
     };
 
     const paymentObject = new window.Razorpay(options);
@@ -177,7 +168,6 @@ const Checkout = () => {
       setError('Please fill in all required shipping fields.');
       return;
     }
-
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       setError('Please enter a valid email address.');
       return;
@@ -210,11 +200,11 @@ const Checkout = () => {
 
   if (items.length === 0) {
     return (
-      <div className="min-h-[60vh] bg-[#eaeded] flex items-center justify-center px-4">
-        <div className="bg-white border border-[#e3e6e6] rounded-md p-10 text-center space-y-4">
-          <h2 className="text-xl font-bold text-[#0f1111]">Your cart is empty</h2>
-          <Link to="/products" className="btn-cart px-6 py-2.5 text-sm inline-block">
-            Browse Products
+      <div className="min-h-[60vh] bg-[#faf8f4] flex items-center justify-center px-4">
+        <div className="text-center space-y-4">
+          <h2 className="font-display text-2xl font-medium text-[#181816]">Your bag is empty</h2>
+          <Link to="/products" className="btn-primary px-6 py-2.5 text-xs uppercase tracking-wider inline-block">
+            Explore Catalog
           </Link>
         </div>
       </div>
@@ -225,103 +215,106 @@ const Checkout = () => {
   const shipping = subtotal >= 25000 ? 0 : 500;
   const total = subtotal + shipping;
 
-  const inputClass =
-    'w-full rounded-md border border-[#888c8c] bg-white px-3 py-2 text-sm text-[#0f1111] focus:border-[#007185] focus:ring-1 focus:ring-[#007185] outline-none';
-
   return (
-    <div className="min-h-screen bg-[#eaeded] py-6 px-3 sm:px-5">
+    <div className="min-h-screen bg-[#faf8f4] py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
-        <div className="flex items-center justify-between mb-5">
-          <h1 className="text-2xl font-bold text-[#0f1111]">Checkout ({items.reduce((s, i) => s + i.quantity, 0)} items)</h1>
-          <span className="inline-flex items-center gap-1 text-xs text-[#565959]">
-            <Lock className="h-3.5 w-3.5" /> Secure checkout
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e8e3d9] pb-5 mb-8">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#b85d3b] font-semibold mb-1">
+              Checkout
+            </p>
+            <h1 className="font-display text-3xl sm:text-4xl font-medium text-[#181816]">
+              Complete Your Order
+            </h1>
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-xs text-[#635f57]">
+            <Lock className="h-3.5 w-3.5" /> Secure order confirmation
           </span>
         </div>
 
         {error && (
-          <div className="mb-5 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-[#cc0c39]">
+          <div className="mb-6 rounded-sm border border-[#b85d3b]/40 bg-[#b85d3b]/10 px-4 py-3 text-sm text-[#7f361b]">
             {error}
           </div>
         )}
 
-        <div className="grid lg:grid-cols-12 gap-5 items-start">
-          {/* Left: Shipping + Payment */}
-          <div className="lg:col-span-8 space-y-5">
-            <div className="bg-white border border-[#e3e6e6] rounded-md p-6">
-              <h2 className="text-lg font-bold text-[#0f1111] mb-4 flex items-center gap-2">
-                <Truck className="h-5 w-5 text-[#007185]" />
-                1. Delivery Address
+        <div className="grid lg:grid-cols-12 gap-10 items-start">
+          <div className="lg:col-span-7 space-y-6">
+            <div className="paper-card p-6">
+              <h2 className="font-display text-xl font-medium text-[#181816] mb-5 flex items-center gap-2">
+                <Truck className="h-5 w-5 text-[#1b3b4b]" />
+                Delivery Details
               </h2>
 
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-[#0f1111] mb-1">First Name *</label>
-                    <input type="text" name="firstName" value={formData.firstName} onChange={handleInputChange} className={inputClass} required />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-[#0f1111] mb-1">Last Name *</label>
-                    <input type="text" name="lastName" value={formData.lastName} onChange={handleInputChange} className={inputClass} required />
-                  </div>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <label className="block space-y-1">
+                    <span className="text-xs font-medium text-[#3b3934]">First Name *</span>
+                    <input name="firstName" value={formData.firstName} onChange={handleInputChange} className="field-input" required />
+                  </label>
+                  <label className="block space-y-1">
+                    <span className="text-xs font-medium text-[#3b3934]">Last Name *</span>
+                    <input name="lastName" value={formData.lastName} onChange={handleInputChange} className="field-input" required />
+                  </label>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-[#0f1111] mb-1">Email Address *</label>
-                    <input type="email" name="email" value={formData.email} onChange={handleInputChange} className={inputClass} required />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-[#0f1111] mb-1">Mobile Number *</label>
-                    <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} placeholder="10-digit mobile number" className={inputClass} required />
-                  </div>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <label className="block space-y-1">
+                    <span className="text-xs font-medium text-[#3b3934]">Email *</span>
+                    <input type="email" name="email" value={formData.email} onChange={handleInputChange} className="field-input" required />
+                  </label>
+                  <label className="block space-y-1">
+                    <span className="text-xs font-medium text-[#3b3934]">Mobile Number *</span>
+                    <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} placeholder="10-digit mobile" className="field-input" required />
+                  </label>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-bold text-[#0f1111] mb-1">Street Address *</label>
-                  <textarea name="address" value={formData.address} onChange={handleInputChange} rows={2} className={inputClass} required />
-                </div>
+                <label className="block space-y-1">
+                  <span className="text-xs font-medium text-[#3b3934]">Street Address *</span>
+                  <textarea name="address" value={formData.address} onChange={handleInputChange} rows={2} className="field-input" required />
+                </label>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-[#0f1111] mb-1">City *</label>
-                    <input type="text" name="city" value={formData.city} onChange={handleInputChange} className={inputClass} required />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-[#0f1111] mb-1">State *</label>
-                    <input type="text" name="state" value={formData.state} onChange={handleInputChange} className={inputClass} required />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-[#0f1111] mb-1">Pincode *</label>
-                    <input type="text" name="pincode" value={formData.pincode} onChange={handleInputChange} placeholder="6-digit pincode" className={inputClass} required />
-                  </div>
+                <div className="grid sm:grid-cols-3 gap-4">
+                  <label className="block space-y-1">
+                    <span className="text-xs font-medium text-[#3b3934]">City *</span>
+                    <input name="city" value={formData.city} onChange={handleInputChange} className="field-input" required />
+                  </label>
+                  <label className="block space-y-1">
+                    <span className="text-xs font-medium text-[#3b3934]">State *</span>
+                    <input name="state" value={formData.state} onChange={handleInputChange} className="field-input" required />
+                  </label>
+                  <label className="block space-y-1">
+                    <span className="text-xs font-medium text-[#3b3934]">Pincode *</span>
+                    <input name="pincode" value={formData.pincode} onChange={handleInputChange} className="field-input" required />
+                  </label>
                 </div>
               </form>
             </div>
 
-            <div className="bg-white border border-[#e3e6e6] rounded-md p-6">
-              <h2 className="text-lg font-bold text-[#0f1111] mb-4 flex items-center gap-2">
-                <CreditCard className="h-5 w-5 text-[#007185]" />
-                2. Payment Method
+            <div className="paper-card p-6">
+              <h2 className="font-display text-xl font-medium text-[#181816] mb-4 flex items-center gap-2">
+                <CreditCard className="h-5 w-5 text-[#1b3b4b]" />
+                Payment
               </h2>
 
               <div className="space-y-3">
-                <label className={`flex items-center p-4 border rounded-md cursor-pointer ${formData.paymentMethod === 'cod' ? 'border-[#007185] bg-[#f0f8f9]' : 'border-gray-200'}`}>
-                  <input type="radio" name="paymentMethod" value="cod" checked={formData.paymentMethod === 'cod'} onChange={handleInputChange} className="mr-3 accent-[#007185]" />
-                  <div className="flex-1">
-                    <div className="text-sm font-bold text-[#0f1111] flex items-center gap-2">
-                      <Banknote className="h-4 w-4 text-[#007600]" />
+                <label className={`flex items-center p-4 border rounded-sm cursor-pointer transition-colors ${formData.paymentMethod === 'cod' ? 'border-[#1b3b4b] bg-[#f2ede4]/60' : 'border-[#e8e3d9]'}`}>
+                  <input type="radio" name="paymentMethod" value="cod" checked={formData.paymentMethod === 'cod'} onChange={handleInputChange} className="mr-3 accent-[#1b3b4b]" />
+                  <div>
+                    <div className="text-sm font-semibold text-[#181816] flex items-center gap-2">
+                      <Banknote className="h-4 w-4 text-[#2f6f4e]" />
                       Cash / UPI on Delivery or Store Pickup
                     </div>
-                    <div className="text-xs text-[#565959]">Pay conveniently when you receive your order</div>
+                    <div className="text-xs text-[#635f57]">Pay when you receive your order</div>
                   </div>
                 </label>
 
                 {razorpayEnabled && (
-                  <label className={`flex items-center p-4 border rounded-md cursor-pointer ${formData.paymentMethod === 'razorpay' ? 'border-[#007185] bg-[#f0f8f9]' : 'border-gray-200'}`}>
-                    <input type="radio" name="paymentMethod" value="razorpay" checked={formData.paymentMethod === 'razorpay'} onChange={handleInputChange} className="mr-3 accent-[#007185]" />
-                    <div className="flex-1">
-                      <div className="text-sm font-bold text-[#0f1111]">Razorpay Online Payment</div>
-                      <div className="text-xs text-[#565959]">Credit/Debit Card, UPI, Net Banking</div>
+                  <label className={`flex items-center p-4 border rounded-sm cursor-pointer transition-colors ${formData.paymentMethod === 'razorpay' ? 'border-[#1b3b4b] bg-[#f2ede4]/60' : 'border-[#e8e3d9]'}`}>
+                    <input type="radio" name="paymentMethod" value="razorpay" checked={formData.paymentMethod === 'razorpay'} onChange={handleInputChange} className="mr-3 accent-[#1b3b4b]" />
+                    <div>
+                      <div className="text-sm font-semibold text-[#181816]">Razorpay Online Payment</div>
+                      <div className="text-xs text-[#635f57]">Cards, UPI &amp; Net Banking</div>
                     </div>
                   </label>
                 )}
@@ -329,63 +322,55 @@ const Checkout = () => {
             </div>
           </div>
 
-          {/* Right: Order Summary Box */}
-          <div className="lg:col-span-4 lg:sticky lg:top-[120px] space-y-4">
-            <div className="bg-white border border-[#e3e6e6] rounded-md p-5 space-y-4">
-              <button
-                type="button"
-                onClick={handleSubmit}
-                disabled={isProcessing}
-                className="btn-buy w-full py-2.5 text-sm font-semibold"
-              >
-                {isProcessing ? 'Placing Order...' : 'Place Your Order'}
-              </button>
+          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
+            <div className="paper-card p-6 space-y-5">
+              <h2 className="font-display text-xl font-medium text-[#181816]">Order Summary</h2>
 
-              <p className="text-[11px] text-[#565959] text-center">
-                By placing your order, you agree to Spell Computers store terms &amp; warranty policies.
-              </p>
-
-              <div className="border-t border-gray-200 pt-3 space-y-2 text-xs">
-                <h3 className="font-bold text-sm text-[#0f1111]">Order Summary</h3>
-                <div className="flex justify-between text-[#333]">
-                  <span>Items:</span>
-                  <span className="tabular-nums">₹{subtotal.toLocaleString('en-IN')}</span>
-                </div>
-                <div className="flex justify-between text-[#333]">
-                  <span>Delivery:</span>
-                  <span className={shipping === 0 ? 'text-[#007600] font-semibold' : ''}>
-                    {shipping === 0 ? 'FREE' : `₹${shipping}`}
-                  </span>
-                </div>
-                <div className="flex justify-between text-base font-bold text-[#b12704] border-t border-gray-200 pt-2">
-                  <span>Order Total:</span>
-                  <span className="tabular-nums">₹{total.toLocaleString('en-IN')}</span>
-                </div>
-              </div>
-
-              <div className="border-t border-gray-200 pt-3 space-y-2 max-h-56 overflow-y-auto">
+              <div className="space-y-3 max-h-60 overflow-y-auto pr-1">
                 {items.map((item) => (
-                  <div key={item.id} className="flex items-center gap-3 text-xs">
-                    <img src={item.image} alt={item.name} className="w-12 h-12 rounded object-cover border border-gray-200" />
+                  <div key={item.id} className="flex items-center gap-3 text-sm">
+                    <img src={item.image} alt={item.name} className="w-14 h-12 rounded-sm object-cover border border-[#e8e3d9]" />
                     <div className="flex-1 min-w-0">
-                      <div className="font-medium text-[#0f1111] truncate">{item.name}</div>
-                      <div className="text-[#565959]">Qty: {item.quantity}</div>
+                      <div className="font-medium text-[#181816] truncate">{item.name}</div>
+                      <div className="text-xs text-[#635f57]">Qty: {item.quantity}</div>
                     </div>
-                    <div className="font-semibold text-[#0f1111] tabular-nums">
+                    <div className="font-semibold text-[#181816] tabular-nums">
                       ₹{(item.price * item.quantity).toLocaleString('en-IN')}
                     </div>
                   </div>
                 ))}
               </div>
-            </div>
 
-            <div className="bg-white border border-[#e3e6e6] rounded-md p-4 text-xs text-[#333] space-y-2">
-              <div className="flex items-center gap-2 font-bold text-[#0f1111]">
-                <ShieldCheck className="h-4 w-4 text-[#007185]" />
-                Spell Computers Guarantee
+              <div className="space-y-2 text-sm border-t border-[#e8e3d9] pt-4">
+                <div className="flex justify-between text-[#635f57]">
+                  <span>Subtotal</span>
+                  <span className="text-[#181816] tabular-nums">₹{subtotal.toLocaleString('en-IN')}</span>
+                </div>
+                <div className="flex justify-between text-[#635f57]">
+                  <span>Delivery</span>
+                  <span className={shipping === 0 ? 'text-[#2f6f4e] font-medium' : 'text-[#181816]'}>
+                    {shipping === 0 ? 'Free' : `₹${shipping}`}
+                  </span>
+                </div>
+                <div className="flex justify-between text-base font-semibold text-[#181816] border-t border-[#e8e3d9] pt-3">
+                  <span>Total</span>
+                  <span className="tabular-nums">₹{total.toLocaleString('en-IN')}</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[#007600]" /> Genuine products &amp; official warranty</div>
-              <div className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[#007600]" /> Same-day support in Bilimora</div>
+
+              <button
+                type="button"
+                onClick={handleSubmit}
+                disabled={isProcessing}
+                className="btn-primary w-full py-3.5 text-xs uppercase tracking-wider"
+              >
+                {isProcessing ? 'Placing Order...' : `Place Order · ₹${total.toLocaleString('en-IN')}`}
+              </button>
+
+              <div className="pt-2 space-y-1.5 text-xs text-[#635f57]">
+                <div className="flex items-center gap-2"><ShieldCheck className="h-3.5 w-3.5 text-[#1b3b4b]" /> Official brand warranty on all hardware</div>
+                <div className="flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[#2f6f4e]" /> Direct support from our Bilimora store</div>
+              </div>
             </div>
           </div>
         </div>
